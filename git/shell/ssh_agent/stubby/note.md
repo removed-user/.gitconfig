@@ -59,7 +59,7 @@ strings /usr/lib/ssh/ssh-sk-helper /usr/libexec/openssh/ssh-sk-helper 2>/dev/nul
 | **Debian / Ubuntu** | **Yes** | Linked directly to `libfido2` |
 | **Arch Linux** | **Yes** | Linked directly to `libfido2` |
 | **Alpine Linux** | **No** (base `openssh`) | Requires `openssh-sk-helper` + external `libsk-libfido2.so` |
-
+| :--- | :--- | :--- |
 
 | **macOS (Apple built-in)** | **No** | irrelevant, wtf would you use that trash? |
 | **RHEL** | **??** | irrelevant, wtf would you use that trash? |
