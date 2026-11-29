@@ -1,12 +1,11 @@
 #!/bin/dash
-
   set_env() {         
          _UID_="$(id -u)"
          PIDFILE=/run/user/"${_UID_}"/git_agent/git_ssh_agent.pid
          export GIT_SSH_AUTH_SOCK=/run/user/"${_UID_}"/git_agent/git_ssh_agent.sock
          SSH_ASKPASS='' SSH_ASKPASS_REQUIRE=never DISPLAY='' SSH_PKCS11_PROVIDER=''
-[ -x /lib/openssh/ssh-sk-helper ] && export SSH_SK_PROVIDER='/lib/openssh/ssh-sk-helper'
-[ -x /usr/lib/openssh/ssh-sk-helper ] && export SSH_SK_PROVIDER='/lib/openssh/ssh-sk-helper'
+[ -x /lib/openssh/ssh-sk-helper ] && export SSH_SK_HELPER='/lib/openssh/ssh-sk-helper'
+[ -x /usr/lib/openssh/ssh-sk-helper ] && export SSH_SK_HELPER='/lib/openssh/ssh-sk-helper'
 
          
 [ -d "${HOME}/.config/git" ] && GIT_CONFIG_DIR="${HOME}/.config/git"
