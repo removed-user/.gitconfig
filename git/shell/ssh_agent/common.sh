@@ -4,6 +4,8 @@ UID="${UID:-$(id -u)}" || true
 USER="${USER:-$(id -un)}"
 HOME="${HOME:-/home/${USER}}"
 
+[ ! -d /run/user/"${_UID_}"/git_agent ] && mkdir -p /run/user/"${_UID_}"/git_agent
+
 
   set_env() {         
          PIDFILE=/run/user/"${_UID_}"/git_agent/git_ssh_agent.pid
