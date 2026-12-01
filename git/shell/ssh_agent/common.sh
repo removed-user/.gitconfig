@@ -13,6 +13,9 @@
     fi
 done
 
+if ldd "${SSH_SK_HELPER}" | grep libfido2 2>&1 >/dev/null; then 
+return 0; else printf 'Error:\n'; printf '\t%s %s %s\n' 'Provided SSH_SK_HELPER:' "${SSH_SK_HELPER}" 'Does Not support libfido2'
+
          
 [ -d "${HOME}/.config/git" ] && GIT_CONFIG_DIR="${HOME}/.config/git"
 [ -d "${HOME}/.config/git/git" ] && GIT_CONFIG_DIR="${HOME}/.config/git/git"
