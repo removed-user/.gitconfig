@@ -13,10 +13,10 @@ if [ "$SCRIPT_DIR" != "$HOME/.config/git" ];
 then
 rm -rf "$HOME/.config/git" || true
 mkdir -p "$HOME/.config/git"
-fi
 
 cd "$SCRIPT_DIR"
 git init --separate-git-dir "$HOME/.config/git/.git"
 cd "$HOME/.config/git"
+fi
 git reset --hard HEAD
 git pull
