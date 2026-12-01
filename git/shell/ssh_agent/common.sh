@@ -4,7 +4,7 @@ UID="${UID:-$(id -u)}" || true
 USER="${USER:-$(id -un)}"
 HOME="${HOME:-/home/${USER}}"
 
-[ ! -d /run/user/"${_UID_}"/git_agent ] && mkdir -p /run/user/"${_UID_}"/git_agent
+[ ! -d /run/user/"${_UID_}"/git_agent ] && sudo mkdir -p /run/user/"${_UID_}"/git_agent
 
 
   set_env() {         
