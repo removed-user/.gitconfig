@@ -1,6 +1,11 @@
 #!/bin/dash
+_UID_="$(id -u)"
+UID="${UID:-$(id -u)}" || true
+USER="${USER:-$(id -un)}"
+HOME="${HOME:-/home/${USER}}"
+
+
   set_env() {         
-         _UID_="$(id -u)"
          PIDFILE=/run/user/"${_UID_}"/git_agent/git_ssh_agent.pid
          export GIT_SSH_AUTH_SOCK=/run/user/"${_UID_}"/git_agent/git_ssh_agent.sock
          SSH_ASKPASS='' SSH_ASKPASS_REQUIRE=never DISPLAY='' SSH_PKCS11_PROVIDER=''
@@ -14,7 +19,7 @@
 done
 
 if ldd "${SSH_SK_HELPER}" | grep libfido2 2>&1 >/dev/null; then 
-return 0; else printf 'Error:\n'; printf '\t%s %s %s\n' 'Provided SSH_SK_HELPER:' "${SSH_SK_HELPER}" 'Does Not support libfido2'
+return 0; else printf 'Error:\n'; printf '\t%s %s %s\n' 'Provided SSH_SK_HELPER:' "${SSH_SK_HELPER}" 'Does Not support libfido2'; fi
 
          
 [ -d "${HOME}/.config/git" ] && GIT_CONFIG_DIR="${HOME}/.config/git"
