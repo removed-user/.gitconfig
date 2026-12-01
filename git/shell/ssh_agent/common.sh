@@ -4,8 +4,14 @@
          PIDFILE=/run/user/"${_UID_}"/git_agent/git_ssh_agent.pid
          export GIT_SSH_AUTH_SOCK=/run/user/"${_UID_}"/git_agent/git_ssh_agent.sock
          SSH_ASKPASS='' SSH_ASKPASS_REQUIRE=never DISPLAY='' SSH_PKCS11_PROVIDER=''
-[ -x /lib/openssh/ssh-sk-helper ] && export SSH_SK_HELPER='/lib/openssh/ssh-sk-helper'
-[ -x /usr/lib/openssh/ssh-sk-helper ] && export SSH_SK_HELPER='/lib/openssh/ssh-sk-helper'
+
+
+         for SK_HELPER in /lib/openssh/ssh-sk-helper /usr/lib/openssh/ssh-sk-helper; do
+    if [ -x "${SK_HELPER}" ]; then
+        export SSH_SK_HELPER="$helper"
+        break
+    fi
+done
 
          
 [ -d "${HOME}/.config/git" ] && GIT_CONFIG_DIR="${HOME}/.config/git"
