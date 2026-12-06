@@ -19,5 +19,7 @@ case "${1}" in
     PKG='fzf' ;;
      bat|batcat)
     PKG='bat batcat' ;;
+         ssh)
+    PKG='openssh-client' ;;
 esac
     )
