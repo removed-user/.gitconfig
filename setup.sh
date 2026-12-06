@@ -13,7 +13,7 @@ git_dir_init() {
 [ -e "$HOME/.gitconfig" ] && mv "$HOME/.gitconfig" "$HOME/.gitconfig.bak"
 [ ! -d "$HOME/.ssh" ] && mkdir "$HOME/.ssh"
 
-case "$SCRIPT_DIR/" in
+case "$SCRIPT_DIR" in
 "$TARGET_DIR") return 0 2>/dev/null ;; 
      *) 
  rm -rf "${TARGET_DIR}" || true
