@@ -5,10 +5,9 @@ SCRIPT_DIR=$(dirname -- "$DASH_SOURCE")
 : "${USER:=$(id -un)}"
 : "${HOME:=$(getent passwd "$USER" | cut -d: -f6)}"
 : "${UID:=$(getent passwd "$USER" | cut -d: -f4)}"
-_UID_="${UID}"
 
 # 2. Set if unset
-export USER HOME UID _UID_
+export USER HOME UID
 check_script_dir() { (
 # 3. Check if SCRIPT_DIR is at or inside "$HOME/.config/git"
 TARGET_DIR=$(realpath -- "$HOME/.config/git" 2>/dev/null || readlink -f -- "$HOME/.config/git")
