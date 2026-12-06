@@ -3,6 +3,7 @@
 : "${HOME:=$(getent passwd "$USER" | cut -d: -f6)}"
 : "${UID:=$(getent passwd "$USER" | cut -d: -f3)}"
 : "${GID:=$(getent passwd "$USER" | cut -d: -f4)}"
+: "${GROUP:=$(getent group "${GID}" | cut -d: -f1)}"
 : "${GIT_CONFIG_DIR:=${HOME}/.config/git}"
 main() (
 
