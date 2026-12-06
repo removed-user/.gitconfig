@@ -186,6 +186,7 @@ GOAL_REACHED=n; attempts=0
       status all
       handle_state || exit 1
   done
+  # shellcheck disable=SC2027
 msg 'Reached '"${GOAL}"' state'
 ); }
 
