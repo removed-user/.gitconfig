@@ -2,6 +2,10 @@
 main() (
 DASH_SOURCE=$(realpath -- "$0" 2>/dev/null || readlink -f -- "$0")
 SCRIPT_DIR=$(dirname -- "$DASH_SOURCE")
+: "${USER:=$(id -un)}"
+: "${HOME:=$(getent passwd "$USER" | cut -d: -f6)}"
+: "${UID:=$(getent passwd "$USER" | cut -d: -f4)}"
+
 message() { (
 RED='\033[0;31m'
 GREEN='\033[0;32m'
@@ -183,15 +187,13 @@ msg 'Reached '"${GOAL}"' state'
 
 # set ( EXTERNAL_ .. AUTH_SOCK AGENT_PID ); PIDFILE and GIT_SSH_AUTH_SOCK variables.
 set_once_at_start() {
-         [ -n "${RUN_SET_ONCE}" ] && { unset RUN_SET_ONCE;         
-         GIT_SSH_AUTH_SOCK=/run/user/"$(id -u)"/git_agent/git_ssh_agent.sock
-         PIDFILE=/run/user/"$(id -u)"/git_agent/git_ssh_agent.pid
+         [ -n "${RUN_SET_ONCE}" ] && { unset RUN_SET_ONCE;       
+         GIT_SSH_AUTH_SOCK=/run/user/"${UID}"/git_agent/git_ssh_agent.sock
+         PIDFILE=/run/user/"${UID}"/git_agent/git_ssh_agent.pid
+         
          EXTERNAL_AUTH_SOCK="${SSH_AUTH_SOCK:-}"
          EXTERNAL_AGENT_PID="${SSH_AGENT_PID:-}";
          }; }
-
-
-
 
 set_once_at_start
 # ensure_agent_dir
