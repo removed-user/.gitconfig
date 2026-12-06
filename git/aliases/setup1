@@ -63,33 +63,11 @@ find-key3 = "!f() { \
     chkconn = ssh -T
     today = date +%Y-%m-%d
 
-#    set_ssh_application1 = git config core.sshCommand "bash -c 'exec ssh -o IdentitiesOnly=yes -i <(git _run_setup_helper get_app_key1 \"$1\") \"\$@\"' _"
-#    set_ssh_application2 = git config core.sshCommand "bash -c 'exec ssh -o IdentitiesOnly=yes -i <(git _run_setup_helper get_app_key2 \"$1\") \"\$@\"' _"
-
-
-
-#    1. Print the full OpenSSH public key line matching an app string (e.g., "ssh:github")
-#    Usage: git _run_setup_helper get_app_key <app_string>
-#    get_app_key1 = ssh-add -L | while IFS=" " read -r t k c; do if printf "%s" "$k" | base64 -d 2>/dev/null | grep -Fq "$1"; then printf "%s %s %s\n" "$t" "$k" "$c"; break; fi; done
-
-#    Parallel lookup: decodes and greps all keys concurrently, returning the first match immediately
-#    Usage: git _run_setup_helper get_app_key <app_string>
-#    get_app_key2 = ssh-add -L | xargs -P 0 -I {} sh -c 'set -- $1; printf "%s" "$2" | base64 -d 2>/dev/null | grep -Fq "$0" && printf "%s\n" "$1"' "$1" "{}" | head -n 1
-
-
-
-
 # Generic if/else helper:
     # Usage: git _run_setup_helper if_cmd <command_to_check> <command_if_true> [command_if_false]
     if_cmd = if command -v "$1" >/dev/null 2>&1; then exit 0; else echo missing command "$1"; fi
     iter_pkg_keys = git config --name-only --get-regexp '^helpers\.setup\.require_pkg\.' | sed 's/^helpers\.setup\.require_pkg\.//'
     iter_env_keys = git config --name-only --get-regexp '^helpers\.setup\.env\.' | sed 's/^helpers\.setup\.env\.//'
-
-[helpers "setup.env"]
-    GIT_CONFIG_GLOBAL = GIT_CONFIG_GLOBAL=~/.config/git/config
-    GIT_CONFIG_SYSTEM = GIT_CONFIG_SYSTEM="${GIT_CONFIG_GLOBAL:~/.config/git/config}"
-    GIT_CONFIG_NOSYSTEM = GIT_CONFIG_NOSYSTEM=1
-    GIT_SSH_AUTH_SOCK = 'GIT_SSH_AUTH_SOCK="${GIT_SSH_AUTH_SOCK:-/run/user/$UID/git-ssh-agent.sock}"'
 
 [helpers "setup.require_pkg"]
     libfido2-tools = fido2-token, fido2-cred, fido2-assert
