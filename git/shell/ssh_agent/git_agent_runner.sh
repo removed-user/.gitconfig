@@ -17,17 +17,9 @@ err() ( message err "$@"; )
 msg() ( message msg "$@"; )
 fx() ( message fx "$@"; )
 
-
  ## Get/Set Environment + PID
   set_env() {
-         [ -n "${RUN_SET_ONCE}" ] && { unset RUN_SET_ONCE;
-         [ ! -d '/run/user/'"$(id -u)"'/git_agent' ] && mkdir -p '/run/user/'"$(id -u)"'/git_agent'
-         
-         GIT_SSH_AUTH_SOCK=/run/user/"$(id -u)"/git_agent/git_ssh_agent.sock
-         PIDFILE=/run/user/"$(id -u)"/git_agent/git_ssh_agent.pid
-         EXTERNAL_AUTH_SOCK="${SSH_AUTH_SOCK:-}"
-         EXTERNAL_AGENT_PID="${SSH_AGENT_PID:-}";
-         };
+
          
     SSH_AUTH_SOCK="${GIT_SSH_AUTH_SOCK:-}"
     [ -n "${GIT_SSH_AGENT_PID}" ] && SSH_AGENT_PID="${GIT_SSH_AGENT_PID:-}" export GIT_SSH_AGENT_PID SSH_AGENT_PID || unset GIT_SSH_AGENT_PID SSH_AGENT_PID
@@ -175,6 +167,7 @@ git_agent_stop() { set_env;
 dispatch() { (
   case "${1:-}" in
     stop) GOAL=stop; shift ;;
+   start) GOAL=start; shift ;;
        *) GOAL=start ;;
   esac
 
@@ -185,11 +178,19 @@ GOAL_REACHED=n; attempts=0
       status all
       handle_state || exit 1
   done
-
 msg 'Reached '"${GOAL}"' state'
-
 ); }
-RUN_SET_ONCE=y
+# set ( EXTERNAL_ .. AUTH_SOCK AGENT_PID ); PIDFILE and GIT_SSH_AUTH_SOCK variables.
+set_once_at_start() {
+         [ -n "${RUN_SET_ONCE}" ] && { unset RUN_SET_ONCE;         
+         GIT_SSH_AUTH_SOCK=/run/user/"$(id -u)"/git_agent/git_ssh_agent.sock
+         PIDFILE=/run/user/"$(id -u)"/git_agent/git_ssh_agent.pid
+         EXTERNAL_AUTH_SOCK="${SSH_AUTH_SOCK:-}"
+         EXTERNAL_AGENT_PID="${SSH_AGENT_PID:-}";
+         }; }
+
+set_once_at_start
+# ensure_agent_dir
 dispatch "$@"
 )
 main "$@"
