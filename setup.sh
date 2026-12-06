@@ -16,7 +16,7 @@ case "$SCRIPT_DIR" in
 "$TARGET_DIR") return 0 2>/dev/null ;; 
      *) 
  rm -rf "${TARGET_DIR}" || true
- [ ! -d "${TARGET_DIR}" ] && mkdir -p ${TARGET_DIR}
+ [ ! -d "${TARGET_DIR}" ] && mkdir -p "${TARGET_DIR}"
  git_dir_init ;; 
     esac 
 ); }
