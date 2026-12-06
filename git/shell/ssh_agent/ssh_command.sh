@@ -7,7 +7,9 @@ main() (
 DASH_SOURCE=$(realpath -- "$0" 2>/dev/null || readlink -f -- "$0")
 SCRIPT_DIR=$(dirname -- "$DASH_SOURCE")
 
-. "${GIT_CONFIG_DIR}/shell/ssh_agent/common.sh"
+trysrc() { for FILE in "$@"; do if [ -r "${FILE}" ]; then . "${FILE}"; break; fi; done }
+trysrc "${GIT_CONFIG_DIR}/shell/ssh_agent/common.sh" "${GIT_CONFIG_DIR}/git/shell/ssh_agent/common.sh"
+
  ## Get/Set Environment + PID
     set_env
 message() { ( RED='\033[0;31m'; GREEN='\033[0;32m'; CLR='\033[0m'; cmd="${1}";  [ $# -gt 0 ] && shift; MESSAGE="${*}"; case $cmd in msg) printf '%b%s%b: %s\n' "${GREEN}" '[STATUS]' "${CLR}" "${MESSAGE}" >&2;; err) printf '%b%s%b: %s\n' "${RED}" '[ERROR]' "${CLR}" "${MESSAGE}" >&2;; esac; ); }; err() ( message err "$@"; ); msg() ( message msg "$@"; );
