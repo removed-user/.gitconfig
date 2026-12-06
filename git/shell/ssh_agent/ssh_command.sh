@@ -1,5 +1,12 @@
 #!/bin/dash
 main() (
+DASH_SOURCE=$(realpath -- "$0" 2>/dev/null || readlink -f -- "$0")
+SCRIPT_DIR=$(dirname -- "$DASH_SOURCE")
+: "${USER:=$(id -un)}"
+: "${HOME:=$(getent passwd "$USER" | cut -d: -f6)}"
+: "${UID:=$(getent passwd "$USER" | cut -d: -f4)}"
+: "${GIT_CONFIG_DIR:=${HOME}/.config/git}"
+
 . "${GIT_CONFIG_DIR}/shell/ssh_agent/common.sh"
  ## Get/Set Environment + PID
     set_env
