@@ -4,9 +4,10 @@ UID="${UID:-$(id -u)}" || true
 USER="${USER:-$(id -un)}"
 HOME="${HOME:-/home/${USER}}"
 
+ensure_dir() { ( if [ ! -d /run/user/"${_UID_}"/git_agent ]; then sudo mkdir -p /run/user/"${_UID_}"/git_agent && sudo chown -R /run/user/"${_UID_}"/git_agent "${USER}":"${USER}"; fi; ); }
 
 checks() {
-[ ! -d /run/user/"${_UID_}"/git_agent ] && sudo mkdir -p /run/user/"${_UID_}"/git_agent
+ensure_dir
 if [ ! -x /usr/bin/fido2-token ] && [ ! -x /bin/fido2-token ]; then 
 printf 'Missing: fido2-token' >&2
 printf 'Please Install:\n "apt install fido2-tools"' >&2
