@@ -57,18 +57,11 @@ for SK_HELPER in /lib/openssh/ssh-sk-helper /usr/lib/openssh/ssh-sk-helper; do
 done
 }
 
-set_git_config_dir() {
-[ -d "${HOME}/.config/git" ] && GIT_CONFIG_DIR="${HOME}/.config/git"
-[ -d "${HOME}/.config/git/git" ] && GIT_CONFIG_DIR="${HOME}/.config/git/git"
-export GIT_CONFIG_DIR
-}
-
   set_env() {       
          PIDFILE=/run/user/"${UID}"/git_agent/git_ssh_agent.pid
          GIT_SSH_AUTH_SOCK=/run/user/"${UID}"/git_agent/git_ssh_agent.sock
          SSH_ASKPASS='' SSH_ASKPASS_REQUIRE=never DISPLAY='' SSH_PKCS11_PROVIDER=''
          export GIT_SSH_AUTH_SOCK SSH_ASKPASS_REQUIRE
-set_git_config_dir
 }; 
      git_agent() { ( set_env; SSH_AUTH_SOCK="$GIT_SSH_AUTH_SOCK" SSH_AGENT_PID="$GIT_SSH_AGENT_PID" ssh-agent "$@"; ); }
      git_add() { ( set_env; SSH_AUTH_SOCK="$GIT_SSH_AUTH_SOCK" SSH_AGENT_PID="$GIT_SSH_AGENT_PID" ssh-add "$@"; ); }
