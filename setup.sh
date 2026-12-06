@@ -1,7 +1,7 @@
-#!/bin/sh 
+#!/bin/dash
 set -e
-THIS_FILES_PATH=$(readlink -f -- "$0")
-SCRIPT_DIR=$(dirname -- "$THIS_FILES_PATH")
+DASH_SOURCE=$(realpath -- "$0" 2>/dev/null || readlink -f -- "$0")
+SCRIPT_DIR=$(dirname -- "$DASH_SOURCE")
 PREV_DIR=$(pwd)
 
 [ -e "$HOME/.gitconfig" ] && mv "$HOME/.gitconfig" "$HOME/.gitconfig.bak"
