@@ -19,7 +19,6 @@ case "$SCRIPT_DIR" in
  [ ! -d "${TARGET_DIR}" ] && mkdir -p "${TARGET_DIR}"
  git_dir_init ;; 
     esac 
-); }
 
 cd "${TARGET_DIR}"
 git reset --hard HEAD
