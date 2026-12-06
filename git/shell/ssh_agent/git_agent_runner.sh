@@ -5,6 +5,7 @@ SCRIPT_DIR=$(dirname -- "$DASH_SOURCE")
 : "${USER:=$(id -un)}"
 : "${HOME:=$(getent passwd "$USER" | cut -d: -f6)}"
 : "${UID:=$(getent passwd "$USER" | cut -d: -f4)}"
+: "${GIT_CONFIG_DIR:=${HOME}/.config/git}"
 
 message() { (
 RED='\033[0;31m'
