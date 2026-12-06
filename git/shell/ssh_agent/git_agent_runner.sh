@@ -7,6 +7,8 @@ SCRIPT_DIR=$(dirname -- "$DASH_SOURCE")
 : "${UID:=$(getent passwd "$USER" | cut -d: -f4)}"
 : "${GIT_CONFIG_DIR:=${HOME}/.config/git}"
 
+. "${GIT_CONFIG_DIR}/shell/ssh_agent/common.sh"
+
 message() { (
 RED='\033[0;31m'
 GREEN='\033[0;32m'
