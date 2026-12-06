@@ -6,11 +6,12 @@
 : "${GROUP:=$(getent group "${GID}" | cut -d: -f1)}"
 : "${GIT_CONFIG_DIR:=${HOME}/.config/git}"
 
+"${GIT_CONFIG_DIR}"
 # 2. Set if unset
 export USER HOME UID GIT_CONFIG_DIR
 check_script_dir() { (
 # 3. Check if SCRIPT_DIR is at or inside "$HOME/.config/git"
-TARGET_DIR=$(realpath -- "$HOME/.config/git" 2>/dev/null || readlink -f -- "$HOME/.config/git")
+TARGET_DIR=$(realpath -- "${GIT_CONFIG_DIR}" 2>/dev/null || readlink -f -- "${GIT_CONFIG_DIR}" )
 case "$SCRIPT_DIR/" in
     "$TARGET_DIR/"*) return 0 2>/dev/null ;; esac 
 ); }
@@ -64,6 +65,7 @@ checks
          GIT_SSH_AUTH_SOCK=/run/user/"${UID}"/git_agent/git_ssh_agent.sock
          SSH_ASKPASS='' SSH_ASKPASS_REQUIRE=never DISPLAY='' SSH_PKCS11_PROVIDER=''
          export GIT_SSH_AUTH_SOCK SSH_ASKPASS_REQUIRE
-}; 
+  }
+
      git_agent() { ( set_env; SSH_AUTH_SOCK="$GIT_SSH_AUTH_SOCK" SSH_AGENT_PID="$GIT_SSH_AGENT_PID" ssh-agent "$@"; ); }
      git_add() { ( set_env; SSH_AUTH_SOCK="$GIT_SSH_AUTH_SOCK" SSH_AGENT_PID="$GIT_SSH_AGENT_PID" ssh-add "$@"; ); }
