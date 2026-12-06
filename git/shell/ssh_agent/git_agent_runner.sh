@@ -4,11 +4,10 @@
 : "${UID:=$(getent passwd "$USER" | cut -d: -f4)}"
 : "${GIT_CONFIG_DIR:=${HOME}/.config/git}"
 main() (
-DASH_SOURCE=$(realpath -- "$0" 2>/dev/null || readlink -f -- "$0")
-SCRIPT_DIR=$(dirname -- "$DASH_SOURCE")
 
-trysrc() { for FILE in "$@"; do if [ -r "${FILE}" ]; then . "${FILE}"; break; fi; done }
-trysrc "${GIT_CONFIG_DIR}/shell/ssh_agent/common.sh" "${GIT_CONFIG_DIR}/git/shell/ssh_agent/common.sh"
+trysrc() { if [ -r "${1}" ]; then . "${1}"; fi; }
+trysrc "${GIT_CONFIG_DIR}/shell/ssh_agent/common.sh"
+trysrc "${GIT_CONFIG_DIR}/git/shell/ssh_agent/common.sh"
 
 message() { (
 RED='\033[0;31m'
