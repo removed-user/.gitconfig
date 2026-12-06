@@ -5,7 +5,7 @@
 : "${GIT_CONFIG_DIR:=${HOME}/.config/git}"
 
 # 2. Set if unset
-export USER HOME UID
+export USER HOME UID GIT_CONFIG_DIR
 check_script_dir() { (
 # 3. Check if SCRIPT_DIR is at or inside "$HOME/.config/git"
 TARGET_DIR=$(realpath -- "$HOME/.config/git" 2>/dev/null || readlink -f -- "$HOME/.config/git")
