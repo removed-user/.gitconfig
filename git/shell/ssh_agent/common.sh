@@ -6,11 +6,12 @@ HOME="${HOME:-/home/${USER}}"
 
 ensure_agent_dir() { ( if [ ! -d /run/user/"${_UID_}"/git_agent ]; then sudo mkdir -p /run/user/"${_UID_}"/git_agent && sudo chown -R /run/user/"${_UID_}"/git_agent "${USER}":"${USER}"; fi; ); }
 
-check_ssh_sk_helper() { ( if ldd "${SSH_SK_HELPER}" | grep libfido2 2>&1 >/dev/null; then return 0; else printf 'Error:\n'; printf '\t%s %s %s\n' 'Provided SSH_SK_HELPER:' "${SSH_SK_HELPER}" 'Does Not support libfido2'; fi; ); }
+check_ssh_sk_helper() { ( if ldd "${SSH_SK_HELPER}" | grep libfido2 2>&1 >/dev/null; then return 0; else return 1; fi; ); }
 
 checks() {
-check_ssh_sk_helper
 ensure_agent_dir
+check_ssh_sk_helper || printf 'Error:\n'; printf '\t%s %s %s\n' 'Provided SSH_SK_HELPER:' "${SSH_SK_HELPER}" 'Does Not support libfido2'
+
 if [ ! -x /usr/bin/fido2-token ] && [ ! -x /bin/fido2-token ]; then 
 printf 'Missing: fido2-token' >&2
 printf 'Please Install:\n "apt install fido2-tools"' >&2
