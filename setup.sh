@@ -17,9 +17,10 @@ case "$SCRIPT_DIR" in
      *) 
  rm -rf "${TARGET_DIR}" || true
  [ ! -d "${TARGET_DIR}" ] && mkdir -p "${TARGET_DIR}"
- git_dir_init ;; 
+ git_dir_init
+ cd "${TARGET_DIR}"
+ ;; 
     esac 
 
-cd "${TARGET_DIR}"
 git reset --hard HEAD
 git pull
