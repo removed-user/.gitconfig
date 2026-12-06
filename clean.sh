@@ -1,4 +1,4 @@
-#!/bin/sh 
+#!/bin/dash 
 set -e
 THIS_FILES_PATH=$(realpath -- "$0" 2>/dev/null || readlink -f -- "$0")
 SCRIPT_DIR=$(dirname -- "$THIS_FILES_PATH")
