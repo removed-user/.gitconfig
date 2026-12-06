@@ -39,7 +39,7 @@ info() ( message CYAN "$@"; )
 
 
 ## Common checks 
-ensure_agent_dir() { ( if [ ! -d /run/user/"${_UID_}"/git_agent ]; then sudo mkdir -p /run/user/"${_UID_}"/git_agent && sudo chown -R /run/user/"${_UID_}"/git_agent "${USER}":"${USER}"; fi; ); }
+ensure_agent_dir() { ( if [ ! -d /run/user/"${UID}"/git_agent ]; then sudo mkdir -p /run/user/"${UID}"/git_agent && sudo chown -R /run/user/"${UID}"/git_agent "${USER}":"${USER}"; fi; ); }
 check_ssh_sk_helper() { ( if ldd "${SSH_SK_HELPER}" | grep libfido2 2>&1 >/dev/null; then return 0; else return 1; fi; ); }
 
 checks() {
