@@ -1,9 +1,22 @@
 #!/bin/dash
-_UID_="$(id -u)"
-UID="${UID:-$(id -u)}" || true
-USER="${USER:-$(id -un)}"
-HOME="${HOME:-/home/${USER}}"
+DASH_SOURCE=$(realpath -- "$0" 2>/dev/null || readlink -f -- "$0")
+SCRIPT_DIR=$(dirname -- "$DASH_SOURCE")
 
+: "${USER:=$(id -un)}"
+: "${HOME:=$(getent passwd "$USER" | cut -d: -f6)}"
+: "${UID:=$(getent passwd "$USER" | cut -d: -f4)}"
+_UID_="${UID}"
+
+# 2. Set if unset
+export USER HOME UID _UID_
+check_script_dir() { (
+# 3. Check if SCRIPT_DIR is at or inside "$HOME/.config/git"
+TARGET_DIR=$(realpath -- "$HOME/.config/git" 2>/dev/null || readlink -f -- "$HOME/.config/git")
+case "$SCRIPT_DIR/" in
+    "$TARGET_DIR/"*) return 0 2>/dev/null ;; esac 
+); }
+
+## Error/Status Messages
 message() { (
 RED='\033[0;31m'
 GREEN='\033[0;32m'
@@ -24,8 +37,9 @@ err() ( message RED "$@"; )
 fx() ( message ORANGE "$@"; )
 info() ( message CYAN "$@"; )
 
-ensure_agent_dir() { ( if [ ! -d /run/user/"${_UID_}"/git_agent ]; then sudo mkdir -p /run/user/"${_UID_}"/git_agent && sudo chown -R /run/user/"${_UID_}"/git_agent "${USER}":"${USER}"; fi; ); }
 
+## Common checks 
+ensure_agent_dir() { ( if [ ! -d /run/user/"${_UID_}"/git_agent ]; then sudo mkdir -p /run/user/"${_UID_}"/git_agent && sudo chown -R /run/user/"${_UID_}"/git_agent "${USER}":"${USER}"; fi; ); }
 check_ssh_sk_helper() { ( if ldd "${SSH_SK_HELPER}" | grep libfido2 2>&1 >/dev/null; then return 0; else return 1; fi; ); }
 
 checks() {
@@ -53,11 +67,10 @@ export GIT_CONFIG_DIR
 }
 
   set_env() {       
-         PIDFILE=/run/user/"${_UID_}"/git_agent/git_ssh_agent.pid
-         export GIT_SSH_AUTH_SOCK=/run/user/"${_UID_}"/git_agent/git_ssh_agent.sock
+         PIDFILE=/run/user/"${UID}"/git_agent/git_ssh_agent.pid
+         GIT_SSH_AUTH_SOCK=/run/user/"${UID}"/git_agent/git_ssh_agent.sock
          SSH_ASKPASS='' SSH_ASKPASS_REQUIRE=never DISPLAY='' SSH_PKCS11_PROVIDER=''
-
-
+         export GIT_SSH_AUTH_SOCK SSH_ASKPASS_REQUIRE
 set_git_config_dir
 }; 
      git_agent() { ( set_env; SSH_AUTH_SOCK="$GIT_SSH_AUTH_SOCK" SSH_AGENT_PID="$GIT_SSH_AGENT_PID" ssh-agent "$@"; ); }
