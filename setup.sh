@@ -3,8 +3,9 @@ set -eu
 DASH_SOURCE=$(realpath -- "$0" 2>/dev/null || readlink -f -- "$0")
 SCRIPT_DIR=$(dirname -- "$DASH_SOURCE")
 
-TARGET_DIR=$(realpath -- "$HOME/.config/git" 2>/dev/null || readlink -f -- "$HOME/.config/git")
 REPO_ROOT="$(git rev-parse --show-toplevel)"
+PREFIX="$(git rev-parse --show-prefix)"
+TARGET_DIR=$(realpath -- "$HOME/.config/git" 2>/dev/null || readlink -f -- "$HOME/.config/git")
 
 git_dir_init() { 
    cd "$SCRIPT_DIR" 
