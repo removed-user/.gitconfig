@@ -34,6 +34,18 @@ info() ( message CYAN "$@"; )
 ## Common checks 
 ensure_agent_dir() { (set -eu; if [ ! -d /run/user/"${UID}"/git_agent ]; then sudo mkdir -p /run/user/"${UID}"/git_agent && sudo chown -R "${USER}":"${GROUP}" /run/user/"${UID}"/git_agent ; fi; ); }
 check_ssh_sk_helper() { (set -eu; if ldd "${SSH_SK_HELPER}" | grep libfido2 2>&1 >/dev/null; then return 0; else return 1; fi; ); }
+get_first_bin() ( for ITEM in "$@"; do if [ -x "${ITEM}" ]; then printf "${ITEM}"; return 0; fi; done; return 1)
+get_first_file() ( for ITEM in "$@"; do if [ -f "${ITEM}" ]; then printf "${ITEM}"; return 0; fi; done; return 1)
+
+
+
+
+  for SK_HELPER in /lib/openssh/ssh-sk-helper /usr/lib/openssh/ssh-sk-helper; do
+    if [ -x "${SK_HELPER}" ]; then
+        export SSH_SK_HELPER="$helper"
+        break
+    fi; done
+
 
 checks() {
   ensure_agent_dir
@@ -43,12 +55,7 @@ checks() {
     fx 'Please Install: fido2-tools'
     info '"apt install fido2-tools"' 
   fi
-
-  for SK_HELPER in /lib/openssh/ssh-sk-helper /usr/lib/openssh/ssh-sk-helper; do
-    if [ -x "${SK_HELPER}" ]; then
-        export SSH_SK_HELPER="$helper"
-        break
-    fi; done
+  
       check_ssh_sk_helper || err 'Provided SSH_SK_HELPER: '"${SSH_SK_HELPER}"' Does Not support libfido2'
   }
 
