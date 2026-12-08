@@ -12,6 +12,15 @@ git_dir_init() {
    git init --separate-git-dir "${TARGET_DIR}/.git"
  }
 
+# 3. Check if SCRIPT_DIR is at or inside "$HOME/.config/git"
+## TARGET_DIR=$(realpath -- "${GIT_CONFIG_DIR}" 2>/dev/null || readlink -f -- "${GIT_CONFIG_DIR}" )
+## case "$SCRIPT_DIR/" in
+##     "$TARGET_DIR/"*) return 0 2>/dev/null ;; esac 
+## ); }
+
+
+
+
 [ -e "$HOME/.gitconfig" ] && mv "$HOME/.gitconfig" "$HOME/.gitconfig.bak"
 [ ! -d "$HOME/.ssh" ] && mkdir "$HOME/.ssh"
 
