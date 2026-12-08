@@ -17,15 +17,6 @@ set_once_at_start
 
 main() (
 
-### ## Get/Set Environment + PID
-###  set_env() {
-###    SSH_AUTH_SOCK="${GIT_SSH_AUTH_SOCK:-}"
-###    [ -n "${GIT_SSH_AGENT_PID}" ] && SSH_AGENT_PID="${GIT_SSH_AGENT_PID:-}" export GIT_SSH_AGENT_PID SSH_AGENT_PID || unset GIT_SSH_AGENT_PID SSH_AGENT_PID
-###    export GIT_SSH_AUTH_SOCK SSH_AUTH_SOCK
-###    # SSH_SK_PROVIDER=''
-###   }
-
-
 status() {
 HAS_PIDFILE=n; HAS_SOCKET=n; PID_SET=n; VALID_PID=n; STALE_PID=n; ORPHAN=n;  RUNNING=n; KEYS_LOADED=n; STALE_SOCKET=n
       pidfile_exists() { HAS_PIDFILE=n; [ -r "$PIDFILE" ] && HAS_PIDFILE=y || HAS_PIDFILE=n; [ "$HAS_PIDFILE" = y ]; }
