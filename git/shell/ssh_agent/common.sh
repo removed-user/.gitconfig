@@ -44,11 +44,8 @@ export SSH_SK_HELPER="$(get_first_bin /lib/openssh/ssh-sk-helper /usr/lib/openss
 checks() {
   ensure_agent_dir
 
-  if [ ! -x /usr/bin/fido2-token ] && [ ! -x /bin/fido2-token ]; then 
-    err 'Missing: fido2-token'
-    fx 'Please Install: fido2-tools'
-    info '"apt install fido2-tools"' 
-  fi
+2>&1 1>/dev/null get_first_bin /bin/fido2-token /usr/bin/fido2-token ||\
+{ err 'Missing: fido2-token'; fx 'Please Install: fido2-tools'; info '"apt install fido2-tools"' }
   
       check_ssh_sk_helper || err 'Provided SSH_SK_HELPER: '"${SSH_SK_HELPER}"' Does Not support libfido2'
   }
