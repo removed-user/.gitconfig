@@ -1,5 +1,4 @@
 #!/bin/dash
-
 : "${USER:=$(id -un)}"
 : "${HOME:=$(getent passwd "$USER" | cut -d: -f6)}"
 : "${UID:=$(getent passwd "$USER" | cut -d: -f3)}"
