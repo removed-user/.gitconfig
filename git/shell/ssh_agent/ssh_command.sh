@@ -12,22 +12,24 @@ AGENT_PREFIX_DIR="${GIT_CONFIG_DIR}"/"$(get_agent_dir)"
  ## Get/Set Environment + PID
     set_env
 
-print_startup_info() {
+maybe_print_startup_info() { (
     caller_name=$(ps -p "$PPID" -o comm= 2>/dev/null)
     caller_args=$(ps -p "$PPID" -o args= 2>/dev/null)
 
+case "${caller_name}" in
+    *git*) ;;
+        *)
     printf '=== SSH Wrapper Startup ===\n' >&2
     printf '  Script : %s (PID: %s)\n' "${0##*/}" "$$" >&2
     printf '  Caller : %s (PPID: %s)\n' "${caller_name:-unknown}" "$PPID" >&2
     printf '  Command: %s\n' "${caller_args:-unknown}" >&2
     printf '  Args   : %s\n' "${*:-none}" >&2
     printf '===========================\n' >&2
-}
+;;
+    esac
+); }
 
-case "${caller_name}" in
-    *git*) ;;
-    *) print_startup_info ;;
-esac
+maybe_print_startup_info
 
 [ -z "$GIT_SSH_AGENT_PID" ] && if [ -r "$PIDFILE" ]; then
 read -r GIT_SSH_AGENT_PID < "$PIDFILE"; else 
