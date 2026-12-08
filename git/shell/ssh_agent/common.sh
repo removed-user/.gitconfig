@@ -45,7 +45,7 @@ checks() {
   ensure_agent_dir
   check_ssh_sk_helper || err 'Provided SSH_SK_HELPER: '"${SSH_SK_HELPER}"' Does Not support libfido2'
 
-  if [ ! -x /us/bin/fido2-token ] && [ ! -x /bin/fido2-token ]; then 
+  if [ ! -x /usr/bin/fido2-token ] && [ ! -x /bin/fido2-token ]; then 
     err 'Missing: fido2-token'
     fx 'Please Install: fido2-tools'
     info '"apt install fido2-tools"' 
