@@ -2,15 +2,18 @@
 set -eu
 DASH_SOURCE=$(realpath -- "$0" 2>/dev/null || readlink -f -- "$0")
 SCRIPT_DIR=$(dirname -- "$DASH_SOURCE")
-
-REPO_ROOT="$(git rev-parse --show-toplevel)"
-PREFIX="$(git rev-parse --show-prefix)"
+# PREFIX="$(git rev-parse --show-prefix)"
 TARGET_DIR=$(realpath -- "$HOME/.config/git" 2>/dev/null || readlink -f -- "$HOME/.config/git")
 
-git_dir_init() { 
-   cd "$SCRIPT_DIR" 
+get_git_config_dir() { ( DASH_SOURCE=$(realpath -- "$0" 2>/dev/null || readlink -f -- "$0"); git -C "$(dirname -- "$DASH_SOURCE")" rev-parse --show-toplevel | sed 's|/$||; /^$/s|^|.|'); }
+CONFIG_ROOT_DIR="$(get_git_config_dir)"
+
+
+git_dir_init() { (
+cd "$SCRIPT_DIR" 
+
    git init --separate-git-dir "${TARGET_DIR}/.git"
- }
+); }
 
 # 3. Check if SCRIPT_DIR is at or inside "$HOME/.config/git"
 ## TARGET_DIR=$(realpath -- "${GIT_CONFIG_DIR}" 2>/dev/null || readlink -f -- "${GIT_CONFIG_DIR}" )
