@@ -8,7 +8,6 @@
 
 # 2. Set if unset
 export USER HOME UID GIT_CONFIG_DIR
-check_script_dir() { (
 
 ## Error/Status Messages
 message() { (
