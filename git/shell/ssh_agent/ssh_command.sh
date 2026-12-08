@@ -6,11 +6,8 @@
 : "${GROUP:=$(getent group "${GID}" | cut -d: -f1)}"
 : "${GIT_CONFIG_DIR:=${HOME}/.config/git}"
 main() (
-AGEBT_PREFIX_DIR="$(git rev-parse --show-prefix)"
-
-
-trysrc() { if [ -r "${1}" ]; then . "${1}"; fi; }
-trysrc "${GIT_CONFIG_DIR}/shell/ssh_agent/common.sh" || trysrc "${GIT_CONFIG_DIR}/git/shell/ssh_agent/common.sh"
+AGENT_PREFIX_DIR="$(git rev-parse --show-prefix)"
+. "${AGENT_PREFIX_DIR}/common.sh"
 
  ## Get/Set Environment + PID
     set_env
