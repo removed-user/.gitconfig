@@ -1,4 +1,5 @@
-#!/bin/dash -eu
+#!/bin/dash
+
 : "${USER:=$(id -un)}"
 : "${HOME:=$(getent passwd "$USER" | cut -d: -f6)}"
 : "${UID:=$(getent passwd "$USER" | cut -d: -f3)}"
@@ -31,12 +32,11 @@ fx() ( message ORANGE "$@"; )
 info() ( message CYAN "$@"; )
 
 ## Common checks 
-ensure_agent_dir() { ( if [ ! -d /run/user/"${UID}"/git_agent ]; then sudo mkdir -p /run/user/"${UID}"/git_agent && sudo chown -R "${USER}":"${GROUP}" /run/user/"${UID}"/git_agent ; fi; ); }
-check_ssh_sk_helper() { ( if ldd "${SSH_SK_HELPER}" | grep libfido2 2>&1 >/dev/null; then return 0; else return 1; fi; ); }
+ensure_agent_dir() { (set -eu; if [ ! -d /run/user/"${UID}"/git_agent ]; then sudo mkdir -p /run/user/"${UID}"/git_agent && sudo chown -R "${USER}":"${GROUP}" /run/user/"${UID}"/git_agent ; fi; ); }
+check_ssh_sk_helper() { (set -eu; if ldd "${SSH_SK_HELPER}" | grep libfido2 2>&1 >/dev/null; then return 0; else return 1; fi; ); }
 
 checks() {
   ensure_agent_dir
-  check_ssh_sk_helper || err 'Provided SSH_SK_HELPER: '"${SSH_SK_HELPER}"' Does Not support libfido2'
 
   if [ ! -x /usr/bin/fido2-token ] && [ ! -x /bin/fido2-token ]; then 
     err 'Missing: fido2-token'
@@ -49,6 +49,7 @@ checks() {
         export SSH_SK_HELPER="$helper"
         break
     fi; done
+      check_ssh_sk_helper || err 'Provided SSH_SK_HELPER: '"${SSH_SK_HELPER}"' Does Not support libfido2'
   }
 
 checks
