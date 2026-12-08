@@ -17,7 +17,7 @@ GREEN='\033[0;32m'
 ORANGE='\033[0;33m' 
 CYAN='\033[0;36m' 
 CLR='\033[0m'
-
+# shellcheck disable=SC2124
 COLOR="${1}";  [ $# -gt 0 ] && shift; MESSAGE="${@}"
    case $COLOR in
     GREEN) printf '%b%s%b: %s\n' "${GREEN}" '[STATUS]' "${CLR}" "${MESSAGE}" >&2;;
