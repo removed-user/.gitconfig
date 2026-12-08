@@ -18,9 +18,6 @@ set_once_at_start
 
 main() (
 
-
-message() { (
-
  ## Get/Set Environment + PID
   set_env() {
     SSH_AUTH_SOCK="${GIT_SSH_AUTH_SOCK:-}"
