@@ -6,7 +6,6 @@
 : "${GROUP:=$(getent group "${GID}" | cut -d: -f1)}"
 : "${GIT_CONFIG_DIR:=${HOME}/.config/git}"
 
-"${GIT_CONFIG_DIR}"
 # 2. Set if unset
 export USER HOME UID GIT_CONFIG_DIR
 check_script_dir() { (
