@@ -8,7 +8,7 @@
 : "${GIT_CONFIG_DIR:=${HOME}/.config/git}"
 
 # 2. Set if unset
-export USER HOME UID GIT_CONFIG_DIR
+export USER HOME UID GID GROUP GIT_CONFIG_DIR
 
 ## Error/Status Messages
 message() { (
