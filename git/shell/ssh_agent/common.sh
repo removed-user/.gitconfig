@@ -51,6 +51,7 @@ checks
   set_env() {       
          PIDFILE=/run/user/"${UID}"/git_agent/git_ssh_agent.pid
          GIT_SSH_AUTH_SOCK=/run/user/"${UID}"/git_agent/git_ssh_agent.sock
+         GIT_SSH_AGENT_PID="${GIT_SSH_AGENT_PID:-}" 
          SSH_ASKPASS=''
          SSH_ASKPASS_REQUIRE=never
          DISPLAY=''
