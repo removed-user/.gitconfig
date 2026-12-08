@@ -7,10 +7,7 @@
 : "${GIT_CONFIG_DIR:=${HOME}/.config/git}"
 main() (
 AGENT_PREFIX_DIR="$(git rev-parse --show-prefix)"
-
-
-trysrc() { if [ -r "${1}" ]; then . "${1}"; fi; }
-trysrc "${GIT_CONFIG_DIR}/shell/ssh_agent/common.sh" || trysrc "${GIT_CONFIG_DIR}/git/shell/ssh_agent/common.sh"
+. "${AGENT_PREFIX_DIR}/common.sh"
 
 message() { (
 RED='\033[0;31m'
