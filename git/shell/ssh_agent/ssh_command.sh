@@ -96,7 +96,7 @@ opt PasswordAuthentication=no
 opt GSSAPIDelegateCredentials=no
 opt EnableEscapeCommandline=no
 opt KbdInteractiveAuthentication=no
-opt IdentityAgent=/run/user/"${UID}"/git_agent/git_ssh_agent.sock
+opt IdentityAgent="${GIT_SSH_AUTH_SOCK}"
 
 opt SessionType=default
 opt ForkAfterAuthentication=no
