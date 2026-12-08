@@ -21,7 +21,7 @@ status() {
 HAS_PIDFILE=n; HAS_SOCKET=n; PID_SET=n; VALID_PID=n; STALE_PID=n; ORPHAN=n;  RUNNING=n; KEYS_LOADED=n; STALE_SOCKET=n
       pidfile_exists() { HAS_PIDFILE=n; [ -r "$PIDFILE" ] && HAS_PIDFILE=y || HAS_PIDFILE=n; [ "$HAS_PIDFILE" = y ]; }
       socket_exists() { HAS_SOCKET=n; [ -S "$GIT_SSH_AUTH_SOCK" ] && HAS_SOCKET=y || HAS_SOCKET=n; [ "$HAS_SOCKET" = y ]; }
-      pid_set() { case "${GIT_SSH_AGENT_PID:-}" in ''|0*|*[!0-9]*) unset GIT_SSH_AGENT_PID PID_SOURCE; PID_SET=n ;; [1-9]*) PID_SET=y PID_SOURCE="${1:-}";; esac; }
+      pid_set() { case "${GIT_SSH_AGENT_PID:-}" in ''|0*|*[!0-9]*) GIT_SSH_AGENT_PID="" PID_SOURCE=none; PID_SET=n ;; [1-9]*) PID_SET=y PID_SOURCE="${1:-}";; esac; }
 
    get_pid() {
       try_read_pidfile() { GIT_SSH_AGENT_PID=""; case "$HAS_PIDFILE" in n) PID_SET=n ;; y) read -r GIT_SSH_AGENT_PID < "$PIDFILE" || true ;; *) return 1 ;; esac; pid_set "pidfile"; }
