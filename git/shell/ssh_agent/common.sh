@@ -61,5 +61,6 @@ checks
          export GIT_SSH_AUTH_SOCK SSH_ASKPASS_REQUIRE
   }
 
+  ## Generic: Inject env into ssh-* on every call; for testing/checking states
      git_agent() { ( set -eu; set_env; SSH_AUTH_SOCK="$GIT_SSH_AUTH_SOCK" SSH_AGENT_PID="$GIT_SSH_AGENT_PID" ssh-agent "$@"; ); }
      git_add()   { ( set -eu; set_env; SSH_AUTH_SOCK="$GIT_SSH_AUTH_SOCK" SSH_AGENT_PID="$GIT_SSH_AGENT_PID" ssh-add "$@"; ); }
