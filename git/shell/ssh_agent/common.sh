@@ -7,7 +7,7 @@
 : "${GROUP:=$(getent group "${GID}" | cut -d: -f1)}"
 : "${GIT_CONFIG_DIR:=${HOME}/.config/git}"
 
-# 2. Set if unset
+# 2. Set if not set
 export USER HOME UID GID GROUP GIT_CONFIG_DIR
 
 ## Error/Status Messages
