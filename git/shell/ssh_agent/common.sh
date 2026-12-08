@@ -9,11 +9,6 @@
 # 2. Set if unset
 export USER HOME UID GIT_CONFIG_DIR
 check_script_dir() { (
-# 3. Check if SCRIPT_DIR is at or inside "$HOME/.config/git"
-TARGET_DIR=$(realpath -- "${GIT_CONFIG_DIR}" 2>/dev/null || readlink -f -- "${GIT_CONFIG_DIR}" )
-case "$SCRIPT_DIR/" in
-    "$TARGET_DIR/"*) return 0 2>/dev/null ;; esac 
-); }
 
 ## Error/Status Messages
 message() { (
