@@ -8,15 +8,12 @@
 : "${GIT_CONFIG_DIR:=${HOME}/.config/git}"
 set_once_at_start() {
 # set ( EXTERNAL_ .. AUTH_SOCK AGENT_PID ); PIDFILE and GIT_SSH_AUTH_SOCK variables.
-   [ -n "${RUN_SET_ONCE}" ] && { unset RUN_SET_ONCE;       
-   GIT_SSH_AUTH_SOCK=/run/user/"${UID}"/git_agent/git_ssh_agent.sock
-   PIDFILE=/run/user/"${UID}"/git_agent/git_ssh_agent.pid
    EXTERNAL_AUTH_SOCK="${SSH_AUTH_SOCK:-}"
    EXTERNAL_AGENT_PID="${SSH_AGENT_PID:-}";
 get_agent_dir() ( DASH_SOURCE=$(realpath -- "$0" 2>/dev/null || readlink -f -- "$0"); git -C "$(dirname -- "$DASH_SOURCE")" rev-parse --show-prefix | sed 's|/$||; /^$/s|^|.|' )
 AGENT_PREFIX_DIR="${GIT_CONFIG_DIR}"/"$(get_agent_dir)"
 . "${AGENT_PREFIX_DIR}/common.sh"
-         }; }
+         }
 set_once_at_start
 
 main() (
