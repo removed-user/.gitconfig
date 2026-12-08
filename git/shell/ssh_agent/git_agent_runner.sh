@@ -102,9 +102,6 @@ esac
 }
 
 ## Startup and Wrappers
-  ## Generic: Inject env into ssh-* on every call; for testing/checking states
-     git_agent() { ( set_env; SSH_AUTH_SOCK="$GIT_SSH_AUTH_SOCK" SSH_AGENT_PID="$GIT_SSH_AGENT_PID" ssh-agent "$@"; ); }
-     git_add() { ( set_env; SSH_AUTH_SOCK="$GIT_SSH_AUTH_SOCK" SSH_AGENT_PID="$GIT_SSH_AGENT_PID" ssh-add "$@"; ); }
    ### Execution: for "actual usage"
     #### Adds to the env set by git_agent; Sets options for command, starts agent, and creates "${PIDFILE}"
      git_agent_start() { ( set_env; git_agent -P '' -sa "$GIT_SSH_AUTH_SOCK" | awk 'NR == 2{gsub(/SSH_AGENT_PID=|;/, ""); print $1}' > "$PIDFILE"; ); }
