@@ -93,7 +93,7 @@ socket_status() {
         END { if (count > 0) print toupper(mode) ":" first_pid ":" count }'
         ); }
 
-case $1 in
+case "${1:-}" in
 pid) get_pid && pid_status ;;
 sock) socket_status ;;
 all)  get_pid && pid_status; socket_status; agent_status ;;
