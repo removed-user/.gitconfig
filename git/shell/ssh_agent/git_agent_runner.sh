@@ -6,7 +6,7 @@
 : "${GROUP:=$(getent group "${GID}" | cut -d: -f1)}"
 : "${GIT_CONFIG_DIR:=${HOME}/.config/git}"
 main() (
-AGENT_PREFIX_DIR="$(git rev-parse --show-toplevel)/$(git rev-parse --show-prefix)"
+AGENT_PREFIX_DIR="${GIT_CONFIG_DIR}/$(git rev-parse --show-prefix)"
 . "${AGENT_PREFIX_DIR}/common.sh"
 
 message() { (
