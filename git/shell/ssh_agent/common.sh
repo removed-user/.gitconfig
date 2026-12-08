@@ -1,5 +1,4 @@
 #!/bin/dash
-
 : "${USER:=$(id -un)}"
 : "${HOME:=$(getent passwd "$USER" | cut -d: -f6)}"
 : "${UID:=$(getent passwd "$USER" | cut -d: -f3)}"
@@ -57,6 +56,7 @@ checks
          DISPLAY=''
          SSH_PKCS11_PROVIDER=''
          export GIT_SSH_AUTH_SOCK SSH_ASKPASS_REQUIRE PIDFILE SSH_PKCS11_PROVIDER DISPLAY SSH_ASKPASS
+        # SSH_SK_PROVIDER=''
   }
 
   ## Generic: Inject env into ssh-* on every call; for testing/checking states
