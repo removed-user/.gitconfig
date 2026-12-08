@@ -33,7 +33,7 @@ info() ( message CYAN "$@"; )
 
 ## Common checks 
 ensure_agent_dir() { (set -eu; if [ ! -d /run/user/"${UID}"/git_agent ]; then sudo mkdir -p /run/user/"${UID}"/git_agent && sudo chown -R "${USER}":"${GROUP}" /run/user/"${UID}"/git_agent ; fi; ); }
-check_ssh_sk_helper() { (set -eu; if ldd "${SSH_SK_HELPER}" | grep libfido2 2>&1 >/dev/null; then return 0; else err 'Provided SSH_SK_HELPER: '"${SSH_SK_HELPER}"' Does Not support libfido2'; return 1; fi; ); }
+check_ssh_sk_helper() { (set -eu; if ldd "${SSH_SK_HELPER}" | grep libfido2 >/dev/null 2>&1; then return 0; else err 'Provided SSH_SK_HELPER: '"${SSH_SK_HELPER}"' Does Not support libfido2'; return 1; fi; ); }
 get_first_bin() ( for ITEM in "$@"; do if [ -x "${ITEM}" ]; then echo "${ITEM}"; return 0; fi; done; return 1 )
 get_first_file() ( for ITEM in "$@"; do if [ -f "${ITEM}" ]; then echo "${ITEM}"; return 0; fi; done; return 1 )
 
