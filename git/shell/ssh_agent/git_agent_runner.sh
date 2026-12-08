@@ -18,13 +18,13 @@ set_once_at_start
 
 main() (
 
- ## Get/Set Environment + PID
-  set_env() {
-    SSH_AUTH_SOCK="${GIT_SSH_AUTH_SOCK:-}"
-    [ -n "${GIT_SSH_AGENT_PID}" ] && SSH_AGENT_PID="${GIT_SSH_AGENT_PID:-}" export GIT_SSH_AGENT_PID SSH_AGENT_PID || unset GIT_SSH_AGENT_PID SSH_AGENT_PID
-    export GIT_SSH_AUTH_SOCK SSH_AUTH_SOCK
-    # SSH_SK_PROVIDER=''
-   }
+### ## Get/Set Environment + PID
+###  set_env() {
+###    SSH_AUTH_SOCK="${GIT_SSH_AUTH_SOCK:-}"
+###    [ -n "${GIT_SSH_AGENT_PID}" ] && SSH_AGENT_PID="${GIT_SSH_AGENT_PID:-}" export GIT_SSH_AGENT_PID SSH_AGENT_PID || unset GIT_SSH_AGENT_PID SSH_AGENT_PID
+###    export GIT_SSH_AUTH_SOCK SSH_AUTH_SOCK
+###    # SSH_SK_PROVIDER=''
+###   }
 
 
 status() {
