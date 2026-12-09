@@ -41,12 +41,12 @@ item_exists() {
 report_missing() ( case "${binary:-${1}}" in fido2-token|fido2-cred|fido2-assert) PKG='libfido2-tools' ;; rg|ripgrep) PKG='ripgrep' ;; nvim|neovim) PKG='neovim' ;; fzf) PKG='fzf' ;;  bat|batcat) PKG='bat batcat' ;; ssh-sk-helper|ssh-pkcs11-helper|ssh-keygen|ssh-keyscan|ssh-keysign|ssh|ssh-add|ssh-agent|ssh-argv0|ssh-copy-id) PKG='openssh-client' ;; esac ; err 'Missing: '"${binary}"; fx 'Please Install: '"${PKG}"; info 'apt install '"${PKG}" )
 for ITEM in "$@"; do 
            if [ -x "/bin/${ITEM}" ] || [ -x "/usr/bin/${ITEM}" ];
-              then break
+              then continue
          elif [ -x "/lib/${ITEM}" ] || [ -x "/usr/lib/${ITEM}" ]; 
-              then break
+              then continue
          elif [ -x "/lib/openssh/${ITEM}" ] || [ -x "/usr/lib/openssh/${ITEM}" ];
               then if [ "${ITEM}" = "ssh-sk-helper" ];
-                   then if [ -x "/lib/openssh/${ITEM}" ]; then export SSH_SK_HELPER="/lib/openssh/${ITEM}"; break
+                   then if [ -x "/lib/openssh/${ITEM}" ]; then export SSH_SK_HELPER="/lib/openssh/${ITEM}"; continue
                       elif [ -x "/usr/lib/openssh/${ITEM}" ]; then export SSH_SK_HELPER="/usr/lib/openssh/${ITEM}"; 
                         fi; fi; 
          else report_missing "${ITEM}"; fi
