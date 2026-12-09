@@ -33,31 +33,33 @@ info() ( message CYAN "$@"; )
 ## Common checks 
 ensure_agent_dir() { (set -eu; if [ ! -d /run/user/"${UID}"/git_agent ]; then sudo mkdir -p /run/user/"${UID}"/git_agent && sudo chown -R "${USER}":"${GROUP}" /run/user/"${UID}"/git_agent ; fi; ); }
 check_ssh_sk_helper() { (set -eu; if ldd "${SSH_SK_HELPER}" | grep libfido2 >/dev/null 2>&1; then return 0; else err 'Provided SSH_SK_HELPER: '"${SSH_SK_HELPER}"' Does not support libfido2'; return 1; fi; ); }
-get_first_bin() ( for ITEM in "$@"; do if [ -x "${ITEM}" ]; then echo "${ITEM}"; return 0; fi; done; return 1 )
 
 
 
-export SSH_SK_HELPER="$(get_first_bin /lib/openssh/ssh-sk-helper /usr/lib/openssh/ssh-sk-helper)"
 
-require_pkg() (
-case "${binary:-${1}}" in
-    fido2-token|fido2-cred|fido2-assert) 
-    PKG='libfido2-tools' ;;
-    rg|ripgrep)
-    PKG='ripgrep' ;;
-    nvim|neovim)
-    PKG='neovim' ;;
-     fzf)
-    PKG='fzf' ;;
-    bat|batcat)
-    PKG='bat batcat' ;;
-    ssh-sk-helper|ssh-pkcs11-helper|ssh-keygen|ssh-keyscan|ssh-keysign|ssh|ssh-add|ssh-agent|ssh-argv0|ssh-copy-id)
-    PKG='openssh-client' ;;
-esac
+get_first_bin() {
+    missing=0
+for ITEM in "$@"; do 
+           if [ -x "/bin/${ITEM}" ] || [ -x "/usr/bin/${ITEM}" ];
+              then break
+         elif [ -x "/lib/${ITEM}" ] || [ -x "/usr/lib/${ITEM}" ]; 
+              then break
+         elif [ -x "/lib/openssh/${ITEM}" ] || [ -x "/usr/lib/openssh/${ITEM}" ];
+              then if [ "${ITEM}" == "ssh-sk-helper" ];
+                   then if [ -x "/lib/openssh/${ITEM}" ]; then export SSH_SK_HELPER="/lib/openssh/${ITEM}"; 
+                      elif [ -x "/usr/lib/openssh/${ITEM}" ]; then export SSH_SK_HELPER="/usr/lib/openssh/${ITEM}"; 
+                        fi; fi; 
+         else report_missing "${ITEM}" && return 1; fi
+ done
+    
+}
+
+report_missing() (
+case "${binary:-${1}}" in fido2-token|fido2-cred|fido2-assert) PKG='libfido2-tools' ;; rg|ripgrep) PKG='ripgrep' ;; nvim|neovim) PKG='neovim' ;; fzf) PKG='fzf' ;;  bat|batcat) PKG='bat batcat' ;; ssh-sk-helper|ssh-pkcs11-helper|ssh-keygen|ssh-keyscan|ssh-keysign|ssh|ssh-add|ssh-agent|ssh-argv0|ssh-copy-id) PKG='openssh-client' ;; esac
 err 'Missing: '"${binary}"
 fx 'Please Install: '"${PKG}"
 info 'apt install '"${PKG}"
-    )
+)
 
 
 checks() {
