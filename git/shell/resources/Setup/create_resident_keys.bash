@@ -21,6 +21,9 @@ local APPLICATION='ssh:'"$(get_perhost_value "${PERHOST_CONFIG}"  host.name)"
 local PERHOST_USERNAME="$(get_perhost_value "${PERHOST_CONFIG}"  user.name)"
 local COMMENT="${COMMENT:-Account Key for ${APPLICATION}}"
 local DEVICE=$(fido2-token -L | awk -F ':' '{print $1}')
+#FIXME: Fails if there are/is no device node;
+# Which in-turn requires mdev.conf/udev rules; which yoy have a generator for.
+## create a setup function to generate/run the generator for them 
 
 if [[ ${APPLICATION} == "ssh:github" ]] || [[ ${APPLICATION} == "ssh:github.com" ]];
 then 
