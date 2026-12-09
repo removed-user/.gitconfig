@@ -18,7 +18,7 @@ CYAN='\033[0;36m'
 CLR='\033[0m'
 # shellcheck disable=SC2124
 COLOR="${1}";  [ $# -gt 0 ] && shift; MESSAGE="${@}"
-   case $COLOR in
+   case ${COLOR} in
     GREEN) printf '%b%s%b: %s\n' "${GREEN}" '[STATUS]' "${CLR}" "${MESSAGE}" >&2;;
       RED) printf '%b%s%b: %s\n' "${RED}" '[ERROR]' "${CLR}" "${MESSAGE}" >&2;;
    ORANGE) printf '%b%s%b: %s\n' "${ORANGE}" '[FIXING]' "${CLR}" "${MESSAGE}" >&2;;
