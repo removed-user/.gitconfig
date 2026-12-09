@@ -47,7 +47,7 @@ for ITEM in "$@"; do
          elif [ -x "/lib/${ITEM}" ] || [ -x "/usr/lib/${ITEM}" ]; 
               then break
          elif [ -x "/lib/openssh/${ITEM}" ] || [ -x "/usr/lib/openssh/${ITEM}" ];
-              then if [ "${ITEM}" == "ssh-sk-helper" ];
+              then if [ "${ITEM}" = "ssh-sk-helper" ];
                    then if [ -x "/lib/openssh/${ITEM}" ]; then export SSH_SK_HELPER="/lib/openssh/${ITEM}"; 
                       elif [ -x "/usr/lib/openssh/${ITEM}" ]; then export SSH_SK_HELPER="/usr/lib/openssh/${ITEM}"; 
                         fi; fi; 
