@@ -37,7 +37,7 @@ check_ssh_sk_helper() { (set -eu; if ldd "${SSH_SK_HELPER}" | grep libfido2 >/de
 
 
 
-check_exists() {
+item_exists() {
 report_missing() ( case "${binary:-${1}}" in fido2-token|fido2-cred|fido2-assert) PKG='libfido2-tools' ;; rg|ripgrep) PKG='ripgrep' ;; nvim|neovim) PKG='neovim' ;; fzf) PKG='fzf' ;;  bat|batcat) PKG='bat batcat' ;; ssh-sk-helper|ssh-pkcs11-helper|ssh-keygen|ssh-keyscan|ssh-keysign|ssh|ssh-add|ssh-agent|ssh-argv0|ssh-copy-id) PKG='openssh-client' ;; esac ; err 'Missing: '"${binary}"; fx 'Please Install: '"${PKG}"; info 'apt install '"${PKG}" )
 for ITEM in "$@"; do 
            if [ -x "/bin/${ITEM}" ] || [ -x "/usr/bin/${ITEM}" ];
@@ -46,20 +46,18 @@ for ITEM in "$@"; do
               then break
          elif [ -x "/lib/openssh/${ITEM}" ] || [ -x "/usr/lib/openssh/${ITEM}" ];
               then if [ "${ITEM}" = "ssh-sk-helper" ];
-                   then if [ -x "/lib/openssh/${ITEM}" ]; then export SSH_SK_HELPER="/lib/openssh/${ITEM}"; 
+                   then if [ -x "/lib/openssh/${ITEM}" ]; then export SSH_SK_HELPER="/lib/openssh/${ITEM}"; break
                       elif [ -x "/usr/lib/openssh/${ITEM}" ]; then export SSH_SK_HELPER="/usr/lib/openssh/${ITEM}"; 
                         fi; fi; 
-         else report_missing "${ITEM}" && return 1; fi
- done
-    
+         else report_missing "${ITEM}"; fi
+ done    
 }
+item_exists fido2-token ssh-sk-helper nvim rg fzf
 
-checks() {
 ensure_agent_dir
-1>/dev/null 2>&1 get_first_bin /bin/fido2-token /usr/bin/fido2-token || err 'Missing: fido2-token' && fx 'Please Install: fido2-tools' && info '"apt install fido2-tools"'
-check_ssh_sk_helper; }
+check_ssh_sk_helper
 
-checks
+
 
   set_env() {       
          PIDFILE=/run/user/"${UID}"/git_agent/git_ssh_agent.pid
