@@ -37,8 +37,10 @@ check_ssh_sk_helper() { (set -eu; if ldd "${SSH_SK_HELPER}" | grep libfido2 >/de
 
 
 
-get_first_bin() {
-    missing=0
+check_exists() {
+report_missing() (
+     case "${binary:-${1}}" in fido2-token|fido2-cred|fido2-assert) PKG='libfido2-tools' ;; rg|ripgrep) PKG='ripgrep' ;; nvim|neovim) PKG='neovim' ;; fzf) PKG='fzf' ;;  bat|batcat) PKG='bat batcat' ;; ssh-sk-helper|ssh-pkcs11-helper|ssh-keygen|ssh-keyscan|ssh-keysign|ssh|ssh-add|ssh-agent|ssh-argv0|ssh-copy-id) PKG='openssh-client' ;; esac
+     err 'Missing: '"${binary}"; fx 'Please Install: '"${PKG}"; info 'apt install '"${PKG}" )
 for ITEM in "$@"; do 
            if [ -x "/bin/${ITEM}" ] || [ -x "/usr/bin/${ITEM}" ];
               then break
@@ -53,14 +55,6 @@ for ITEM in "$@"; do
  done
     
 }
-
-report_missing() (
-case "${binary:-${1}}" in fido2-token|fido2-cred|fido2-assert) PKG='libfido2-tools' ;; rg|ripgrep) PKG='ripgrep' ;; nvim|neovim) PKG='neovim' ;; fzf) PKG='fzf' ;;  bat|batcat) PKG='bat batcat' ;; ssh-sk-helper|ssh-pkcs11-helper|ssh-keygen|ssh-keyscan|ssh-keysign|ssh|ssh-add|ssh-agent|ssh-argv0|ssh-copy-id) PKG='openssh-client' ;; esac
-err 'Missing: '"${binary}"
-fx 'Please Install: '"${PKG}"
-info 'apt install '"${PKG}"
-)
-
 
 checks() {
 ensure_agent_dir
