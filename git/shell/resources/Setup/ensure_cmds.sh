@@ -6,20 +6,19 @@ if_cmd() (
     fi
 )
 
-
 require_pkg() (
 case "${1}" in
     fido2-token|fido2-cred|fido2-assert) 
     PKG='libfido2-tools' ;;
-    rg)
+    rg|ripgrep)
     PKG='ripgrep' ;;
-    nvim)
+    nvim|neovim)
     PKG='neovim' ;;
      fzf)
     PKG='fzf' ;;
-     bat|batcat)
+    bat|batcat)
     PKG='bat batcat' ;;
-         ssh)
+    ssh-sk-helper|ssh-pkcs11-helper|ssh-keygen|ssh-keyscan|ssh-keysign|ssh|ssh-add|ssh-agent|ssh-argv0|ssh-copy-id)
     PKG='openssh-client' ;;
 esac
     )
