@@ -20,7 +20,7 @@ set_device() { AUTHENTICATOR_DEVICES=$(fido2-token -L | awk -F ':' '{print $1}')
 ## create a setup function to generate/run the generator for them 
 set_app() {
     HOST="${HOST:-github}"
-    PERHOST_FILE="${HOME}/.config/git/host/perhost/${HOST}"; [ -r "${PERHOST_FILE}" ] || err 'Missing File: '"${PERHOST_FILE}"
+    PERHOST_FILE="${GIT_CONFIG_DIR}/git/host/perhost/${HOST}"; [ -r "${PERHOST_FILE}" ] || err 'Missing File: '"${PERHOST_FILE}"
     USERNAME="$(git config get --file="${PERHOST_FILE}" user.name)"
     APPLICATION='ssh:'"$(git config get --file="${PERHOST_FILE}" host.name)"
     # Workaround githubs broken parser
