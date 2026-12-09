@@ -6,4 +6,5 @@
 > `usb.org`
 ## Inspect your own?
 > Use `usbhid-dump` or `hidrd-convert`,  to inspect your plugged-in devices
+
 #FIXME: Add to the mdev scripts package
