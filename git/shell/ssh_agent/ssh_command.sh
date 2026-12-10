@@ -9,32 +9,29 @@ main() (
 get_agent_dir() ( DASH_SOURCE=$(realpath -- "$0" 2>/dev/null || readlink -f -- "$0"); git -C "$(dirname -- "$DASH_SOURCE")" rev-parse --show-prefix | sed 's|/$||; /^$/s|^|.|' )
 AGENT_PREFIX_DIR="${GIT_CONFIG_DIR}"/"$(get_agent_dir)"
 . "${AGENT_PREFIX_DIR}/common.sh"
- ## Get/Set Environment + PID
-    set_env
+
 
 maybe_print_startup_info() { (
     caller_name=$(ps -p "$PPID" -o comm= 2>/dev/null)
     caller_args=$(ps -p "$PPID" -o args= 2>/dev/null)
+    case "${CALLER}" in
+          git) ;;
+            *)
+        printf '=== SSH Wrapper Startup ===\n' >&2
+        printf '  Script : %s (PID: %s)\n' "${0##*/}" "$$" >&2
+        printf '  Caller : %s (PPID: %s)\n' "${caller_name:-unknown}" "$PPID" >&2
+        printf '  Command: %s\n' "${caller_args:-unknown}" >&2
+        printf '  Args   : %s\n' "${*:-none}" >&2
+        printf '===========================\n' >&2 ;;
+        esac
+      ); }
 
-case "${CALLER}" in
-      git) ;;
-        *)
-    printf '=== SSH Wrapper Startup ===\n' >&2
-    printf '  Script : %s (PID: %s)\n' "${0##*/}" "$$" >&2
-    printf '  Caller : %s (PPID: %s)\n' "${caller_name:-unknown}" "$PPID" >&2
-    printf '  Command: %s\n' "${caller_args:-unknown}" >&2
-    printf '  Args   : %s\n' "${*:-none}" >&2
-    printf '===========================\n' >&2
-;;
-    esac
-); }
-
-maybe_print_startup_info "$@"
-
+ensure_active_agent() {
 [ -z "$GIT_SSH_AGENT_PID" ] && if [ -r "$PIDFILE" ]; then
 read -r GIT_SSH_AGENT_PID < "$PIDFILE"; else 
 ( exec "${AGENT_PREFIX_DIR}/git_agent_runner.sh" )
 fi
+}
 
 exec_ssh() { ( set_env; unset GOAL PIDFILE EXTERNAL_AUTH_SOCK EXTERNAL_AGENT_PID HAS_SOCKET HAS_PIDFILE RUNNING KEYS_LOADED VALID_PID STALE_PID ORPHAN PID_SET PID_SOURCE GOAL_REACHED attempts
   set_args
@@ -44,28 +41,18 @@ exec_ssh() { ( set_env; unset GOAL PIDFILE EXTERNAL_AUTH_SOCK EXTERNAL_AGENT_PID
    ); }
 
 
-set_args() {
 ### Hardened SSH Options for Git
 #### Most should be standard ssh config; But!
 ##### Setting it here makes it work without a well configured host
-
-SSH_ARGS=""
-opt() {
+set_args() { SSH_ARGS="";
   # Escapes any ' as '\'' and wraps the entire option in single quotes
-  val=$(printf '%s' "$1" | sed "s/'/'\\\\''/g")
-  SSH_ARGS="${SSH_ARGS} -o '${val}'"
-}
-
-
-
-
+     opt() { val=$(printf '%s' "$1" | sed "s/'/'\\\\''/g"); SSH_ARGS="${SSH_ARGS} -o '${val}'"; }
+     
 # Situational
 ## Prevents servers from silently adding/rotating keys in your `known_hosts`
 opt UpdateHostKeys=no
 ## Prevents SSH from automatically adding unencrypted disk keys into your agent. 
 opt AddKeysToAgent=no
-## Redundant Redundancy is redundant
-
 opt User=git
 opt BatchMode=yes
 
@@ -119,7 +106,7 @@ opt SecurityKeyProvider=internal
 
 
 
-set_host_keys() { files=""; for host in ${HOSTLIST}; do if [ -r "${HOME}/.ssh/known_hosts/known_hosts-${host}" ]; then files="${files:+${files} }%d/.ssh/known_hosts/known_hosts-${host}"; fi; done; KH_FILES="${files}"; }; 
+set_host_keys() { files=""; for host in ${HOSTLIST}; do if [ -r "${HOME}/.ssh/known_hosts/known_hosts-${host}" ]; then files="${files:+${files} }${HOME}/.ssh/known_hosts/known_hosts-${host}"; fi; done; KH_FILES="${files}"; }; 
 HOSTLIST="gitlab github" 
 HOSTLIST="${HOSTLIST}" set_host_keys
 
@@ -133,6 +120,14 @@ else
    opt StrictHostKeyChecking=accept-new
 fi; 
 }
+
+
+
+
+ ## Get/Set Environment + PID
+set_env
+maybe_print_startup_info "$@"
+ensure_active_agent
 
 if [ $# -gt 0 ]; then 
 exec_ssh "$@"
