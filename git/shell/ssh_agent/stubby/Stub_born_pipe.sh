@@ -26,7 +26,7 @@ set_app() {
 
    ENCODED_USERNAME=$(printf '%s' "${USERNAME}" | base64 -w 0)
    ### Pad to 32 bytes - before base64 encoding, and passing to awk, to match the line with correct username 
-   ENCODED_USERNAME32=$(printf '%s' "${USERNAME}" | dd bs=32 count=1 conv=sync 2>/dev/null | base64 -w 0);
+   ENCODED_USERNAME32=$(printf '%s' "${USERNAME}" | dd ibs=32 obs=32 count=1 conv=sync 2>/dev/null | base64 -w 0)
    };
    [ -n "${AUTHENTICATOR_DEVICE}" ] || set_device; set_app; }
 
