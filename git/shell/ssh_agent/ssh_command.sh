@@ -36,16 +36,6 @@ read -r GIT_SSH_AGENT_PID < "$PIDFILE"; else
 ( exec "${AGENT_PREFIX_DIR}/git_agent_runner.sh" )
 fi
 
-   ### Adds to the env set by (internal) git_add; Sets options for command, and adds the key(s) recieved on stdin
-    git_add_key() { ( 
-     git_add() { ( set_env; SSH_AUTH_SOCK="$GIT_SSH_AUTH_SOCK" SSH_AGENT_PID="$GIT_SSH_AGENT_PID" ssh-add "$@"; ); }
-       git_add -t 4H -s '' -S '' \
-         -H "${HOME}/.ssh/known_hosts/known_hosts-github" \
-         -H "${HOME}/.ssh/known_hosts/known_hosts-gitlab" \
-           -h github.com \
-           -h gitlab.com \
-             -E sha256 -  ; ) }
-
 exec_ssh() { ( set_env; unset GOAL PIDFILE EXTERNAL_AUTH_SOCK EXTERNAL_AGENT_PID HAS_SOCKET HAS_PIDFILE RUNNING KEYS_LOADED VALID_PID STALE_PID ORPHAN PID_SET PID_SOURCE GOAL_REACHED attempts
   set_args
     eval "set -- ${SSH_ARGS} \"\$@\""
@@ -143,11 +133,6 @@ else
    opt StrictHostKeyChecking=accept-new
 fi; 
 }
-
-case "$KEYS_LOADED" in
-n)  git_add_key        ;;
-y)                     ;;
-esac
 
 if [ $# -gt 0 ]; then 
 exec_ssh "$@"
