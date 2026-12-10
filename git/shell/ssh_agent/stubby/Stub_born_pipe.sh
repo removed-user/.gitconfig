@@ -30,7 +30,7 @@ set_app() {
    ### Pad to 32 bytes - before base64 encoding, and passing to awk, to match the line with correct username 
    ENCODED_USERNAME32=$(printf '%s' "${USERNAME}" | dd ibs=32 obs=32 count=1 conv=sync 2>/dev/null | base64 -w 0)
    };
-   [ -n "${AUTHENTICATOR_DEVICE}" ] || set_device; set_app; }
+   [ -n "${AUTHENTICATOR_DEVICE}" ] || set_device; set_app; validate_device_opts; }
 
 
 get_credential_id() {
