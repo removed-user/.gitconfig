@@ -5,23 +5,20 @@
 : "${GID:=$(getent passwd "$USER" | cut -d: -f4)}"
 : "${GROUP:=$(getent group "${GID}" | cut -d: -f1)}"
 : "${GIT_CONFIG_DIR:=${HOME}/.config/git}"
-
 main() (
 get_agent_dir() ( DASH_SOURCE=$(realpath -- "$0" 2>/dev/null || readlink -f -- "$0"); git -C "$(dirname -- "$DASH_SOURCE")" rev-parse --show-prefix | sed 's|/$||; /^$/s|^|.|' )
 AGENT_PREFIX_DIR="${GIT_CONFIG_DIR}"/"$(dirname $(get_agent_dir))"
 . "${AGENT_PREFIX_DIR}/common.sh"
 
-generate_key_stub() { (
-   str_to_hex() { printf '%s' "$1" | xxd -p | tr -d '\n'; }
-
+preset_values() { 
 set_device() { AUTHENTICATOR_DEVICES=$(fido2-token -L | awk -F ':' '{print $1}'); DEVICE_COUNT="$(printf '%s\n' "${AUTHENTICATOR_DEVICES}" | awk 'NF {count++} END {print count+0}')"; case "${DEVICE_COUNT}" in [2-9]) err 'More than one Authenticator present; pass "AUTHENTICATOR_DEVICE=" explicitly';; [0]) err 'No Authenticator present' ;; ''|0*|*[!0-9]*) err 'Invalid Input' ;; [1]) AUTHENTICATOR_DEVICE="${AUTHENTICATOR_DEVICES}" && unset AUTHENTICATOR_DEVICES;; esac }
 #FIXME: Fails if there are/is no device node;
 # Which in-turn requires mdev.conf/udev rules; which yoy have a generator for.
 ## create a setup function to generate/run the generator for them 
 set_app() {
    github_workaround() { if [ "${APPLICATION}" = "ssh:github" ] || [ "${APPLICATION}" = "ssh:github.com" ]; then  APPLICATION="ssh:"; fi }
-    HOST="${HOST:-github}"
-    PERHOST_FILE="${GIT_CONFIG_DIR}/git/host/perhost/${HOST}"; [ -r "${PERHOST_FILE}" ] || err 'Missing File: '"${PERHOST_FILE}"
+    GIT_HOST="${GIT_HOST:-github}"
+    PERHOST_FILE="${GIT_CONFIG_DIR}/git/host/perhost/${GIT_HOST}"; [ -r "${PERHOST_FILE}" ] || err 'Missing File: '"${PERHOST_FILE}"
     USERNAME="$(git config get --file="${PERHOST_FILE}" user.name)"
     APPLICATION='ssh:'"$(git config get --file="${PERHOST_FILE}" host.name)"
     # Workaround githubs broken parser
@@ -30,9 +27,14 @@ set_app() {
    ENCODED_USERNAME=$(printf '%s' "${USERNAME}" | base64 -w 0)
    ### Pad to 32 bytes - before base64 encoding, and passing to awk, to match the line with correct username 
    ENCODED_USERNAME32=$(printf '%s' "${USERNAME}" | dd bs=32 count=1 conv=sync 2>/dev/null | base64 -w 0)
-}
-set_device; set_app
+}; [ -n "${AUTHENTICATOR_DEVICE}" ] || set_device; set_app; }
 
+
+
+generate_key_stub() { (
+   str_to_hex() { printf '%s' "$1" | xxd -p | tr -d '\n'; }
+
+preset_values
     CREDENTIAL_ID=$(
     fido2-token -L -k "${APPLICATION}" "${AUTHENTICATOR_DEVICE}" |\
     awk \
@@ -70,7 +72,7 @@ set_device; set_app
     # 2. Pre-encode dynamic and static strings to hex in the shell
     CRED_ID_HEX="$(printf '%s' "${CREDENTIAL_ID}" | base64 -d | xxd -p | tr -d '\n')"
     APP_HEX="$(str_to_hex "${APPLICATION}")"
-    COMMENT_HEX="$(str_to_hex "${USERNAME}@${HOST}")"
+    COMMENT_HEX="$(str_to_hex "${USERNAME}@${GIT_HOST}")"
     CHECKINT_HEX="$(dd if=/dev/urandom bs=4 count=1 2>/dev/null | xxd -p | tr -d '\n')"
 
     MAGIC_HEX="$(str_to_hex 'openssh-key-v1')"
