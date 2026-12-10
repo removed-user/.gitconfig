@@ -53,13 +53,20 @@ get_credential_id() {
             }
         }'
 }
-
-
+try_get_spki_hex() {
+get_spki_hex() {
+    fido2-token -I -k "${APPLICATION}" -i "${CREDENTIAL_ID}" "${AUTHENTICATOR_DEVICE}" | \
+    awk '/-----BEGIN PUBLIC KEY-----/,/-----END PUBLIC KEY-----/ { if (!/-----/) print }' | \
+    base64 -d | xxd -p | tr -d '\n'
+}
+SPKI_HEX="$(get_spki_hex)"
+[ -n "${SPKI_HEX}" ] || err 'Failed to extract public key from token'
+}
 
 generate_key_stub() { (
-    preset_values
    str_to_hex() { printf '%s' "$1" | xxd -p | tr -d '\n'; }
-
+   
+preset_values
 CREDENTIAL_ID="$(get_credential_id)" || exit 1
 
 ## Flags 
@@ -68,13 +75,15 @@ CREDENTIAL_ID="$(get_credential_id)" || exit 1
 ### 0x01 SSH_SK_USER_PRESENCE_REQUIRED
     SSH_SK_FLAGS="${SSH_SK_FLAGS:-01}"
 
-    # 1. Extract PEM body via range pattern, decode with base64 -d, and hex-encode with xxd
-    SPKI_HEX="$(
-        fido2-token -I -k "${APPLICATION}" -i "${CREDENTIAL_ID}" "${AUTHENTICATOR_DEVICE}" | \
-        awk '/-----BEGIN PUBLIC KEY-----/,/-----END PUBLIC KEY-----/ { if (!/-----/) print }' | \
-        base64 -d | xxd -p | tr -d '\n'
-    )"
-    [ -n "${SPKI_HEX}" ] || err 'Failed to extract public key from token'
+try_get_spki_hex
+
+#    # 1. Extract PEM body via range pattern, decode with base64 -d, and hex-encode with xxd
+#    SPKI_HEX="$(
+#        fido2-token -I -k "${APPLICATION}" -i "${CREDENTIAL_ID}" "${AUTHENTICATOR_DEVICE}" | \
+#        awk '/-----BEGIN PUBLIC KEY-----/,/-----END PUBLIC KEY-----/ { if (!/-----/) print }' | \
+#        base64 -d | xxd -p | tr -d '\n'
+#    )"
+# [ -n "${SPKI_HEX}" ] || err 'Failed to extract public key from token'
 
     # 2. Pre-encode dynamic and static strings to hex in the shell
     CRED_ID_HEX="$(printf '%s' "${CREDENTIAL_ID}" | base64 -d | xxd -p | tr -d '\n')"
