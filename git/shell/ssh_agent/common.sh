@@ -74,3 +74,15 @@ check_ssh_sk_helper
   ## Generic: Inject env into ssh-* on every call; for testing/checking states
      git_agent() { ( set -eu; set_env; SSH_AUTH_SOCK="$GIT_SSH_AUTH_SOCK" SSH_AGENT_PID="$GIT_SSH_AGENT_PID" ssh-agent "$@"; ); }
      git_add()   { ( set -eu; set_env; SSH_AUTH_SOCK="$GIT_SSH_AUTH_SOCK" SSH_AGENT_PID="$GIT_SSH_AGENT_PID" ssh-add "$@"; ); }
+
+
+#   ### Adds to the env set by (internal) git_add; Sets options for command, and adds the key(s) recieved on stdin
+#    git_add_key() { ( 
+#     git_add() { ( set_env; SSH_AUTH_SOCK="$GIT_SSH_AUTH_SOCK" SSH_AGENT_PID="$GIT_SSH_AGENT_PID" ssh-add "$@"; ); }
+#       git_add -t 4H -s '' -S '' \
+#         -H "${HOME}/.ssh/known_hosts/known_hosts-github" \
+#         -H "${HOME}/.ssh/known_hosts/known_hosts-gitlab" \
+#           -h github.com \
+#           -h gitlab.com \
+#             -E sha256 -  ; ) }
+#              # case "$KEYS_LOADED" in n) git_add_key;; y) ;; esac;
