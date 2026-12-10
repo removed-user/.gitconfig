@@ -19,7 +19,8 @@ set_app() {
    github_workaround() { if [ "${APPLICATION}" = "ssh:github" ] || [ "${APPLICATION}" = "ssh:github.com" ]; then  APPLICATION="ssh:"; fi }
     GIT_HOST="${GIT_HOST:-github}"
     PERHOST_FILE="${GIT_CONFIG_DIR}/git/host/perhost/${GIT_HOST}"; [ -r "${PERHOST_FILE}" ] || err 'Missing File: '"${PERHOST_FILE}"
-    USERNAME="$(git config get --file="${PERHOST_FILE}" user.name)"
+    USERNAME="$(git config get --file="${PERHOST_FILE}" user.name)"; [ "$(printf '%s' "${USERNAME}" | wc -c)" -le 32 ] || err "Username exceeds 32 bytes: ${USERNAME}"
+
     APPLICATION='ssh:'"$(git config get --file="${PERHOST_FILE}" host.name)"
     # Workaround githubs broken parser
        github_workaround
