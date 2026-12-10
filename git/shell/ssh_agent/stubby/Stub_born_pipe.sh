@@ -89,11 +89,9 @@ CREDENTIAL_ID="$(get_credential_id)" || exit 1
 ### 0x20 SSH_SK_FORCE_OPERATION
 ### 0x04 SSH_SK_USER_VERIFICATION_REQUIRED
 ### 0x01 SSH_SK_USER_PRESENCE_REQUIRED
-
-    
+    SSH_SK_FLAGS="${SSH_SK_FLAGS:-01}"
     OPENING='-----BEGIN OPENSSH PRIVATE KEY-----'
     ENDING='-----END OPENSSH PRIVATE KEY-----'
-
 
     # 1. Extract PEM body via range pattern, decode with base64 -d, and hex-encode with xxd
     SPKI_HEX="$(
@@ -117,7 +115,8 @@ CREDENTIAL_ID="$(get_credential_id)" || exit 1
 
     # 3. Strip SPKI ASN.1 header and assemble OpenSSH wire format in awk
     KEY_BODY="$(
-        awk -v spki="${SPKI_HEX}" \
+        awk -v flags="${SSH_SK_FLAGS}" \
+            -v spki="${SPKI_HEX}" \
             -v app_hex="${APP_HEX}" \
             -v cred_hex="${CRED_ID_HEX}" \
             -v checkint="${CHECKINT_HEX}" \
