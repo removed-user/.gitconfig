@@ -1,6 +1,4 @@
 set_sk_flags() {
-AUTHENTICATOR_DEVICE="${AUTHENTICATOR_DEVICE:-/dev/hidraw0}"
-
     DEV_OPTS="$(fido2-token -I "${AUTHENTICATOR_DEVICE}" 2>/dev/null | awk -F': ' '/^options:/ { gsub(/,/, " ", $2); print $2 }')"
     fido2-token -I "${AUTHENTICATOR_DEVICE}" 2>/dev/null | awk -F': ' '/^options:/ { gsub(/,/, " ", $2); print $2 }'
 
@@ -10,4 +8,5 @@ AUTHENTICATOR_DEVICE="${AUTHENTICATOR_DEVICE:-/dev/hidraw0}"
     esac
     printf '%s\n' "${SSH_SK_FLAGS:-${DEFAULT_SK_FLAGS}}"
 }
+AUTHENTICATOR_DEVICE="${AUTHENTICATOR_DEVICE:-/dev/hidraw0}" \
 set_sk_flags
