@@ -39,19 +39,16 @@ get_credential_id() {
         -v ENCODED_USERNAME="${ENCODED_USERNAME}" \
         -v ENCODED_USERNAME32="${ENCODED_USERNAME32}" \
         '{
-            id = $2
             username = $4
-            last_raw = $4
             if (username == ENCODED_USERNAME || username == ENCODED_USERNAME32) {
-                found = 1
-                print id
+            id = $2
+                found++
             }
         }
         END {
-            if (!found) {
-                print "[ERROR]: matching credential not found (wanted: " USERNAME ", raw $4: " last_raw ")" > "/dev/stderr"
-                exit 1
-            }
+            if (found == 0) { print "[ERROR]: matching credential not found (wanted: " USERNAME ", raw $4: " username ")" > "/dev/stderr"; exit 1; }
+            if (found > 1) { print "[ERROR]: multiple matching credentials found for " USERNAME > "/dev/stderr"; exit 1; }
+            print id
         }'
 }
 try_get_spki_hex() {
