@@ -143,12 +143,12 @@ CREDENTIAL_ID="$(get_credential_id)" || exit 1
             print full_hex
         }' | xxd -r -p | base64 -w 70
     )" || exit 1
+    OPENING='-----BEGIN OPENSSH PRIVATE KEY-----' \
+    ENDING='-----END OPENSSH PRIVATE KEY-----' \
     printf '%s\n%s\n%s\n' "${OPENING}" "${KEY_BODY}" "${ENDING}"
 ); }
 ##   git_add() { ( set_env; SSH_AUTH_SOCK="$GIT_SSH_AUTH_SOCK" SSH_AGENT_PID="$GIT_SSH_AGENT_PID" ssh-add "$@"; ); }
 ##   message() { ( RED='\033[0;31m'; GREEN='\033[0;32m'; CLR='\033[0m'; cmd="${1}"; [ $# -gt 0 ] && shift; MESSAGE="${*}"; case $cmd in msg) printf '%b%s%b: %s\n' "${GREEN}" '[STATUS]' "${CLR}" "${MESSAGE}" >&2;; err) printf '%b%s%b: %s\n' "${RED}" '[ERROR]' "${CLR}" "${MESSAGE}" >&2;; esac; ); }; err() { message err "$@"; exit 1; }; msg() { message msg "$@"; }
-OPENING='-----BEGIN OPENSSH PRIVATE KEY-----' \
-ENDING='-----END OPENSSH PRIVATE KEY-----' \
 AUTHENTICATOR_DEVICE="${AUTHENTICATOR_DEVICE:-}" \
 generate_key_stub "$@" | git_add -
 )
