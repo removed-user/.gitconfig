@@ -15,6 +15,7 @@ set_device() { AUTHENTICATOR_DEVICES=$(fido2-token -L | awk -F ':' '{print $1}')
 #FIXME: Fails if there are/is no device node;
 # Which in-turn requires mdev.conf/udev rules; which yoy have a generator for.
 ## create a setup function to generate/run the generator for them 
+validate_device_opts() { get_dev_opts() ( DEVICE_OPTS="$( fido2-token -I "${AUTHENTICATOR_DEVICE}" 2>/dev/null | awk -F ':' '/^[[:space:]]*options:/ { print $2 }' )"; case ",${DEVICE_OPTS}," in *,*alwaysUv*,*) case ",${DEVICE_OPTS}," in *,*noclientPin*,*) err "alwaysUv set on ${AUTHENTICATOR_DEVICE}, but no PIN is configured"; return 1 ;; esac ; printf '%s\n' "${DEV_SK_FLAGS:-05}" ;; esac; ); DEV_SK_FLAGS="$(get_dev_opts)"; }
 set_app() {
    github_workaround() { if [ "${APPLICATION}" = "ssh:github" ] || [ "${APPLICATION}" = "ssh:github.com" ]; then  APPLICATION="ssh:"; fi }
     GIT_HOST="${GIT_HOST:-github}"
