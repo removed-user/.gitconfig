@@ -55,7 +55,6 @@ opt() {
   val=$(printf '%s' "$1" | sed "s/'/'\\\\''/g")
   SSH_ARGS="${SSH_ARGS} -o '${val}'"
 }
-### opt() { printf -v SSH_ARGS '%s -o %q' "${SSH_ARGS}" "$1"; }
 
 
 
