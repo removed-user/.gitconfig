@@ -54,11 +54,11 @@ get_credential_id() {
         }'
 }
 try_get_spki_hex() {
-get_spki_hex() {
+get_spki_hex() (
     fido2-token -I -k "${APPLICATION}" -i "${CREDENTIAL_ID}" "${AUTHENTICATOR_DEVICE}" | \
     awk '/-----BEGIN PUBLIC KEY-----/,/-----END PUBLIC KEY-----/ { if (!/-----/) print }' | \
     base64 -d | xxd -p | tr -d '\n'
-}
+)
 SPKI_HEX="$(get_spki_hex)"
 [ -n "${SPKI_HEX}" ] || err 'Failed to extract public key from token'
 }
