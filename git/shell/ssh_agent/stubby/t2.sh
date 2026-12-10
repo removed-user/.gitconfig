@@ -1,3 +1,4 @@
+#!/bin/dash
 set_sk_flags() {
     DEV_OPTS="$(
         fido2-token -I "${AUTHENTICATOR_DEVICE:-/dev/hidraw0}" | \
