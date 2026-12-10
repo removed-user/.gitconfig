@@ -9,7 +9,7 @@
    eol = lf
    attributesfile = ~/.config/git/attributes
    excludesFile = ~/.config/git/ignore
-   sshCommand = "${HOME}"/.config/git/shell/ssh_agent/ssh_command.dash
+   sshCommand = CALLER=git "${HOME}"/.config/git/shell/ssh_agent/ssh_command.sh
 
 [ssh]
    variant = ssh
