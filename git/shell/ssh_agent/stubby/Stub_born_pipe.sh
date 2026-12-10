@@ -7,7 +7,7 @@
 : "${GIT_CONFIG_DIR:=${HOME}/.config/git}"
 main() (
 get_agent_dir() ( DASH_SOURCE=$(realpath -- "$0" 2>/dev/null || readlink -f -- "$0"); git -C "$(dirname -- "$DASH_SOURCE")" rev-parse --show-prefix | sed 's|/$||; /^$/s|^|.|' )
-AGENT_PREFIX_DIR="${GIT_CONFIG_DIR}"/"$(dirname $(get_agent_dir))"
+AGENT_PREFIX_DIR="${GIT_CONFIG_DIR}"/"$(dirname "$(get_agent_dir)")"
 . "${AGENT_PREFIX_DIR}/common.sh"
 
 preset_values() { 
