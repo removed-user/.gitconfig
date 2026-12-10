@@ -145,8 +145,6 @@ CREDENTIAL_ID="$(get_credential_id)" || exit 1
             app_blob = ssh_str(app_hex)
             pub_blob = key_type pub_fields app_blob
 
-            flags    = "01"
-
             priv_body = checkint \
                         key_type \
                         pub_fields \
