@@ -36,21 +36,56 @@ generate_key_stub() { (
    str_to_hex() { printf '%s' "$1" | xxd -p | tr -d '\n'; }
 
 preset_values
-    CREDENTIAL_ID=$(
-    fido2-token -L -k "${APPLICATION}" "${AUTHENTICATOR_DEVICE}" |\
+
+
+
+get_credential_id() {
+    fido2-token -L -k "${APPLICATION}" "${AUTHENTICATOR_DEVICE}" | \
     awk \
-    -v USERNAME="${USERNAME}" \
-    -v ENCODED_USERNAME="${ENCODED_USERNAME}" \
-    -v ENCODED_USERNAME32="${ENCODED_USERNAME32}" \
-    '{
-    id = $2; 
-    username = $4;
-    if (username == ENCODED_USERNAME || username == ENCODED_USERNAME32) { found = 1; print id }
-    }; END { 
-    if (!found) { 
-    print "Error: matching credential not found;"
-    print "(wanted: " USERNAME ", raw $4: " last_raw ")" > "/dev/stderr"
-    } }' )
+        -v USERNAME="${USERNAME}" \
+        -v ENCODED_USERNAME="${ENCODED_USERNAME}" \
+        -v ENCODED_USERNAME32="${ENCODED_USERNAME32}" \
+        '{
+            id = $2
+            username = $4
+            last_raw = $4
+            if (username == ENCODED_USERNAME || username == ENCODED_USERNAME32) {
+                found = 1
+                print id
+            }
+        }
+        END {
+            if (!found) {
+                print "[ERROR]: matching credential not found (wanted: " USERNAME ", raw $4: " last_raw ")" > "/dev/stderr"
+                exit 1
+            }
+        }'
+}
+
+CREDENTIAL_ID="$(get_credential_id)" || exit 1
+
+
+#    CREDENTIAL_ID=$(
+#    fido2-token -L -k "${APPLICATION}" "${AUTHENTICATOR_DEVICE}" |\
+#    awk \
+#    -v USERNAME="${USERNAME}" \
+#    -v ENCODED_USERNAME="${ENCODED_USERNAME}" \
+#    -v ENCODED_USERNAME32="${ENCODED_USERNAME32}" \
+#    '{
+#    id = $2; 
+#    username = $4;
+#    if (username == ENCODED_USERNAME || username == ENCODED_USERNAME32) { found = 1; print id }
+#    }; END { 
+#    if (!found) { 
+#    print "Error: matching credential not found;"
+#    print "(wanted: " USERNAME ", raw $4: " last_raw ")" > "/dev/stderr"
+#    } }' )
+
+
+
+
+
+
 
 ## Flags 
 ### 0x20 SSH_SK_FORCE_OPERATION
