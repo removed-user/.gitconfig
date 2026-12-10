@@ -62,36 +62,11 @@ generate_key_stub() { (
 
 CREDENTIAL_ID="$(get_credential_id)" || exit 1
 
-
-#    CREDENTIAL_ID=$(
-#    fido2-token -L -k "${APPLICATION}" "${AUTHENTICATOR_DEVICE}" |\
-#    awk \
-#    -v USERNAME="${USERNAME}" \
-#    -v ENCODED_USERNAME="${ENCODED_USERNAME}" \
-#    -v ENCODED_USERNAME32="${ENCODED_USERNAME32}" \
-#    '{
-#    id = $2; 
-#    username = $4;
-#    if (username == ENCODED_USERNAME || username == ENCODED_USERNAME32) { found = 1; print id }
-#    }; END { 
-#    if (!found) { 
-#    print "Error: matching credential not found;"
-#    print "(wanted: " USERNAME ", raw $4: " last_raw ")" > "/dev/stderr"
-#    } }' )
-
-
-
-
-
-
-
 ## Flags 
 ### 0x20 SSH_SK_FORCE_OPERATION
 ### 0x04 SSH_SK_USER_VERIFICATION_REQUIRED
 ### 0x01 SSH_SK_USER_PRESENCE_REQUIRED
     SSH_SK_FLAGS="${SSH_SK_FLAGS:-01}"
-    OPENING='-----BEGIN OPENSSH PRIVATE KEY-----'
-    ENDING='-----END OPENSSH PRIVATE KEY-----'
 
     # 1. Extract PEM body via range pattern, decode with base64 -d, and hex-encode with xxd
     SPKI_HEX="$(
@@ -172,7 +147,8 @@ CREDENTIAL_ID="$(get_credential_id)" || exit 1
 ); }
 ##   git_add() { ( set_env; SSH_AUTH_SOCK="$GIT_SSH_AUTH_SOCK" SSH_AGENT_PID="$GIT_SSH_AGENT_PID" ssh-add "$@"; ); }
 ##   message() { ( RED='\033[0;31m'; GREEN='\033[0;32m'; CLR='\033[0m'; cmd="${1}"; [ $# -gt 0 ] && shift; MESSAGE="${*}"; case $cmd in msg) printf '%b%s%b: %s\n' "${GREEN}" '[STATUS]' "${CLR}" "${MESSAGE}" >&2;; err) printf '%b%s%b: %s\n' "${RED}" '[ERROR]' "${CLR}" "${MESSAGE}" >&2;; esac; ); }; err() { message err "$@"; exit 1; }; msg() { message msg "$@"; }
-
+OPENING='-----BEGIN OPENSSH PRIVATE KEY-----' \
+ENDING='-----END OPENSSH PRIVATE KEY-----' \
 AUTHENTICATOR_DEVICE="${AUTHENTICATOR_DEVICE:-}" \
 generate_key_stub "$@" | git_add -
 )
