@@ -12,15 +12,15 @@ AGENT_PREFIX_DIR="${GIT_CONFIG_DIR}"/"$(dirname "$(get_agent_dir)")"
 . "${AGENT_PREFIX_DIR}/common.sh"
 
 
-DEV_OPTS="$(
+DEVICE_OPTS="$(
 AUTHENTICATOR_DEVICE="${AUTHENTICATOR_DEVICE:-/dev/hidraw0}"
                 fido2-token -I "${AUTHENTICATOR_DEVICE}" 2>/dev/null | \
                 awk -F':' '/^[[:space:]]*options:/ { print $2 }'
             )"
 
-case ",${DEV_OPTS}," in
+case ",${DEVICE_OPTS}," in
                 *,*alwaysUv*,*)
-                    case ",${DEV_OPTS}," in
+                    case ",${DEVICE_OPTS}," in
                         *,*noclientPin*,*) err "alwaysUv is set on ${AUTHENTICATOR_DEVICE}, but no PIN is configured"; return 1 ;;
                     esac
                     SSH_SK_FLAGS="05"
