@@ -32,6 +32,7 @@ set_app() {
 
 
 get_credential_id() {
+    preset_values
     fido2-token -L -k "${APPLICATION}" "${AUTHENTICATOR_DEVICE}" | \
     awk \
         -v USERNAME="${USERNAME}" \
@@ -58,8 +59,6 @@ get_credential_id() {
 
 generate_key_stub() { (
    str_to_hex() { printf '%s' "$1" | xxd -p | tr -d '\n'; }
-
-preset_values
 
 CREDENTIAL_ID="$(get_credential_id)" || exit 1
 
