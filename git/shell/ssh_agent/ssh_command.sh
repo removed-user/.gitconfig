@@ -114,7 +114,8 @@ opt XAuthLocation=none
 opt NumberOfPasswordPrompts=0
 opt ProxyUseFdpass=no
 opt StreamLocalBindUnlink=no
-
+# SecurityKeyProvider == SSH_SK_PROVIDER; It should always be "internal" for resident keys, for as long as ssh-sk-helper has built-in libfido support
+opt SecurityKeyProvider=internal
 
 
 
