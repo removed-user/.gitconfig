@@ -159,7 +159,13 @@ try_get_spki_hex
 ); }
 ##   git_add() { ( set_env; SSH_AUTH_SOCK="$GIT_SSH_AUTH_SOCK" SSH_AGENT_PID="$GIT_SSH_AGENT_PID" ssh-add "$@"; ); }
 ##   message() { ( RED='\033[0;31m'; GREEN='\033[0;32m'; CLR='\033[0m'; cmd="${1}"; [ $# -gt 0 ] && shift; MESSAGE="${*}"; case $cmd in msg) printf '%b%s%b: %s\n' "${GREEN}" '[STATUS]' "${CLR}" "${MESSAGE}" >&2;; err) printf '%b%s%b: %s\n' "${RED}" '[ERROR]' "${CLR}" "${MESSAGE}" >&2;; esac; ); }; err() { message err "$@"; exit 1; }; msg() { message msg "$@"; }
-AUTHENTICATOR_DEVICE="${AUTHENTICATOR_DEVICE:-}" \
-generate_key_stub "$@" | git_add -
+## AUTHENTICATOR_DEVICE="${AUTHENTICATOR_DEVICE:-}" \
+## generate_key_stub "$@" | git_add -
+
+
+# To this:
+KEY_STUB="$(AUTHENTICATOR_DEVICE="${AUTHENTICATOR_DEVICE:-}" generate_key_stub "$@")" || exit 1
+printf '%s\n' "${KEY_STUB}" | git_add -
+
 )
 main "$@"
