@@ -20,3 +20,4 @@ EOF
 
     SSH_SK_FLAGS="${SSH_SK_FLAGS:-${DEFAULT_SK_FLAGS}}"
 }
+set_sk_flags
