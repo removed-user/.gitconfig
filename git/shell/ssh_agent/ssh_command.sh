@@ -16,8 +16,8 @@ maybe_print_startup_info() { (
     caller_name=$(ps -p "$PPID" -o comm= 2>/dev/null)
     caller_args=$(ps -p "$PPID" -o args= 2>/dev/null)
 
-case "${caller_name}" in
-    *git*) ;;
+case "${CALLER}" in
+      git) ;;
         *)
     printf '=== SSH Wrapper Startup ===\n' >&2
     printf '  Script : %s (PID: %s)\n' "${0##*/}" "$$" >&2
@@ -29,7 +29,7 @@ case "${caller_name}" in
     esac
 ); }
 
-maybe_print_startup_info
+maybe_print_startup_info "$@"
 
 [ -z "$GIT_SSH_AGENT_PID" ] && if [ -r "$PIDFILE" ]; then
 read -r GIT_SSH_AGENT_PID < "$PIDFILE"; else 
