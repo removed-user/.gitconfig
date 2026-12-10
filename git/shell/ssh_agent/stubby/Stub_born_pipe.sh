@@ -130,14 +130,16 @@ try_get_spki_hex
             app_blob = ssh_str(app_hex)
             pub_blob = key_type pub_fields app_blob
 
-            priv_body = checkint \
-                        key_type \
-                        pub_fields \
-                        app_blob \
-                        flags \
-                        ssh_str(cred_hex) \
-                        ssh_str("") \
-                        ssh_str(comment_hex)
+            priv_body = \
+                     checkint \
+                     checkint \
+                     key_type \
+                     pub_fields \
+                     app_blob \
+                     flags \
+                     ssh_str(cred_hex) \
+                     ssh_str("") \
+                     ssh_str(comment_hex)
 
             byte_len = length(priv_body) / 2
             pad_len  = (8 - (byte_len % 8)) % 8
