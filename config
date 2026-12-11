@@ -47,6 +47,9 @@
 [help]
    autocorrect = "50"
 
+[data "paths"]
+    environment = git/shell/resources/Setup/git_environment.env
+
 [include]
     path = host/insteadOf
     path = host/perhost_switch
@@ -56,5 +59,3 @@
     path = git/host/perhost_switch
     path = git/shell/aliases/core.keep
 
-[data "paths"]
-    environment = git/shell/resources/Setup/git_environment.env
