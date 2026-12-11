@@ -47,19 +47,26 @@ set_args() { SSH_ARGS="";
   # Escapes any ' as '\'' and wraps the entire option in single quotes
      opt() { val=$(printf '%s' "$1" | sed "s/'/'\\\\''/g"); SSH_ARGS="${SSH_ARGS} -o '${val}'"; }
      
+      # Creates an array of all available "Known hosts files" 
      select_known_host_files() { files=""; for host in ${GIT_HOSTS}; do if [ -r "${HOME}/.ssh/known_hosts/known_hosts-${host}" ]; then files="${files:+${files} }${HOME}/.ssh/known_hosts/known_hosts-${host}"; fi; done; KH_FILES="${files}"; }; 
-    # Sets both `GlobalKnownHostsFile` and  `UserKnownHostsFile` to an array of all available "Known hosts files" 
+    # Sets `GlobalKnownHostsFile` + `UserKnownHostsFile` to that array
        ## Sets StrictHostKeyChecking to yes, or accept-new
            ## yes       : Refuses to connect to unknown or changed host keys
            ## accept-new: Allow new keys on new hosts
     set_known_host_options() { HOSTLIST="${HOSTLIST}" select_known_host_files; if [ -n "${KH_FILES}" ]; then opt "GlobalKnownHostsFile=${KH_FILES}"; opt "UserKnownHostsFile=${KH_FILES}"; opt StrictHostKeyChecking=yes; else opt StrictHostKeyChecking=accept-new; fi; };
 
-# Situational
-## Prevents servers from silently adding/rotating keys in your `known_hosts`
-opt UpdateHostKeys=no
-## Prevents SSH from automatically adding unencrypted disk keys into your agent. 
+# Why these options?
+   ## UpdateHostKeys=no
+   ### Prevents servers from silently adding/rotating keys in your `known_hosts`
+   ## AddKeysToAgent=no
+   ### Prevents SSH from automatically adding unencrypted disk keys into your agent. 
+   ## SecurityKeyProvider=internal
+   ### SecurityKeyProvider == SSH_SK_PROVIDER; So, It should always be "internal" for resident keys, if ssh-sk-helper has built-in libfido support
+
+
 opt User=git
 opt BatchMode=yes
+opt UpdateHostKeys=no
 opt AddKeysToAgent=no
 
 opt Tunnel=no
@@ -71,6 +78,7 @@ opt ForwardAgent=no
 opt EscapeChar=none
 opt RemoteCommand=none
 
+opt LocalCommand=none
 opt PermitLocalCommand=no
 opt ClearAllForwardings=yes
 opt GSSAPIAuthentication=no
@@ -78,12 +86,16 @@ opt PasswordAuthentication=no
 opt EnableEscapeCommandline=no
 opt GSSAPIDelegateCredentials=no
 opt KbdInteractiveAuthentication=no
+
+opt IdentityFile=none
 opt IdentityAgent="${GIT_SSH_AUTH_SOCK}"
 
 opt SessionType=default
 
 opt ControlMaster=no
-opt IdentityFile=none
+opt ControlPath=none
+opt ControlPersist=no
+
 opt ForkAfterAuthentication=no
 opt HostbasedAuthentication=no
 opt NoHostAuthenticationForLocalhost=no
@@ -91,27 +103,27 @@ opt NoHostAuthenticationForLocalhost=no
 opt ProxyJump=none
 opt ProxyCommand=none
 
-opt PKCS11Provider=none
 opt KnownHostsCommand=none
-opt PreferredAuthentications=publickey
 opt PubkeyAuthentication=yes
+opt PreferredAuthentications=publickey
 opt CanonicalizeHostname=no
+
 opt VerifyHostKeyDNS=no
 opt VisualHostKey=no
-opt ControlPath=none
-opt ControlPersist=no
 
-opt LocalCommand=none
 opt PermitRemoteOpen=none
 opt GatewayPorts=no
-opt ExitOnForwardFailure=yes
-opt ForwardX11Trusted=no
+
 opt ForwardX11Timeout=1
+opt ForwardX11Trusted=no
+opt ExitOnForwardFailure=yes
+
 opt XAuthLocation=none
 opt NumberOfPasswordPrompts=0
 opt ProxyUseFdpass=no
 opt StreamLocalBindUnlink=no
-# SecurityKeyProvider == SSH_SK_PROVIDER; It should always be "internal" for resident keys, for as long as ssh-sk-helper has built-in libfido support
+
+opt PKCS11Provider=none
 opt SecurityKeyProvider=internal
 
 GIT_HOSTS="gitlab github" set_known_host_options
