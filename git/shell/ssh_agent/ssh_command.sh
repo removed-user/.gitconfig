@@ -27,10 +27,18 @@ main() (
          ); }
 
    ensure_active_agent() {
-      [ -z "$GIT_SSH_AGENT_PID" ] && if [ -r "$PIDFILE" ]; then
-      read -r GIT_SSH_AGENT_PID < "$PIDFILE"; else 
-      ( exec "${AGENT_PREFIX_DIR}/git_agent_runner.sh" )
-      fi
+#      [ -z "$GIT_SSH_AGENT_PID" ] && if [ -r "$PIDFILE" ]; then
+#      read -r GIT_SSH_AGENT_PID < "$PIDFILE"; else 
+#      ( exec "${AGENT_PREFIX_DIR}/git_agent_runner.sh" )
+#      fi
+######
+if [ -z "$GIT_SSH_AGENT_PID" ]; then if [ ! -r "$PIDFILE" ]; then
+   ## start agent, async in background; disconnected from gits stdin; redirecting stdout + stderr 
+    "${AGENT_PREFIX_DIR}/git_agent_runner.sh" </dev/null >/dev/null 2>&1 &
+   ## Wait up to 2 seconds (20 x 0.1s) for socket & PIDFILE to appear
+     i=0; until [ -S "$GIT_SSH_AUTH_SOCK" ] || [ "$i" -ge 20 ]; do sleep 0.1; i=$((i + 1)); done; fi
+        [ -r "$PIDFILE" ] && read -r GIT_SSH_AGENT_PID < "$PIDFILE"; fi
+######
    }
 
 exec_ssh() { ( set_env; unset GOAL PIDFILE EXTERNAL_AUTH_SOCK EXTERNAL_AGENT_PID HAS_SOCKET HAS_PIDFILE RUNNING KEYS_LOADED VALID_PID STALE_PID ORPHAN PID_SET PID_SOURCE GOAL_REACHED attempts
