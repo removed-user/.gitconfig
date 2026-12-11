@@ -69,6 +69,8 @@ opt User=git
 opt BatchMode=yes
 opt UpdateHostKeys=no
 opt AddKeysToAgent=no
+opt Compression=yes
+
 
 opt Tunnel=no
 opt StdinNull=no
