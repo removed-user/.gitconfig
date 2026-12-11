@@ -47,5 +47,4 @@ prune = true
 [include]
     path = host/insteadOf
     path = host/perhost_switch
-    path = aliases/core
-    path = aliases/setup
+    path = shell/aliases/core.keep
