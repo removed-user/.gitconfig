@@ -48,10 +48,13 @@
    autocorrect = "50"
 
 [data "paths"]
-    environment  = git/shell/resources/Setup/git_environment.env
-    sshCommand   = git/shell/ssh_agent/ssh_command.sh
-    agent_runner = git/shell/ssh_agent/git_agent_runner.sh
-
+    environment  = "git/shell/resources/Setup/git_environment.env"
+    sshCommand   = "git/shell/ssh_agent/ssh_command.sh"
+    agent_runner = "git/shell/ssh_agent/git_agent_runner.sh"
+# A config that only configures your config directory... how meta?
+##[includeIf "gitdir:~/.config/git/"]
+##    path = ~/.config/git/git-config-dir-config
+#
 [include]
     path = host/insteadOf
     path = host/perhost_switch
