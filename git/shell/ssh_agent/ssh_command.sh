@@ -56,7 +56,7 @@ set_args() { SSH_ARGS="";
      opt() { val=$(printf '%s' "$1" | sed "s/'/'\\\\''/g"); SSH_ARGS="${SSH_ARGS} -o '${val}'"; }
      
       # Creates an array of all available "Known hosts files" 
-     select_known_host_files() { files=""; for host in ${GIT_HOSTS}; do if [ -r "${HOME}/.ssh/known_hosts/known_hosts-${host}" ]; then files="${files:+${files} }${HOME}/.ssh/known_hosts/known_hosts-${host}"; fi; done; KH_FILES="${files}"; }; 
+     select_known_host_files() { files=""; for host in ${GIT_HOSTS}; do if [ -r "${HOME}/.ssh/known_hosts_dir/known_hosts-${host}" ]; then files="${files:+${files} }${HOME}/.ssh/known_hosts_dir/known_hosts-${host}"; fi; done; KH_FILES="${files}"; }; 
     # Sets `GlobalKnownHostsFile` + `UserKnownHostsFile` to that array
        ## Sets StrictHostKeyChecking to yes, or accept-new
            ## yes       : Refuses to connect to unknown or changed host keys
