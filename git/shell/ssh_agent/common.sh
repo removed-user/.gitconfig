@@ -80,8 +80,8 @@ check_ssh_sk_helper
 #    git_add_key() { ( 
 #     git_add() { ( set_env; SSH_AUTH_SOCK="$GIT_SSH_AUTH_SOCK" SSH_AGENT_PID="$GIT_SSH_AGENT_PID" ssh-add "$@"; ); }
 #       git_add -t 4H -s '' -S '' \
-#         -H "${HOME}/.ssh/known_hosts/known_hosts-github" \
-#         -H "${HOME}/.ssh/known_hosts/known_hosts-gitlab" \
+#         -H "${HOME}/.ssh/known_hosts_dir/known_hosts-github" \
+#         -H "${HOME}/.ssh/known_hosts_dir/known_hosts-gitlab" \
 #           -h github.com \
 #           -h gitlab.com \
 #             -E sha256 -  ; ) }
