@@ -1,0 +1,2 @@
+[alias]
+#    check = "!$(git config --global helper.cmdv)"
