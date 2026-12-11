@@ -1,3 +1,0 @@
-[alias]
-# Example to use helper.* commands 
-#    check = "!$(git config --global helper.cmdv)"
