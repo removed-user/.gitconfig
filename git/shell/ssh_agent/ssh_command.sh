@@ -51,9 +51,9 @@ set_args() { SSH_ARGS="";
 ## Prevents servers from silently adding/rotating keys in your `known_hosts`
 opt UpdateHostKeys=no
 ## Prevents SSH from automatically adding unencrypted disk keys into your agent. 
-opt AddKeysToAgent=no
 opt User=git
 opt BatchMode=yes
+opt AddKeysToAgent=no
 
 opt Tunnel=no
 opt StdinNull=no
@@ -74,14 +74,16 @@ opt KbdInteractiveAuthentication=no
 opt IdentityAgent="${GIT_SSH_AUTH_SOCK}"
 
 opt SessionType=default
+
+opt ControlMaster=no
+opt IdentityFile=none
 opt ForkAfterAuthentication=no
 opt HostbasedAuthentication=no
 opt NoHostAuthenticationForLocalhost=no
-opt ControlMaster=no
-opt IdentityFile=none
 
-opt ProxyCommand=none
 opt ProxyJump=none
+opt ProxyCommand=none
+
 opt PKCS11Provider=none
 opt KnownHostsCommand=none
 opt PreferredAuthentications=publickey
