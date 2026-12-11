@@ -6,32 +6,32 @@
 : "${GROUP:=$(getent group "${GID}" | cut -d: -f1)}"
 : "${GIT_CONFIG_DIR:=${HOME}/.config/git}"
 main() (
-get_agent_dir() ( DASH_SOURCE=$(realpath -- "$0" 2>/dev/null || readlink -f -- "$0"); git -C "$(dirname -- "$DASH_SOURCE")" rev-parse --show-prefix | sed 's|/$||; /^$/s|^|.|' )
-AGENT_PREFIX_DIR="${GIT_CONFIG_DIR}"/"$(get_agent_dir)"
-. "${AGENT_PREFIX_DIR}/common.sh"
+   get_agent_dir() ( DASH_SOURCE=$(realpath -- "$0" 2>/dev/null || readlink -f -- "$0"); git -C "$(dirname -- "$DASH_SOURCE")" rev-parse --show-prefix | sed 's|/$||; /^$/s|^|.|' )
+   AGENT_PREFIX_DIR="${GIT_CONFIG_DIR}"/"$(get_agent_dir)"
+   . "${AGENT_PREFIX_DIR}/common.sh"
 
 
-maybe_print_startup_info() { (
-    caller_name=$(ps -p "$PPID" -o comm= 2>/dev/null)
-    caller_args=$(ps -p "$PPID" -o args= 2>/dev/null)
-    case "${CALLER}" in
-          git) ;;
-            *)
-        printf '=== SSH Wrapper Startup ===\n' >&2
-        printf '  Script : %s (PID: %s)\n' "${0##*/}" "$$" >&2
-        printf '  Caller : %s (PPID: %s)\n' "${caller_name:-unknown}" "$PPID" >&2
-        printf '  Command: %s\n' "${caller_args:-unknown}" >&2
-        printf '  Args   : %s\n' "${*:-none}" >&2
-        printf '===========================\n' >&2 ;;
+   maybe_print_startup_info() { (
+       caller_name=$(ps -p "$PPID" -o comm= 2>/dev/null)
+       caller_args=$(ps -p "$PPID" -o args= 2>/dev/null)
+       case "${CALLER}" in
+           git) ;;
+             *)
+           printf '=== SSH Wrapper Startup ===\n' >&2
+           printf '  Script : %s (PID: %s)\n' "${0##*/}" "$$" >&2
+           printf '  Caller : %s (PPID: %s)\n' "${caller_name:-unknown}" "$PPID" >&2
+           printf '  Command: %s\n' "${caller_args:-unknown}" >&2
+           printf '  Args   : %s\n' "${*:-none}" >&2
+           printf '===========================\n' >&2 ;;
         esac
-      ); }
+         ); }
 
-ensure_active_agent() {
-[ -z "$GIT_SSH_AGENT_PID" ] && if [ -r "$PIDFILE" ]; then
-read -r GIT_SSH_AGENT_PID < "$PIDFILE"; else 
-( exec "${AGENT_PREFIX_DIR}/git_agent_runner.sh" )
-fi
-}
+   ensure_active_agent() {
+      [ -z "$GIT_SSH_AGENT_PID" ] && if [ -r "$PIDFILE" ]; then
+      read -r GIT_SSH_AGENT_PID < "$PIDFILE"; else 
+      ( exec "${AGENT_PREFIX_DIR}/git_agent_runner.sh" )
+      fi
+   }
 
 exec_ssh() { ( set_env; unset GOAL PIDFILE EXTERNAL_AUTH_SOCK EXTERNAL_AGENT_PID HAS_SOCKET HAS_PIDFILE RUNNING KEYS_LOADED VALID_PID STALE_PID ORPHAN PID_SET PID_SOURCE GOAL_REACHED attempts
   set_args; eval "set -- ${SSH_ARGS} \"\$@\""
@@ -47,6 +47,13 @@ set_args() { SSH_ARGS="";
   # Escapes any ' as '\'' and wraps the entire option in single quotes
      opt() { val=$(printf '%s' "$1" | sed "s/'/'\\\\''/g"); SSH_ARGS="${SSH_ARGS} -o '${val}'"; }
      
+     select_known_host_files() { files=""; for host in ${GIT_HOSTS}; do if [ -r "${HOME}/.ssh/known_hosts/known_hosts-${host}" ]; then files="${files:+${files} }${HOME}/.ssh/known_hosts/known_hosts-${host}"; fi; done; KH_FILES="${files}"; }; 
+    # Sets both `GlobalKnownHostsFile` and  `UserKnownHostsFile` to an array of all available "Known hosts files" 
+       ## Sets StrictHostKeyChecking to yes, or accept-new
+           ## yes       : Refuses to connect to unknown or changed host keys
+           ## accept-new: Allow new keys on new hosts
+    set_known_host_options() { HOSTLIST="${HOSTLIST}" select_known_host_files; if [ -n "${KH_FILES}" ]; then opt "GlobalKnownHostsFile=${KH_FILES}"; opt "UserKnownHostsFile=${KH_FILES}"; opt StrictHostKeyChecking=yes; else opt StrictHostKeyChecking=accept-new; fi; };
+
 # Situational
 ## Prevents servers from silently adding/rotating keys in your `known_hosts`
 opt UpdateHostKeys=no
@@ -107,24 +114,8 @@ opt StreamLocalBindUnlink=no
 # SecurityKeyProvider == SSH_SK_PROVIDER; It should always be "internal" for resident keys, for as long as ssh-sk-helper has built-in libfido support
 opt SecurityKeyProvider=internal
 
-
-
-set_host_keys() { files=""; for host in ${HOSTLIST}; do if [ -r "${HOME}/.ssh/known_hosts/known_hosts-${host}" ]; then files="${files:+${files} }${HOME}/.ssh/known_hosts/known_hosts-${host}"; fi; done; KH_FILES="${files}"; }; 
-HOSTLIST="gitlab github" 
-HOSTLIST="${HOSTLIST}" set_host_keys
-
-if [ -n "${KH_FILES}" ]; then
-   opt "GlobalKnownHostsFile=${KH_FILES}"
-   opt "UserKnownHostsFile=${KH_FILES}"
-   ## Refuses to connect to unknown or changed host keys
-   opt StrictHostKeyChecking=yes
-else 
-   ## Fallback, allow new keys on new hosts
-   opt StrictHostKeyChecking=accept-new
-fi; 
+GIT_HOSTS="gitlab github" set_known_host_options
 }
-
-
 
 
  ## Get/Set Environment + PID
