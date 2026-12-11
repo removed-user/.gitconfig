@@ -48,3 +48,7 @@
     path = host/insteadOf
     path = host/perhost_switch
     path = shell/aliases/core.keep
+
+    path = git/host/insteadOf
+    path = git/host/perhost_switch
+    path = git/shell/aliases/core.keep
