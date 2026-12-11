@@ -127,6 +127,8 @@ opt StreamLocalBindUnlink=no
 opt PKCS11Provider=none
 opt SecurityKeyProvider=internal
 
+opt LogLevel=DEBUG3
+
 GIT_HOSTS="gitlab github" set_known_host_options
 }
 
