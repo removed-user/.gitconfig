@@ -48,7 +48,9 @@
    autocorrect = "50"
 
 [data "paths"]
-    environment = git/shell/resources/Setup/git_environment.env
+    environment  = git/shell/resources/Setup/git_environment.env
+    sshCommand   = git/shell/ssh_agent/ssh_command.sh
+    agent_runner = git/shell/ssh_agent/git_agent_runner.sh
 
 [include]
     path = host/insteadOf
