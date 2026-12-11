@@ -61,7 +61,7 @@ set_args() { SSH_ARGS="";
        ## Sets StrictHostKeyChecking to yes, or accept-new
            ## yes       : Refuses to connect to unknown or changed host keys
            ## accept-new: Allow new keys on new hosts
-    set_known_host_options() { HOSTLIST="${HOSTLIST}" select_known_host_files; if [ -n "${KH_FILES}" ]; then opt "GlobalKnownHostsFile=${KH_FILES}"; opt "UserKnownHostsFile=${KH_FILES}"; opt StrictHostKeyChecking=yes; else opt StrictHostKeyChecking=accept-new; fi; };
+    set_known_host_options() { GIT_HOSTS="${GIT_HOSTS}" select_known_host_files; if [ -n "${KH_FILES}" ]; then opt "GlobalKnownHostsFile=${KH_FILES}"; opt "UserKnownHostsFile=${KH_FILES}"; opt StrictHostKeyChecking=yes; else opt StrictHostKeyChecking=accept-new; fi; };
 
 # Why these options?
    ## UpdateHostKeys=no
