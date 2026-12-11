@@ -29,8 +29,8 @@
    tool = nvimdiff
 
 [merge "null"]
-	name = null driver Ignores lockfiles
-	driver = true
+   name = null driver Ignores lockfiles
+   driver = true
 
 [fetch]
     prune = true
@@ -48,8 +48,8 @@
    autocorrect = "50"
 
 [include]
-    path = host/insteadOf
-    path = host/perhost_switch
+   path = host/insteadOf
+   path = host/perhost_switch
     path = shell/aliases/core.keep
 
     path = git/host/insteadOf
