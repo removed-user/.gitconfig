@@ -60,14 +60,16 @@ opt StdinNull=no
 opt RequestTTY=no
 opt ForwardX11=no
 opt ForwardAgent=no
+
 opt EscapeChar=none
 opt RemoteCommand=none
+
+opt PermitLocalCommand=no
 opt ClearAllForwardings=yes
 opt GSSAPIAuthentication=no
-opt PermitLocalCommand=no
 opt PasswordAuthentication=no
-opt GSSAPIDelegateCredentials=no
 opt EnableEscapeCommandline=no
+opt GSSAPIDelegateCredentials=no
 opt KbdInteractiveAuthentication=no
 opt IdentityAgent="${GIT_SSH_AUTH_SOCK}"
 
