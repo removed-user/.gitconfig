@@ -78,7 +78,6 @@ check_ssh_sk_helper
 
 #   ### Adds to the env set by (internal) git_add; Sets options for command, and adds the key(s) recieved on stdin
 #    git_add_key() { ( 
-#     git_add() { ( set_env; SSH_AUTH_SOCK="$GIT_SSH_AUTH_SOCK" SSH_AGENT_PID="$GIT_SSH_AGENT_PID" ssh-add "$@"; ); }
 #       git_add -t 4H -s '' -S '' \
 #         -H "${HOME}/.ssh/known_hosts_dir/known_hosts-github" \
 #         -H "${HOME}/.ssh/known_hosts_dir/known_hosts-gitlab" \
