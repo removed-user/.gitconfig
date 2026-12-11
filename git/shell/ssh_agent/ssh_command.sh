@@ -36,8 +36,8 @@ if [ -z "$GIT_SSH_AGENT_PID" ]; then if [ ! -r "$PIDFILE" ]; then
    ## start agent, async in background; disconnected from gits stdin; redirecting stdout + stderr 
     "${AGENT_PREFIX_DIR}/git_agent_runner.sh" </dev/null >/dev/null 2>&1 &
    ## Wait up to 2 seconds (20 x 0.1s) for socket & PIDFILE to appear
-     i=0; until [ -S "$GIT_SSH_AUTH_SOCK" ] || [ "$i" -ge 20 ]; do sleep 0.1; i=$((i + 1)); done; fi
-        [ -r "$PIDFILE" ] && read -r GIT_SSH_AGENT_PID < "$PIDFILE"; fi
+     i=0; until { [ -S "$GIT_SSH_AUTH_SOCK" ] && [ -r "$PIDFILE" ]; } || [ "$i" -ge 20 ]; do sleep 0.1; i=$((i + 1)); done; fi
+        read -r GIT_SSH_AGENT_PID < "$PIDFILE" || err 'Failed to read PIDFILE'; fi
 ######
    }
 
