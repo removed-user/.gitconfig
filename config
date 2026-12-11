@@ -9,7 +9,7 @@
    eol = lf
    attributesfile = "${HOME}"/.config/git/attributes
    excludesFile = "${HOME}"/.config/git/ignore
-   sshCommand = CALLER=git "${HOME}"/.config/git/shell/ssh_agent/ssh_command.sh
+   sshCommand = CALLER=git dash -x "${HOME}/.config/git/shell/ssh_agent/ssh_command.sh"
 
 [pull]
     rebase = true
