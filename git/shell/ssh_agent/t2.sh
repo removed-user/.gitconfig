@@ -1,5 +1,5 @@
 ## add git alias hooks for _git_ssh_env _git_agent _git_add
-
+main() (
 #case "${CURRENT_COMM}" in
 case "$0" in
     *ssh_command.sh*) ;;
@@ -26,15 +26,18 @@ print_var PARENT_COMM PARENT_ARGS CURRENT_COMM CURRENT_ARGS
 
 
 #   maybe_print_startup_info() { (
-#       caller_name=$(ps -p "$PPID" -o comm= 2>/dev/null)
+#       PARENT_COMM=$(ps -p "$PPID" -o comm= 2>/dev/null)
 #       case "${CALLER}" in
 #           git) ;;
 #             *)
 #           printf '=== SSH Wrapper Startup ===\n' >&2
 #           printf '  Script : %s (PID: %s)\n' "${0##*/}" "$$" >&2
-#           printf '  Caller : %s (PPID: %s)\n' "${caller_name:-unknown}" "$PPID" >&2
-#           printf '  Command: %s\n' "${caller_args:-unknown}" >&2
+#           printf '  Caller : %s (PPID: %s)\n' "${PARENT_COMM}" "$PPID" >&2
+#           printf '  Command: %s\n' "${PARENT_ARGS}" >&2
 #           printf '  Args   : %s\n' "${*:-none}" >&2
 #           printf '===========================\n' >&2 ;;
 #        esac
 #         ); }
+
+)
+main "$@"
