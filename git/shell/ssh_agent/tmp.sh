@@ -13,6 +13,6 @@ print_info() (
                 # shellcheck disable=SC2059
                 printf "${FORMAT}" "$@"
                 printf '===========================\n'
-            } >&2
+            } >t
 )
-print_info
+print_info 
