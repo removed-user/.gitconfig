@@ -11,7 +11,7 @@
 case "$0" in
     *ssh_command.sh*) ;;
           dash|-dash) ;;
-          bash|-bash) export -f set_env git_agent git_add ;;
+          bash|-bash) export -f set_env git_agent _git_add ;;
               sh|-sh) ;;
             zsh|-zsh)         ;;
                    *) echo $0 ;;
