@@ -49,7 +49,7 @@ EOF
               '') check_orphans ;;
     esac
 }
-agent_status() { RUNNING=n; KEYS_LOADED=n; set_env || return 1; _git_add -l >/dev/null 2>&1; case $? in 0) RUNNING=y; KEYS_LOADED=y; return 0 ;; 1) RUNNING=y; KEYS_LOADED=n; return 0 ;; 2) RUNNING=n; return 0 ;; *) return 1 ;; esac;  }
+agent_status() { RUNNING=n; KEYS_LOADED=n; _git_ssh_env || return 1; _git_add -l >/dev/null 2>&1; case $? in 0) RUNNING=y; KEYS_LOADED=y; return 0 ;; 1) RUNNING=y; KEYS_LOADED=n; return 0 ;; 2) RUNNING=n; return 0 ;; *) return 1 ;; esac;  }
 
 socket_status() {
    STALE_SOCKET=n
@@ -93,17 +93,17 @@ esac
 ## Startup and Wrappers
    ### Execution: for "actual usage"
     #### Adds to the env set by _git_agent; Sets options for command, starts agent, and creates "${PIDFILE}"
-     git_agent_start() { ( set_env; _git_agent -P '' -sa "$GIT_SSH_AUTH_SOCK" | awk 'NR == 2{gsub(/SSH_AGENT_PID=|;/, ""); print $1}' > "$PIDFILE"; ); }
+     git_agent_start() { ( _git_ssh_env; _git_agent -P '' -sa "$GIT_SSH_AUTH_SOCK" | awk 'NR == 2{gsub(/SSH_AGENT_PID=|;/, ""); print $1}' > "$PIDFILE"; ); }
    ### Shutdown/Cleanup
      cleanup_socket() { ( socket_exists && rm -f "${GIT_SSH_AUTH_SOCK}" || return 0; ); export HAS_SOCKET=n; }   
      cleanup_pidfile() { ( pidfile_exists && rm -f "$PIDFILE" || return 0; ); export HAS_PIDFILE=n; }
 
 
-git_agent_stop() { set_env; 
+git_agent_stop() { _git_ssh_env; 
    # Safety checks:
          # Never affect External ssh-agent(s) Socket ot Process
       run_checks() ( assert_not_equal() { if [ -n "$1" ] && [ "$2" = "$1" ]; then printf '%s\n\t%s\n' 'Refusing to stop agent:' "$3" >&2; exit 1; fi; }; assert_not_equal "${EXTERNAL_AUTH_SOCK:-}" "${GIT_SSH_AUTH_SOCK}" 'Socket matches External SSH_AUTH_SOCK' ; assert_not_equal "${EXTERNAL_AGENT_PID:-}" "${GIT_SSH_AGENT_PID}" 'PID matches External SSH_AGENT_PID'; )
-      kill_agent() { (  set_env;_git_add -D >/dev/null 2>&1 || true && _git_agent -k >/dev/null 2>&1; ); }
+      kill_agent() { ( _git_ssh_env; _git_add -D >/dev/null 2>&1 || true && _git_agent -k >/dev/null 2>&1; ); }
       confirm_kill() { [ -n "${GIT_SSH_AGENT_PID:-}" ] || { PID_SET=n && return 0; }; i=0; while [ "$i" -lt 10 ]; do if [ -z "$(find_git_agent_pid pid "$GIT_SSH_AGENT_PID")" ]; then PID_SET=n; GIT_SSH_AGENT_PID="" SSH_AGENT_PID=""; return 0;  fi; sleep 0.1; i=$((i + 1)); done; err 'ssh-agent (PID: '"${GIT_SSH_AGENT_PID}"') failed to terminate within 1s\n' ; return 1; }
   }
 
@@ -160,7 +160,7 @@ GOAL_REACHED=n; attempts=0
 # shellcheck disable=SC2027
   until [ "$GOAL_REACHED" = y ]; do attempts=$((attempts + 1))
       if [ "$attempts" -gt 4 ]; then err "Failed to '"${GOAL}"' after 4 attempts"; exit 1; fi
-      set_env
+      _git_ssh_env
       status all
       handle_state || exit 1
   done
