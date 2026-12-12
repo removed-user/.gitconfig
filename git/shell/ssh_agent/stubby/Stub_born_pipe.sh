@@ -152,7 +152,7 @@ try_get_spki_hex
 
 # To this:
 KEY_STUB="$(AUTHENTICATOR_DEVICE="${AUTHENTICATOR_DEVICE:-}" generate_key_stub "$@")" || exit 1
-printf '%s\n' "${KEY_STUB}" | git_add -
+printf '%s\n' "${KEY_STUB}" | _git_add -
 
 )
 main "$@"
