@@ -27,6 +27,7 @@ print_var PARENT_COMM PARENT_ARGS CURRENT_COMM CURRENT_ARGS
 
 #   maybe_print_startup_info() { (
 #       PARENT_COMM=$(ps -p "$PPID" -o comm= 2>/dev/null)
+#      PARENT_ARGS=$(ps -p "$PPID" -o args= 2>/dev/null)
 #       case "${CALLER}" in
 #           git) ;;
 #             *)
