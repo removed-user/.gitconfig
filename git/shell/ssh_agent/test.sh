@@ -13,3 +13,6 @@ case "${CURRENT_COMM}" in
         # Already defined in current shell via sourcing; export -f unsupported
         ;;
 esac
+
+printf '%s: %s\n' \
+PARENT_COMM "${PARENT_COMM}" CURRENT_COMM  "${CURRENT_COMM}"
