@@ -11,6 +11,7 @@
    excludesFile = "${HOME}"/.config/git/ignore
    sshCommand = CALLER=git dash -c "${HOME}/.config/git/shell/ssh_agent/ssh_command.sh"
    #sshCommand = CALLER=git dash -xc "${HOME}/.config/git/shell/ssh_agent/test_script.sh"
+   #sshCommand = CALLER=git dash -xc "${HOME}/.config/git/shell/ssh_agent/tmp.sh"
 
 [pull]
     rebase = true
