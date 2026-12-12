@@ -22,7 +22,14 @@ PARENT_ARGS=$(ps -p "$PPID" -o args= 2>/dev/null)
 CURRENT_COMM=$(ps -p "$$" -o comm= 2>/dev/null)
 CURRENT_ARGS=$(ps -p "$$" -o args= 2>/dev/null)
 
-printf '%s: %s\n' PARENT_COMM "${PARENT_COMM}" CURRENT_COMM  "${CURRENT_COMM}"
+print_var() (
+for _var in "$@"; do
+        eval "printf '%s: %s\n' \"\$_var\" \"\${$_var}\""
+    done
+)
+print_var PARENT_COMM PARENT_ARGS CURRENT_COMM CURRENT_ARGS
+
+#printf '%s: %s\n' PARENT_COMM "${PARENT_COMM}" CURRENT_COMM  "${CURRENT_COMM}"
 
 
 #   maybe_print_startup_info() { (
