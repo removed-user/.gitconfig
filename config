@@ -22,8 +22,8 @@
 [init]
    defaultBranch = main
 
-[rebase]
-   autostash = 1
+#[rebase]
+#   autostash = 1
 
 [diff]
    algorithm = histogram
