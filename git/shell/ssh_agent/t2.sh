@@ -15,11 +15,7 @@ case "$0" in
                    *) echo $0 ;;
 esac
 
-     print_var() (
-       for _var in "$@"; do
-        eval "printf '%s: %s\n' \"\$_var\" \"\${$_var}\""
-         done
-    )
+     print_var() ( for _var in "$@"; do eval "printf '%s: %s\n' \"\$_var\" \"\${$_var}\""; done; )
     
 print_var PARENT_COMM PARENT_ARGS CURRENT_COMM CURRENT_ARGS
 
