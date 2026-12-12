@@ -1,13 +1,6 @@
 ## add git alias hooks for _git_ssh_env _git_agent _git_add
 
-# Sourced by 
-  ## ssh_command.sh (parent is git) 
-  ## bash
-  ## sh
-
-
 #case "${CURRENT_COMM}" in
-
 case "$0" in
     *ssh_command.sh*) ;;
           dash|-dash) ;;
