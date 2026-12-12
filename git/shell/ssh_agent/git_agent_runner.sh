@@ -92,8 +92,8 @@ esac
 
 ## Startup and Wrappers
    ### Execution: for "actual usage"
-    #### Adds to the env set by git_agent; Sets options for command, starts agent, and creates "${PIDFILE}"
-     git_agent_start() { ( set_env; git_agent -P '' -sa "$GIT_SSH_AUTH_SOCK" | awk 'NR == 2{gsub(/SSH_AGENT_PID=|;/, ""); print $1}' > "$PIDFILE"; ); }
+    #### Adds to the env set by _git_agent; Sets options for command, starts agent, and creates "${PIDFILE}"
+     git_agent_start() { ( set_env; _git_agent -P '' -sa "$GIT_SSH_AUTH_SOCK" | awk 'NR == 2{gsub(/SSH_AGENT_PID=|;/, ""); print $1}' > "$PIDFILE"; ); }
    ### Shutdown/Cleanup
      cleanup_socket() { ( socket_exists && rm -f "${GIT_SSH_AUTH_SOCK}" || return 0; ); export HAS_SOCKET=n; }   
      cleanup_pidfile() { ( pidfile_exists && rm -f "$PIDFILE" || return 0; ); export HAS_PIDFILE=n; }
