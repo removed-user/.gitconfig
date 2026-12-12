@@ -1,5 +1,10 @@
 ## add git alias hooks for _git_ssh_env _git_agent _git_add
 main() (
+   PARENT_COMM=$(ps -p "$PPID" -o comm= 2>/dev/null)
+   PARENT_ARGS=$(ps -p "$PPID" -o args= 2>/dev/null)
+   CURRENT_COMM=$(ps -p "$$" -o comm= 2>/dev/null)
+   CURRENT_ARGS=$(ps -p "$$" -o args= 2>/dev/null)
+
 #case "${CURRENT_COMM}" in
 case "$0" in
     *ssh_command.sh*) ;;
@@ -9,11 +14,6 @@ case "$0" in
             zsh|-zsh)         ;;
                    *) echo $0 ;;
 esac
-
-PARENT_COMM=$(ps -p "$PPID" -o comm= 2>/dev/null)
-PARENT_ARGS=$(ps -p "$PPID" -o args= 2>/dev/null)
-CURRENT_COMM=$(ps -p "$$" -o comm= 2>/dev/null)
-CURRENT_ARGS=$(ps -p "$$" -o args= 2>/dev/null)
 
 print_var() (
 for _var in "$@"; do
