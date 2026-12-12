@@ -11,7 +11,7 @@
 case "$0" in
     *ssh_command.sh*) ;;
           dash|-dash) ;;
-          bash|-bash) export -f _set_env _git_agent _git_add ;;
+          bash|-bash) export -f _git_env _git_agent _git_add ;;
               sh|-sh) ;;
             zsh|-zsh)         ;;
                    *) echo $0 ;;
@@ -24,7 +24,7 @@ PARENT_COMM=$(ps -p "$PPID" -o comm= 2>/dev/null)
 CURRENT_COMM=$(ps -p "$$" -o comm= 2>/dev/null)
 
 case "${CURRENT_COMM}" in
-    bash|-bash) export -f _set_env _git_agent _git_add ;;
+    bash|-bash) export -f _git_env _git_agent _git_add ;;
     dash|sh) ;;
     zsh|-zsh)     ;;
 esac
