@@ -8,10 +8,10 @@
    autocrlf = false
    eol = lf
    attributesfile = "${HOME}"/.config/git/attributes
-   excludesFile = "${HOME}"/.config/git/ignore
-   sshCommand = CALLER=git dash -c "${HOME}/.config/git/shell/ssh_agent/ssh_command.sh"
-   #sshCommand = CALLER=git dash -xc "${HOME}/.config/git/shell/ssh_agent/test_script.sh"
-   #sshCommand = CALLER=git dash -xc "${HOME}/.config/git/shell/ssh_agent/tmp.sh"
+   excludesFile =   "${HOME}"/.config/git/ignore
+   sshCommand =  env -i CALLER=git dash -c "${HOME}/.config/git/shell/ssh_agent/ssh_command.sh"
+   #sshCommand = env -i CALLER=git dash -xc "${HOME}/.config/git/shell/ssh_agent/test_script.sh"
+   #sshCommand = env -i CALLER=git dash -xc "${HOME}/.config/git/shell/ssh_agent/tmp.sh"
 
 [pull]
     rebase = true
@@ -27,6 +27,7 @@
 
 [diff]
    algorithm = histogram
+
 [merge]
    tool = nvimdiff
 
@@ -53,6 +54,7 @@
     environment  = "git/shell/resources/Setup/git_environment.env"
     sshCommand   = "git/shell/ssh_agent/ssh_command.sh"
     agent-runner = "git/shell/ssh_agent/git_agent_runner.sh"
+
 # A config that only configures your config directory... how meta?
 ##[includeIf "gitdir:~/.config/git/"]
 ##    path = ~/.config/git/git-config-dir-config
@@ -65,4 +67,3 @@
     path = git/host/insteadOf
     path = git/host/perhost_switch
     path = git/shell/aliases/core
-
