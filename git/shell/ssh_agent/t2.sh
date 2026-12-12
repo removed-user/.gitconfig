@@ -1,7 +1,4 @@
-# rg over each of these 
-  ## set_env 
-  ## replace set_env with git_env, and prefix all with _
-  ## eg: _git_env; that way they're not obnoxious, and can be set inside convinient git aliases
+## add git alias hooks for _git_ssh_env _git_agent _git_add
 
 # Sourced by 
   ## ssh_command.sh (parent is git) 
@@ -11,7 +8,7 @@
 case "$0" in
     *ssh_command.sh*) ;;
           dash|-dash) ;;
-          bash|-bash) export -f _git_env _git_agent _git_add ;;
+          bash|-bash) export -f _git_ssh_env _git_agent _git_add ;;
               sh|-sh) ;;
             zsh|-zsh)         ;;
                    *) echo $0 ;;
@@ -24,10 +21,9 @@ PARENT_COMM=$(ps -p "$PPID" -o comm= 2>/dev/null)
 CURRENT_COMM=$(ps -p "$$" -o comm= 2>/dev/null)
 
 case "${CURRENT_COMM}" in
-    bash|-bash) export -f _git_env _git_agent _git_add ;;
+    bash|-bash) export -f _git_ssh_env _git_agent _git_add ;;
     dash|sh) ;;
     zsh|-zsh)     ;;
 esac
 
-printf '%s: %s\n' \
-PARENT_COMM "${PARENT_COMM}" CURRENT_COMM  "${CURRENT_COMM}"
+printf '%s: %s\n' PARENT_COMM "${PARENT_COMM}" CURRENT_COMM  "${CURRENT_COMM}"
