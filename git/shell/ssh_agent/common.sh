@@ -59,7 +59,7 @@ check_ssh_sk_helper
 
 
 
-  set_env() {       
+  _git_ssh_env() {       
          PIDFILE=/run/user/"${UID}"/git_agent/git_ssh_agent.pid
          GIT_SSH_AUTH_SOCK=/run/user/"${UID}"/git_agent/git_ssh_agent.sock
          GIT_SSH_AGENT_PID="${GIT_SSH_AGENT_PID:-}" 
@@ -72,8 +72,8 @@ check_ssh_sk_helper
   }
 
   ## Generic: Inject env into ssh-* on every call; for testing/checking states
-     _git_agent() { ( set -eu; set_env; SSH_AUTH_SOCK="$GIT_SSH_AUTH_SOCK" SSH_AGENT_PID="$GIT_SSH_AGENT_PID" ssh-agent "$@"; ); }
-     _git_add()   { ( set -eu; set_env; SSH_AUTH_SOCK="$GIT_SSH_AUTH_SOCK" SSH_AGENT_PID="$GIT_SSH_AGENT_PID" ssh-add "$@"; ); }
+     _git_agent() { ( set -eu; _git_ssh_env; SSH_AUTH_SOCK="$GIT_SSH_AUTH_SOCK" SSH_AGENT_PID="$GIT_SSH_AGENT_PID" ssh-agent "$@"; ); }
+     _git_add()   { ( set -eu; _git_ssh_env; SSH_AUTH_SOCK="$GIT_SSH_AUTH_SOCK" SSH_AGENT_PID="$GIT_SSH_AGENT_PID" ssh-add "$@"; ); }
 
 
 #   ### Adds to the env set by (internal) _git_add; Sets options for command, and adds the key(s) recieved on stdin
