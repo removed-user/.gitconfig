@@ -1,5 +1,5 @@
 # rg over each of these 
-  ## set_env git_agent 
+  ## set_env 
   ## replace set_env with git_env, and prefix all with _
   ## eg: _git_env; that way they're not obnoxious, and can be set inside convinient git aliases
 
