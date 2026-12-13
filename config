@@ -13,6 +13,14 @@
    #sshCommand = env -i CALLER=git dash -xc "${HOME}/.config/git/shell/ssh_agent/test_script.sh"
    #sshCommand = env -i CALLER=git dash -xc "${HOME}/.config/git/shell/ssh_agent/tmp.sh"
 
+[init]
+   defaultBranch = main
+   templateDir = ~/.git-templates
+
+[fetch]
+    prune = true
+    recurseSubmodules = true
+
 [pull]
     rebase = true
     ff = only
@@ -20,6 +28,9 @@
 [push]
 	default = upstream
 	autoSetupRemote = true
+
+
+
 
 [branch]
     autoSetupMerge true
@@ -30,9 +41,6 @@
 
 [ssh]
    variant = ssh
-
-[init]
-   defaultBranch = main
 
 #[rebase]
 #   autostash = 1
@@ -46,10 +54,6 @@
 [merge "null"]
    name = null driver Ignores lockfiles
    driver = true
-
-[fetch]
-    prune = true
-    recurseSubmodules = true
 
 [mergetool]
     prompt = false
