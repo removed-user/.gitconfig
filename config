@@ -79,6 +79,10 @@
 [log]
    graphcolors = true
 
+[status]
+   aheadBehind = true
+   branch = true
+
 [help]
    autocorrect = "50"
 
