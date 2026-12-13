@@ -78,61 +78,19 @@ check_ssh_sk_helper
   }
 
   ## Generic: Inject env into ssh-* on every call; for testing/checking states
-    # _git_agent() { ( set -eu; _git_ssh_env; SSH_AUTH_SOCK="$GIT_SSH_AUTH_SOCK" SSH_AGENT_PID="$GIT_SSH_AGENT_PID" ssh-agent "$@"; ); }
-    # _git_add()   { ( set -eu; _git_ssh_env; SSH_AUTH_SOCK="$GIT_SSH_AUTH_SOCK" SSH_AGENT_PID="$GIT_SSH_AGENT_PID" ssh-add "$@"; ); }
+     _git_agent() { ( set -eu; _git_ssh_env; SSH_AUTH_SOCK="$GIT_SSH_AUTH_SOCK" SSH_AGENT_PID="$GIT_SSH_AGENT_PID" ssh-agent "$@"; ); }
+     _git_add()   { ( set -eu; _git_ssh_env; SSH_AUTH_SOCK="$GIT_SSH_AUTH_SOCK" SSH_AGENT_PID="$GIT_SSH_AGENT_PID" ssh-add "$@"; ); }
 
 
 # 2. Define it in the current dash environment
 
-{ function_contents=$(cat << 'EOF'
-    _git_ssh_env() {
-         : "${USER:=$(id -un)}"
-         : "${HOME:=$(getent passwd "$USER" | cut -d: -f6)}"
-         : "${UID:=$(getent passwd "$USER" | cut -d: -f3)}"
-         : "${GID:=$(getent passwd "$USER" | cut -d: -f4)}"
-         : "${GROUP:=$(getent group "${GID}" | cut -d: -f1)}"
-         : "${GIT_CONFIG_DIR:=${HOME}/.config/git}"
-         PIDFILE=/run/user/"${UID}"/git_agent/git_ssh_agent.pid
-         GIT_SSH_AUTH_SOCK=/run/user/"${UID}"/git_agent/git_ssh_agent.sock
-         GIT_SSH_AGENT_PID="${GIT_SSH_AGENT_PID:-}" 
-         SSH_ASKPASS=''
-         SSH_ASKPASS_REQUIRE=never
-         DISPLAY=''
-         SSH_PKCS11_PROVIDER=''
-         export GIT_SSH_AUTH_SOCK SSH_ASKPASS_REQUIRE PIDFILE SSH_PKCS11_PROVIDER DISPLAY SSH_ASKPASS
-        # SSH_SK_PROVIDER=''
-  }
-     _git_agent() { ( set -eu; _git_ssh_env; SSH_AUTH_SOCK="$GIT_SSH_AUTH_SOCK" SSH_AGENT_PID="$GIT_SSH_AGENT_PID" ssh-agent "$@"; ); }
-EOF
-)
-eval "${function_contents}"
-git config set --file "${GIT_CONFIG_DIR}/git/shell/aliases/core" alias.git-agent "!${function_contents}; _git_agent \"\$@\""
-}
+#{ function_contents=$(cat << 'EOF'
+#EOF
+#)
+#eval "${function_contents}"
+#git config set --file "${GIT_CONFIG_DIR}/git/shell/aliases/core" alias.git-agent "!${function_contents}; _git_agent \"\$@\""
+#}
 
-{ function_contents=$(cat << 'EOF'
-    _git_ssh_env() {
-         : "${USER:=$(id -un)}"
-         : "${HOME:=$(getent passwd "$USER" | cut -d: -f6)}"
-         : "${UID:=$(getent passwd "$USER" | cut -d: -f3)}"
-         : "${GID:=$(getent passwd "$USER" | cut -d: -f4)}"
-         : "${GROUP:=$(getent group "${GID}" | cut -d: -f1)}"
-         : "${GIT_CONFIG_DIR:=${HOME}/.config/git}"
-         PIDFILE=/run/user/"${UID}"/git_agent/git_ssh_agent.pid
-         GIT_SSH_AUTH_SOCK=/run/user/"${UID}"/git_agent/git_ssh_agent.sock
-         GIT_SSH_AGENT_PID="${GIT_SSH_AGENT_PID:-}" 
-         SSH_ASKPASS=''
-         SSH_ASKPASS_REQUIRE=never
-         DISPLAY=''
-         SSH_PKCS11_PROVIDER=''
-         export GIT_SSH_AUTH_SOCK SSH_ASKPASS_REQUIRE PIDFILE SSH_PKCS11_PROVIDER DISPLAY SSH_ASKPASS
-        # SSH_SK_PROVIDER=''
-  }
-     _git_add()   { ( set -eu; _git_ssh_env; SSH_AUTH_SOCK="$GIT_SSH_AUTH_SOCK" SSH_AGENT_PID="$GIT_SSH_AGENT_PID" ssh-add "$@"; ); }
-EOF
-)
-eval "${function_contents}"
-git config set --file "${GIT_CONFIG_DIR}/git/shell/aliases/core" alias.git-add "!${function_contents}; _git_add \"\$@\""
-}
 
 
 #   ### Adds to the env set by (internal) _git_add; Sets options for command, and adds the key(s) recieved on stdin
