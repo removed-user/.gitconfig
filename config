@@ -24,6 +24,10 @@
 [branch]
     autoSetupMerge true
 
+[branch "local"]
+    remote = origin
+    merge = refs/heads/main
+
 [ssh]
    variant = ssh
 
