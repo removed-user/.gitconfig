@@ -74,6 +74,8 @@
 
 [color]
     advice = always
+    diff = always
+    grep = always
 
 
 [include]
