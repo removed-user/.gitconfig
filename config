@@ -13,6 +13,7 @@
    sshCommand =  env -i CALLER=git dash -c "${HOME}/.config/git/shell/ssh_agent/ssh_command.sh"
    #sshCommand = env -i CALLER=git dash -xc "${HOME}/.config/git/shell/ssh_agent/test_script.sh"
    #sshCommand = env -i CALLER=git dash -xc "${HOME}/.config/git/shell/ssh_agent/tmp.sh"
+   hooksPath = /dev/null
 
 [init]
    defaultBranch = main
