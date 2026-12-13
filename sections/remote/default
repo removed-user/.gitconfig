@@ -1,3 +1,5 @@
 [remote "origin"]
     fetch = '+refs/pull/*/head:refs/remotes/origin/pr/head/*'
     fetch = '+refs/pull/*/merge:refs/remotes/origin/pr/merge/*'
+# Negative refspec to prevent pruning the local branch
+    fetch = ^refs/heads/local
