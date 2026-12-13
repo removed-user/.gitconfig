@@ -38,6 +38,7 @@
 [fetch]
     prune = true
     recurseSubmodules = true
+
 [mergetool]
     prompt = false
 
