@@ -15,13 +15,23 @@ status=$?
 case "${status}" in
             0);;
             1) failed_files="${failed_files} ${file}";;
-       128) failed_files="${failed_files} ${file}";;
+          128) failed_files="${failed_files} ${file}";;
 
-        printf "%d: %s\n" "${status}" "$file"
+        printf "File: Problem: %s: %s: status:%d\n" "${file}" "${Problem}" "${status}"
 
     if [ -n "$failed_files" ]; then
         printf 'Failed files:\n'
         printf '\t%s\n' "${failed_files}" >&2
     fi
+}
 
+            FORMAT='  %-7s: %s\n'
+            set -- \
+                "Script"  "${0##*/} (PID: $$)" \
+                "Caller"  "${PARENT_COMM} (PPID: $PPID)" \
+                "Command" "${PARENT_ARGS}" \
+                "Args"    "${*:-none}"
+
+{
+printf "${FORMAT}" "$@"
 }
