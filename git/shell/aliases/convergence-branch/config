@@ -1,0 +1,26 @@
+[init]
+	# Sets the default branch name when running `git init`
+	defaultBranch = convergence
+
+[branch]
+	# Automatically configures new local branches to track their starting point
+	autoSetupMerge = always
+
+[push]
+	# Automatically creates the remote branch on first push without needing `-u`
+	autoSetupRemote = true
+	default = current
+
+[branch "convergence"]
+	# Tracks origin/convergence for standard push and pull
+	remote = origin
+	merge = refs/heads/convergence
+	# Preserves merge commits when integrating feature branches into convergence
+	mergeOptions = --no-ff
+
+[branch "main"]
+	# Configures `git pull` on main to pull directly from your local `convergence` branch
+	remote = .
+	merge = refs/heads/convergence
+	# Automatically applies `--squash` whenever merging into main
+	mergeOptions = --squash
