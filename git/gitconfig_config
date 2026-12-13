@@ -1,0 +1,6 @@
+[remote]
+	pushDefault = origin
+
+[branch "main"]
+	remote = origin
+	merge = refs/heads/main
