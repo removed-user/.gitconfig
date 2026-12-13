@@ -61,7 +61,7 @@
 
 [merge]
    tool = nvimdiff
-
+   log = true
 [merge "null"]
    name = null driver Ignores lockfiles
    driver = true
