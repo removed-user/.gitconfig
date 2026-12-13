@@ -9,6 +9,7 @@
    autocrlf = false
    eol = lf
    lockfilePid = true
+   checkRoundtripEncoding = UTF-8 ascii
    attributesfile = "${HOME}"/.config/git/attributes
    excludesFile =   "${HOME}"/.config/git/ignore
    sshCommand =  env -i CALLER=git dash -c "${HOME}/.config/git/shell/ssh_agent/ssh_command.sh"
