@@ -35,10 +35,8 @@
 	autoSetupRemote = true
 
 
-
-
 [branch]
-    autoSetupMerge true
+    autoSetupMerge = true
 
 [branch "local"]
     remote = origin
