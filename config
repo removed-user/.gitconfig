@@ -76,7 +76,8 @@
     advice = always
     diff = always
     grep = always
-
+    pager  always
+    interactive = always
 
 [include]
     path = host/insteadOf
