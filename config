@@ -45,6 +45,7 @@
 [branch "local"]
     remote = .
     merge = refs/remotes/origin/main
+    pushremote = ""
 
 [ssh]
    variant = ssh
