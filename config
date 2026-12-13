@@ -99,7 +99,7 @@
     path = git/shell/aliases/core
     path = branch_config/default
     path = git/branch_config/default
-
+    path = sections/remote/default
 
 
 # A config that only configures your config directory... how meta?
