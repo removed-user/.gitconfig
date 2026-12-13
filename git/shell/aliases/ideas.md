@@ -9,7 +9,7 @@ git config --global alias.release '!f() { if [ -z "$1" ]; then echo "Usage: git 
 ```
 
 # set symref for branch 
-#### eg: symbolic link but hit branches
+#### eg: symbolic link but git branches
 
 ```
 !branchsymlink(); {
