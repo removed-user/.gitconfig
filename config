@@ -72,6 +72,10 @@
     sshCommand   = "git/shell/ssh_agent/ssh_command.sh"
     agent-runner = "git/shell/ssh_agent/git_agent_runner.sh"
 
+[color]
+    advice = always
+
+
 [include]
     path = host/insteadOf
     path = git/host/insteadOf
