@@ -108,5 +108,5 @@
     path = git/shell/aliases/core
 
 # A config that only configures your config directory... how meta?
-[includeIf "gitdir:~/.config/git/"]
+[includeIf "gitdir:~/.config/git"]
     path = ~/.config/git/gitconfig.config
