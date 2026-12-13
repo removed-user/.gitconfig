@@ -18,7 +18,7 @@
     ff = only
 
 [push]
-	default = current
+	default = upstream
 	autoSetupRemote = true
 
 [branch]
