@@ -73,10 +73,7 @@
     agent-runner = "git/shell/ssh_agent/git_agent_runner.sh"
 
 [color]
-    advice = always
-    diff = always
-    grep = always
-    pager  always
+    ui = auto
     interactive = always
 
 [include]
