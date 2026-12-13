@@ -84,9 +84,6 @@
     ui = auto
     interactive = always
 
-[protocol]
-    version = 2
-
 [sideband]
     allowControlCharacters = color
 
@@ -100,7 +97,7 @@
     path = branch_config/default
     path = git/branch_config/default
     path = sections/remote/default
-
+    path = sections/protocol
 
 # A config that only configures your config directory... how meta?
 #[includeIf "gitdir:~/.config/git"]
