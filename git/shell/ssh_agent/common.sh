@@ -94,7 +94,7 @@ check_ssh_sk_helper
 EOF
 )
 eval "${function_contents}"
-git config --file "${GIT_CONFIG_DIR}/shell/aliases/core" set alias._git_agent "!${function_contents}; _git_agent \"\$@\""
+git config set --file "${GIT_CONFIG_DIR}/shell/aliases/core" alias._git_agent "!${function_contents}; _git_agent \"\$@\""
 }
 
 { function_contents=$(cat << 'EOF'
@@ -113,7 +113,7 @@ git config --file "${GIT_CONFIG_DIR}/shell/aliases/core" set alias._git_agent "!
 EOF
 )
 eval "${function_contents}"
-git config --file "${GIT_CONFIG_DIR}/shell/aliases/core" set alias._git_add "!${function_contents}; _git_add \"\$@\""
+git config set --file "${GIT_CONFIG_DIR}/shell/aliases/core" alias._git_add "!${function_contents}; _git_add \"\$@\""
 }
 
 
