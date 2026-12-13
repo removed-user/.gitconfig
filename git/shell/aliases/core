@@ -1,2 +1,6 @@
 [alias]
 #    check = "!$(git config --global helper.cmdv)"
+
+# Finds where this specific .gitconfig lives and returns its parent folder
+    git-config-root = "!f() { dirname \"$(git config --show-origin --get alias.git-config-root | cut -f1 | sed 's/^file://')\"; }; f"
+#    my-repo-status = "!git -C \"$(git my-repo-root)\" status"
