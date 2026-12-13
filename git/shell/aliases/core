@@ -3,3 +3,4 @@
     git-config-alias-dir = "!f() { dirname \"$(git config --show-origin --get alias.git-config-alias-dir | cut -f1 | sed 's/^file://')\"; }; f"
     git-config-root = "!f() { dir=$(dirname \"$(git config --show-origin --get alias.git-config-root | cut -f1 | sed 's/^file://')\"); git -C \"$dir\" rev-parse --show-toplevel; }; f"
 #    my-repo-status = "!git -C \"$(git my-repo-root)\" status"
+     test = "!\"$(realpath -- \"$0\" 2>/dev/null || readlink -f -- \"$0\")\""
