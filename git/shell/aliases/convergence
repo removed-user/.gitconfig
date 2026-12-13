@@ -1,6 +1,9 @@
 #[init]
 #	defaultBranch = convergence
 
+#[includeIf "gitdir:~/projects/my-repo-tree/"]
+#	path = ~/.gitconfig-convergence
+
 [alias]
 	# Initialize convergence from main if setting up an existing repo
 	init-conv = "!f() { git checkout -b convergence main && git push -u origin convergence; }; f"
