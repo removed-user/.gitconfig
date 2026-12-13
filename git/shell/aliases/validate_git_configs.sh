@@ -1,0 +1,19 @@
+verify_git_configs() {
+    failed_files=""
+
+    for file in "$@"; do
+        git config --file "$file" --list > /dev/null 2>&1
+status=$?
+case "${status}" in
+            0);;
+            1) failed_files="${failed_files} ${file}";;
+       128) failed_files="${failed_files} ${file}";;
+
+        printf "%d: %s\n" "${status}" "$file"
+
+    if [ -n "$failed_files" ]; then
+        printf 'Failed files:\n'
+        printf '\t%s\n' "${failed_files}" >&2
+    fi
+
+}
