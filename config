@@ -55,10 +55,6 @@
     sshCommand   = "git/shell/ssh_agent/ssh_command.sh"
     agent-runner = "git/shell/ssh_agent/git_agent_runner.sh"
 
-# A config that only configures your config directory... how meta?
-##[includeIf "gitdir:~/.config/git/"]
-##    path = ~/.config/git/git-config-dir-config
-#
 [include]
     path = host/insteadOf
     path = host/perhost_switch
@@ -66,3 +62,7 @@
     path = git/host/insteadOf
     path = git/host/perhost_switch
     path = git/shell/aliases/core
+
+# A config that only configures your config directory... how meta?
+[includeIf "gitdir:~/.config/git/"]
+    path = ~/.config/git/gitconfig.config
