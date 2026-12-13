@@ -7,6 +7,7 @@
    protectNTFS = false
    autocrlf = false
    eol = lf
+   lockfilePid = true
    attributesfile = "${HOME}"/.config/git/attributes
    excludesFile =   "${HOME}"/.config/git/ignore
    sshCommand =  env -i CALLER=git dash -c "${HOME}/.config/git/shell/ssh_agent/ssh_command.sh"
