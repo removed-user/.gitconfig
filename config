@@ -1,6 +1,7 @@
 [core]
    fileMode = true
    ignoreCase = false
+   preloadindex = true
    logAllRefUpdates = true
    symlinks = false
    protectHFS = false
