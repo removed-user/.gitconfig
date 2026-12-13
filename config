@@ -94,6 +94,9 @@
 [protocol]
     version = 2
 
+[sideband]
+    allowControlCharacters = color
+
 [include]
     path = host/insteadOf
     path = git/host/insteadOf
