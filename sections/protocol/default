@@ -1,0 +1,5 @@
+# protocol. name .allow
+protocol.file.allow = always
+protocol.http.allow = always
+protocol.git.allow = always
+protocol.ssh.allow = always
