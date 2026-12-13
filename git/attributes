@@ -8,6 +8,10 @@ lazy-lock.json -diff merge=null
 
 # Documents
 
+*.c working-tree-encoding=ASCII
+*.py working-tree-encoding=ASCII
+
+
 *.bibtex   text diff=bibtex
 #*.doc      diff=astextplain
 #*.DOC      diff=astextplain
