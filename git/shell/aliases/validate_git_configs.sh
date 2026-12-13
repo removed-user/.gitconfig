@@ -1,4 +1,12 @@
 verify_git_configs() {
+
+awk \
+'BEGIN { FS=" " }
+{
+gsub(/^file:/, "", $1)
+    if ($1 != "" && !seen[$1]++) { print $1 }
+}'
+
     failed_files=""
 
     for file in "$@"; do
