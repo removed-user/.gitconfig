@@ -59,7 +59,13 @@ check_ssh_sk_helper
 
 
 
-  _git_ssh_env() {       
+  _git_ssh_env() {
+         : "${USER:=$(id -un)}"
+         : "${HOME:=$(getent passwd "$USER" | cut -d: -f6)}"
+         : "${UID:=$(getent passwd "$USER" | cut -d: -f3)}"
+         : "${GID:=$(getent passwd "$USER" | cut -d: -f4)}"
+         : "${GROUP:=$(getent group "${GID}" | cut -d: -f1)}"
+         : "${GIT_CONFIG_DIR:=${HOME}/.config/git}"
          PIDFILE=/run/user/"${UID}"/git_agent/git_ssh_agent.pid
          GIT_SSH_AUTH_SOCK=/run/user/"${UID}"/git_agent/git_ssh_agent.sock
          GIT_SSH_AGENT_PID="${GIT_SSH_AGENT_PID:-}" 
@@ -79,7 +85,13 @@ check_ssh_sk_helper
 # 2. Define it in the current dash environment
 
 { function_contents=$(cat << 'EOF'
-  _git_ssh_env() {       
+    _git_ssh_env() {
+         : "${USER:=$(id -un)}"
+         : "${HOME:=$(getent passwd "$USER" | cut -d: -f6)}"
+         : "${UID:=$(getent passwd "$USER" | cut -d: -f3)}"
+         : "${GID:=$(getent passwd "$USER" | cut -d: -f4)}"
+         : "${GROUP:=$(getent group "${GID}" | cut -d: -f1)}"
+         : "${GIT_CONFIG_DIR:=${HOME}/.config/git}"
          PIDFILE=/run/user/"${UID}"/git_agent/git_ssh_agent.pid
          GIT_SSH_AUTH_SOCK=/run/user/"${UID}"/git_agent/git_ssh_agent.sock
          GIT_SSH_AGENT_PID="${GIT_SSH_AGENT_PID:-}" 
@@ -98,7 +110,13 @@ git config set --file "${GIT_CONFIG_DIR}/git/shell/aliases/core" alias.git-agent
 }
 
 { function_contents=$(cat << 'EOF'
-  _git_ssh_env() {       
+    _git_ssh_env() {
+         : "${USER:=$(id -un)}"
+         : "${HOME:=$(getent passwd "$USER" | cut -d: -f6)}"
+         : "${UID:=$(getent passwd "$USER" | cut -d: -f3)}"
+         : "${GID:=$(getent passwd "$USER" | cut -d: -f4)}"
+         : "${GROUP:=$(getent group "${GID}" | cut -d: -f1)}"
+         : "${GIT_CONFIG_DIR:=${HOME}/.config/git}"
          PIDFILE=/run/user/"${UID}"/git_agent/git_ssh_agent.pid
          GIT_SSH_AUTH_SOCK=/run/user/"${UID}"/git_agent/git_ssh_agent.sock
          GIT_SSH_AGENT_PID="${GIT_SSH_AGENT_PID:-}" 
