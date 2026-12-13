@@ -1,5 +1,5 @@
-[init]
-	defaultBranch = convergence
+#[init]
+#	defaultBranch = convergence
 
 [alias]
 	# Initialize convergence from main if setting up an existing repo
