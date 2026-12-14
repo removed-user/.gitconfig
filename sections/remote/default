@@ -37,7 +37,7 @@ default = origin local
     # Allocates/resets local/stash-1 and local/stash-2 to match your clean baseline
 #    fetch = +refs/remotes/local/local:refs/heads/stash/stash-1
 #    fetch = +refs/remotes/local/local:refs/heads/stash/stash-2
-     fetch = refs/stash:refs/heads/stash/autostash
+#     fetch = refs/stash:refs/heads/stash/autostash
 
 
 [alias]
