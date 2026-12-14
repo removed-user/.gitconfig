@@ -1,11 +1,15 @@
 verify_git_configs() {
-git config list --show-origin |\
-awk \
-'BEGIN { FS=" " }
-{
-gsub(/^file:/, "", $1)
-    if ($1 != "" && !seen[$1]++) { print $1 }
-}'
+   git_config_list() { (
+    git config list --show-origin |\
+    awk \
+    'BEGIN { FS=" " }
+    {
+    gsub(/^file:/, "", $1)
+        if ($1 != "" && !seen[$1]++) { print $1 }
+    }'
+   ); }
+
+GIT_CONFIG_FILES="$(git_config_list | xargs)"
 
     failed_files=""
 
