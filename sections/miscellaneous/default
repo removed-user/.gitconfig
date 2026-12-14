@@ -1,0 +1,8 @@
+[sideband]
+    allowControlCharacters = color
+
+[ssh]
+   variant = ssh
+
+[help]
+   autocorrect = "50"
