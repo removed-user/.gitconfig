@@ -2,14 +2,31 @@
 lazy-lock.json -diff merge=null
 
 # Auto detect text files and perform LF normalization
-*          text=auto eol=lf
+* text=auto eol=lf
 
 # The above will handle all files NOT found below
 
-# Documents
-
 *.c working-tree-encoding=ASCII
 *.py working-tree-encoding=ASCII
+# Enforce strict space-before-tab and trailing-space checks on Python files
+*.py whitespace=trailing-space,space-before-tab
+
+# Documents
+
+* text=auto eol=lf
+*.html      text diff=html
+*.css       text diff=css
+
+# Ignore all whitespace errors on Markdown and patch files
+*.md -whitespace
+*.patch -whitespace
+
+ 
+
+# Allow tabs for indentation in Makefiles and Go files, but flag trailing spaces
+Makefile whitespace=trailing-space,-indent-with-non-tab
+*.go whitespace=trailing-space,-indent-with-non-tab
+
 
 
 *.bibtex   text diff=bibtex
@@ -44,6 +61,7 @@ lazy-lock.json -diff merge=null
 *.tif      binary
 *.tiff     binary
 *.ico      binary
+
 # SVG treated as text by default.
 *.svg      text
 # If you want to treat it as binary,
@@ -102,5 +120,3 @@ lazy-lock.json -diff merge=null
 # .gitignore     export-ignore
 # .gitkeep       export-ignore
 
-*.html      text diff=html
-*.css       text diff=css
