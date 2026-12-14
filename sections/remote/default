@@ -20,6 +20,8 @@ default = origin local
     # 1. read-only offline reference (local/local)
     fetch = +refs/remotes/origin/main:refs/remotes/local/local
 
+# A faux remote to hold/pop stashes against
+
 [remote "stash"]
     url = .
     # Allocates/resets local/stash-1 and local/stash-2 to match your clean baseline
