@@ -1,0 +1,3 @@
+[maintenance]
+   strategy=incremental
+   autoDetach=true
