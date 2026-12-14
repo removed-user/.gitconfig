@@ -21,8 +21,8 @@
 				*.adoc     text
 				*.tab      text
 				*.textile  text
-
-				*.patch          -whitespace
+# Text files where line endings should be preserved
+            	*.patch   -text -whitespace
 				*.tex      text diff=tex
 				*.bibtex   text diff=bibtex
 
@@ -31,15 +31,15 @@
 		*.go whitespace=trailing-space,-indent-with-non-tab
 
 # Scripts
-				*.bash       text eol=lf
-    *.bosh       text eol=lf
-				*.dash       text eol=lf
-				*.ash        text eol=lf
-				*.zsh        text eol=lf
-				*.ksh        text eol=lf
-				*.sh         text eol=lf
+	*.bash       text eol=lf
+	*.bosh       text eol=lf
+	*.dash       text eol=lf
+	*.ash        text eol=lf
+	*.zsh        text eol=lf
+	*.ksh        text eol=lf
+	*.sh         text eol=lf
 
-			*.fish       text eol=crlf
+	*.fish       text eol=crlf
 
 # Serialisation
 				*.json      text
@@ -49,48 +49,48 @@
 				*.yml       text
 				
 ### Improper serialization
- 			*.tsv      text
-				*.csv      text eol=lf
+ 		*.tsv      text
+		*.csv      text eol=lf
 				
 # Archives
-				*.lzma      binary
+		*.lzma      binary
   		*.bz2       binary
-				*.tar       binary
-				*.zst       binary
-				*.bz        binary
-				*.gz        binary
-				*.lz        binary
-				*.xz        binary
+		*.tar       binary
+		*.zst       binary
+		*.bz        binary
+		*.gz        binary
+		*.lz        binary
+		*.xz        binary
 
 # misspelling of .bz2
 	 	*.bzip2    binary
 # misspelling of .tar.bz2
- 			*.tbz2      binary
+ 		*.tbz2      binary
 # misspelling of .tar.{zst, xz, lz, gz}
-				*.taz      binary
+		*.taz      binary
 # misspelling of .tar.bz
-				*.tbz      binary
+		*.tbz      binary
 # misspelling of .tar.gz
-				*.tgz      binary
+		*.tgz      binary
 # misspelling of .tar.xz
-				*.txz      binary
+		*.txz      binary
 
 # File Type based Overrides for globals
 
-				*.c working-tree-encoding=ASCII
+		*.c working-tree-encoding=ASCII
 #### Enforce strict space-before-tab and trailing-space checks on Python files
-				*.py working-tree-encoding=ASCII
-				*.py whitespace=trailing-space,space-before-tab
+		*.py working-tree-encoding=ASCII
+		*.py whitespace=trailing-space,space-before-tab
 
 # Graphics
-				*.jpeg       binary
-				*.png        binary
-				*.ico        binary
-	 		*.eps        binary
-	 		*.tiff       binary
-				*.jpg        binary
-				*.gif        binary
-				*.tif        binary
+	*.jpeg       binary
+	*.png        binary
+	*.ico        binary
+	*.eps        binary
+    *.tiff       binary
+	*.jpg        binary
+	*.gif        binary
+	*.tif        binary
 
    *.pdf        binary
    *.PDF        binary
@@ -99,7 +99,7 @@
 #*.PDF      diff=astextplain
 
 # SVG treated as text by default.
-				*.svg      text
+	*.svg      text
 # If you want to treat it as binary,
 # use the following line instead.
 # *.svg    binary
@@ -117,29 +117,25 @@
 #*.RTF      diff=astextplain
 
 #  (Use crlf - on a windows system)
-				*.cmd     text eol=lf
-				*.ps1      text eol=lf
-				*.bat       text eol=lf
+	*.cmd     text eol=lf
+	*.ps1     text eol=lf
+	*.bat     text eol=lf
 
 # Archives
 ### but only the bad ones.
 
 # zip
-				*.zip      binary
+	*.zip      binary
 # zip but worse
-		 	*.7z       binary
+	*.7z       binary
 # zip but worse++
- 			*.rar      binary
-				*.Z        binary
+ 	*.rar      binary
+	*.Z        binary
 ### idefk, but prolly another zip
-				*.tlz      binary
-
-# Text files where line endings should be preserved
-				*.patch    -text
+	*.tlz      binary
 
 # Exclude files from exporting
 
 # .gitattributes       export-ignore
-# .gitignore             export-ignore
-# .gitkeep                export-ignore
-			
+# .gitignore           export-ignore
+# .gitkeep              export-ignore
