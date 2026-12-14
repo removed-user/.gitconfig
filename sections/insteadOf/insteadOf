@@ -1,0 +1,11 @@
+[url "https://gitlab.com/"]
+   insteadOf = http://gitlab.com/
+   insteadOf = gl:
+
+[url  "https://salsa.debian.org"]
+   insteadOf = http://salsa.debian.org
+   insteadOf = salsa:
+
+[url "https://github.com/"]
+   insteadOf = http://github.com/
+   insteadOf = gh:
