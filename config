@@ -21,7 +21,6 @@
    defaultBranch = main
    templateDir = .templates
 
-
 [fetch]
     prune = true
     recurseSubmodules = true
