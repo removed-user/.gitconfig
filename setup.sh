@@ -8,6 +8,8 @@ TARGET_DIR=$(realpath -- "$HOME/.config/git" 2>/dev/null || readlink -f -- "$HOM
 get_git_config_dir() { ( DASH_SOURCE=$(realpath -- "$0" 2>/dev/null || readlink -f -- "$0"); git -C "$(dirname -- "$DASH_SOURCE")" rev-parse --show-toplevel | sed 's|/$||; /^$/s|^|.|'); }
 CONFIG_ROOT_DIR="$(get_git_config_dir)"
 
+sudo git config --file=/root/.gitconfig protocol.allow never
+sudo git config --file=/root/.gitconfig protocol.file.allow always
 
 git_dir_init() { (
 cd "$SCRIPT_DIR" 
