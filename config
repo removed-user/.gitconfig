@@ -83,6 +83,7 @@
 
     path = sections/insteadOf/insteadOf
     path = sections/insteadOf/pushInsteadOf
+    path = sections/maintenance/default
 
     path = sections/miscellaneous
     path = sections/color
