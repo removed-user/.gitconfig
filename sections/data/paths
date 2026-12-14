@@ -1,4 +1,3 @@
-
 [data "paths"]
     environment  = "git/shell/resources/Setup/git_environment.env"
     sshCommand   = "git/shell/ssh_agent/ssh_command.sh"
