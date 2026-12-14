@@ -1,0 +1,6 @@
+[color]
+    ui = auto
+    interactive = always
+
+[log]
+   graphcolors = true
