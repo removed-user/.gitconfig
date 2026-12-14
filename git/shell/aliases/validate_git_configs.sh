@@ -1,5 +1,5 @@
 verify_git_configs() {
-
+git config list --show-origin |\
 awk \
 'BEGIN { FS=" " }
 {
