@@ -19,6 +19,7 @@ default = origin local
     # 1. read-only offline reference (local/local)
     fetch = +refs/remotes/origin/main:refs/remotes/local/local
     # 2. Auto delete any "main"/"master" branch created here
+    push = 
     push = :refs/remotes/local/main
     push = :refs/remotes/local/master
 
