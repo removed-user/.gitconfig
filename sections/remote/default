@@ -19,16 +19,17 @@ default = origin local
 
     prune = true
     # 1. read-only offline reference (local/local)
-    fetch = +refs/remotes/origin/main:refs/remotes/local/local
+    fetch = +refs/remotes/origin/HEAD:refs/remotes/local/local
+#    fetch = +refs/remotes/origin/main:refs/remotes/local/local
+
     fetch = ^refs/heads/main
     fetch = ^refs/heads/master
 
    # 2. Auto delete any "main"/"master" branch on push
-    push = 
+#    push = 
     push = :refs/remotes/local/main
     push = :refs/remotes/local/master
-    fetch = refs/remotes/origin/main:refs/heads/local
-
+#    fetch = refs/remotes/origin/main:refs/heads/local
 
 # A faux remote to hold/pop stashes against
 
