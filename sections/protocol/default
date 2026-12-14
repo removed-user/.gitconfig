@@ -1,7 +1,7 @@
 [protocol]
 # protocol. name .allow
-   version = 2
-   file.allow = always
    http.allow = always
    git.allow = always
    ssh.allow = always
+   file.allow = user
+   version = 2
