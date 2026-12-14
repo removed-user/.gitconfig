@@ -86,7 +86,7 @@
     path = sections/protocol/default
     path = sections/remote/default
     path = sections/branch/default
-    path = sections/miscellaneous/default
+    path = sections/miscellaneous
     path = sections/color
 
 # A config that only configures your config directory... how meta?
