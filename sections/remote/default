@@ -16,9 +16,15 @@ default = origin local
 
 [remote "local"]
     url = .
-    fetch = refs/remotes/origin/main:refs/heads/local
     # 1. read-only offline reference (local/local)
     fetch = +refs/remotes/origin/main:refs/remotes/local/local
+    # 2. Auto delete any "main"/"master" branch created here
+    push = :refs/remotes/local/main
+    push = :refs/remotes/local/master
+
+
+    fetch = refs/remotes/origin/main:refs/heads/local
+
 
 # A faux remote to hold/pop stashes against
 
