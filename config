@@ -70,11 +70,6 @@
    aheadBehind = true
    branch = true
 
-[data "paths"]
-    environment  = "git/shell/resources/Setup/git_environment.env"
-    sshCommand   = "git/shell/ssh_agent/ssh_command.sh"
-    agent-runner = "git/shell/ssh_agent/git_agent_runner.sh"
-
 [include]
     path = host/insteadOf
     path = git/host/insteadOf
@@ -86,8 +81,12 @@
     path = sections/protocol/default
     path = sections/remote/default
     path = sections/branch/default
+
     path = sections/miscellaneous
     path = sections/color
+
+    path = sections/data/paths
+
 
 # A config that only configures your config directory... how meta?
 #[includeIf "gitdir:~/.config/git"]
