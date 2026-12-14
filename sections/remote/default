@@ -9,4 +9,4 @@
 
 [remote "local"]
     url = .
-    fetch = +refs/heads/*:refs/remotes/local/*
+    fetch = refs/remotes/origin/main:refs/heads/local
