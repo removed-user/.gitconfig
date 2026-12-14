@@ -97,10 +97,10 @@
     path = git/host/perhost_switch
     path = shell/aliases/core
     path = git/shell/aliases/core
-    path = branch_config/default
-    path = git/branch_config/default
+
+    path = sections/protocol/default
     path = sections/remote/default
-    path = sections/protocol
+    path = sections/branch/default
 
 # A config that only configures your config directory... how meta?
 #[includeIf "gitdir:~/.config/git"]
