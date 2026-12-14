@@ -1,6 +1,10 @@
 # Refspec format
 ### <src>:<dst>
 
+# remotes.default sets an ordering precedence
+[remotes]
+default = origin local
+
 [remote "origin"]
     fetch = '+refs/pull/*/head:refs/remotes/origin/pr/head/*'
     fetch = '+refs/pull/*/merge:refs/remotes/origin/pr/merge/*'
