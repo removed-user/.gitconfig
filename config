@@ -81,6 +81,9 @@
     path = sections/remote/default
     path = sections/branch/default
 
+    path = sections/insteadOf/insteadOf
+    path = sections/insteadOf/pushInsteadOf
+
     path = sections/miscellaneous
     path = sections/color
 
