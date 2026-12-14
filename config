@@ -38,9 +38,6 @@
 	default = upstream
 	autoSetupRemote = true
 
-[ssh]
-   variant = ssh
-
 #[rebase]
 #   autostash = 1
 
@@ -72,24 +69,18 @@
 [log]
    graphcolors = true
 
+[color]
+    ui = auto
+    interactive = always
+
 [status]
    aheadBehind = true
    branch = true
-
-[help]
-   autocorrect = "50"
 
 [data "paths"]
     environment  = "git/shell/resources/Setup/git_environment.env"
     sshCommand   = "git/shell/ssh_agent/ssh_command.sh"
     agent-runner = "git/shell/ssh_agent/git_agent_runner.sh"
-
-[color]
-    ui = auto
-    interactive = always
-
-[sideband]
-    allowControlCharacters = color
 
 [include]
     path = host/insteadOf
@@ -102,6 +93,7 @@
     path = sections/protocol/default
     path = sections/remote/default
     path = sections/branch/default
+    path = sections/miscellaneous/default
 
 # A config that only configures your config directory... how meta?
 #[includeIf "gitdir:~/.config/git"]
