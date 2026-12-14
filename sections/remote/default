@@ -29,7 +29,7 @@ default = origin local
 #    push = 
     push = :refs/remotes/local/main
     push = :refs/remotes/local/master
-#    fetch = refs/remotes/origin/main:refs/heads/local
+#   fetch = refs/remotes/origin/main:refs/heads/local
 
 # A faux remote to hold/pop stashes against
 
