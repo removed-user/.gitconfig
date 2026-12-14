@@ -66,13 +66,6 @@
 [mergetool "nvimdiff"]
     layout = "(LOCAL,REMOTE) / MERGED"
 
-[log]
-   graphcolors = true
-
-[color]
-    ui = auto
-    interactive = always
-
 [status]
    aheadBehind = true
    branch = true
@@ -94,6 +87,7 @@
     path = sections/remote/default
     path = sections/branch/default
     path = sections/miscellaneous/default
+    path = sections/color
 
 # A config that only configures your config directory... how meta?
 #[includeIf "gitdir:~/.config/git"]
