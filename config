@@ -25,6 +25,7 @@
     prune = true
     recurseSubmodules = true
     parallel = 0
+    all = true
 
 [pull]
     rebase = true
