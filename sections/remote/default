@@ -1,7 +1,9 @@
 # Refspec format
 ### <src>:<dst>
 
-# remotes.default sets an ordering precedence
+# remotes.default selects the remotes to fetch when unspecified. 
+# Also sets an ordering precedence; fetching in the proper order
+ 
 [remotes]
 default = origin local
 
@@ -17,3 +19,9 @@ default = origin local
     fetch = refs/remotes/origin/main:refs/heads/local
     # 1. read-only offline reference (local/local)
     fetch = +refs/remotes/origin/main:refs/remotes/local/local
+
+[remote "stash"]
+    url = .
+    # Allocates/resets local/stash-1 and local/stash-2 to match your clean baseline
+    fetch = +refs/remotes/local/local:refs/heads/local/stash-1
+    fetch = +refs/remotes/local/local:refs/heads/local/stash-2
