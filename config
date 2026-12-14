@@ -19,13 +19,15 @@
 
 [init]
    defaultBranch = main
-   templateDir = ~/.git-templates
+   templateDir = .templates
+
 
 [fetch]
     prune = true
     recurseSubmodules = true
     parallel = 0
     all = true
+    pruneTags = true
 
 [pull]
     rebase = true
