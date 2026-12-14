@@ -10,7 +10,10 @@ default = origin local
     fetch = '+refs/pull/*/merge:refs/remotes/origin/pr/merge/*'
 # Negative refspec to prevent pruning the local branch
     fetch = ^refs/heads/local
+    fetch = ^refs/remotes/local/*
 
 [remote "local"]
     url = .
     fetch = refs/remotes/origin/main:refs/heads/local
+    # 1. read-only offline reference (local/local)
+    fetch = +refs/remotes/origin/main:refs/remotes/local/local
