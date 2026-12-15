@@ -10,8 +10,14 @@
    eol = lf
    lockfilePid = true
    checkRoundtripEncoding = UTF-8 ascii
-   attributesfile = "${HOME}"/.config/git/attributes
-   excludesFile =   "${HOME}"/.config/git/ignore
+
+   attributesfile = sections/git-attributes
+      # "${HOME}"/.config/git/attributes
+
+   excludesFile =  sections/git-ignore
+      # "${HOME}"/.config/git/ignore
+
+
    sshCommand =  env -i CALLER=git dash -c "${HOME}/.config/git/shell/ssh_agent/ssh_command.sh"
    #sshCommand = env -i CALLER=git dash -xc "${HOME}/.config/git/shell/ssh_agent/test_script.sh"
    #sshCommand = env -i CALLER=git dash -xc "${HOME}/.config/git/shell/ssh_agent/tmp.sh"
