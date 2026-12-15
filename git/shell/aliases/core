@@ -1,5 +1,6 @@
 [alias]
-    up = update remote
+    up = remote update
+
     data-git-config-alias-dir = "!f() { dirname \"$(git config --show-origin --get alias.data-git-config-alias-dir | cut -f1 | sed 's/^file://')\"; }; f"
     data-git-config-root = "!f() { dir=$(dirname \"$(git config --show-origin --get alias.data-git-config-root | cut -f1 | sed 's/^file://')\"); git -C \"$dir\" rev-parse --show-toplevel; }; f"
 
