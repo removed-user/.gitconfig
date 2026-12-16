@@ -80,8 +80,6 @@
     path = git/host/insteadOf
     path = host/perhost_switch 
     path = git/host/perhost_switch
-    path = shell/aliases/core
-    path = git/shell/aliases/core
 
     path = sections/protocol/default
     path = sections/remote/default
@@ -89,13 +87,14 @@
 
     path = sections/insteadOf/insteadOf
     path = sections/insteadOf/pushInsteadOf
+
+    path = sections/aliases/core
     path = sections/maintenance/default
 
     path = sections/miscellaneous
     path = sections/color
 
     path = sections/data/paths
-
 
 # A config that only configures your config directory... how meta?
 #[includeIf "gitdir:~/.config/git"]
