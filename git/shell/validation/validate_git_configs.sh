@@ -9,12 +9,12 @@ verify_git_configs() {
     }'
    ); }
 
-GIT_CONFIG_FILES="$(git_config_list | xargs)"
-
     failed_files=""
 
-    for file in "$@"; do
-        git config --file "$file" --list > /dev/null 2>&1
+#"$@"
+
+    for file in "$(git_config_list)"; do
+        git config --file "${file}" --list > /dev/null 2>&1
 status=$?
 case "${status}" in
             0);;
