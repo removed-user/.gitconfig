@@ -21,11 +21,11 @@ case "${status}" in
             1) failed_files="${failed_files} ${file}";;
           128) failed_files="${failed_files} ${file}";;
 
-        printf "File: Problem: %s: %s: status:%d\n" "${file}" "${Problem}" "${status}"
-
-    if [ -n "$failed_files" ]; then
+    if [ -n "${failed_files}" ]; then
         printf 'Failed files:\n'
-        printf '\t%s\n' "${failed_files}" >&2
+
+        for ff in "${failed_files}"; do
+        printf "\tFile: %s:\n\tProblem: %s:\n\tStatus: %d\n" "${ff}" "${Problem}" "${status}" >&2
     fi
 }
 
