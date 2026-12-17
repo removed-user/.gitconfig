@@ -70,10 +70,6 @@
 [mergetool "nvimdiff"]
     layout = "(LOCAL,REMOTE) / MERGED"
 
-[status]
-   aheadBehind = true
-   branch = true
-
 [include]
 #path = host/perhost_switch 
 #path = git/host/perhost_switch
@@ -89,6 +85,7 @@
     path = sections/aliases/core
     path = sections/maintenance/default
     path = sections/submodule/default
+    path = sections/status/default
 
     path = sections/miscellaneous
     path = sections/color
