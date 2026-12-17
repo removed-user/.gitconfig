@@ -1,0 +1,16 @@
+# A faux remote to hold/pop stashes against
+
+[remote "stash"]
+    url = .
+    # Allocates/resets local/stash-1 and local/stash-2 to match your clean baseline
+#    fetch = +refs/remotes/local/local:refs/heads/stash/stash-1
+#    fetch = +refs/remotes/local/local:refs/heads/stash/stash-2
+#     fetch = refs/stash:refs/heads/stash/autostash
+
+
+[alias]
+    # Park all current tracked/untracked changes into local/stash-1 and return to previous branch
+    park1 = "!git switch -C local/stash-1 && git add -A && git commit -m 'WIP: stash-1' && git switch -"
+    
+    # Apply stash-1 changes to current branch (unstaged) and reset stash-1 back to clean baseline
+    pop1 = "!git cherry-pick -n local/stash-1 && git reset && git branch -f local/stash-1 local/local"
