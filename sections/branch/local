@@ -1,0 +1,4 @@
+[branch "local"]
+  	remote = local
+    merge = ""
+    pushremote = ""
