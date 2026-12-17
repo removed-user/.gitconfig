@@ -7,8 +7,17 @@
 | **`onbranch:`** | The name of the currently checked-out branch. | `[includeIf "onbranch:main"]` |
 | **`hasconfig:remote.*.url:`** | Any configured remote URL matching the pattern (Git 2.36+). | `[includeIf "hasconfig:remote.*.url:https://github.com**"]` |
 | **`hostname:`** | The machine's hostname (`gethostname()`). | `[includeIf "hostname:work-laptop"]` |
+
+<details>
+<summary>*Case_Insensitive*</summary>
+
+| Prefix | Matches Against | Example |
+| :--- | :--- | :--- | 
 | **`gitdir/i:`** | Same as `gitdir:`, but **case-insensitive** (useful on Windows/macOS). | `[includeIf "gitdir/i:c:/projects/"]` |
 | **`worktree/i:`** | Same as `worktree:`, but **case-insensitive**. | `[includeIf "worktree/i:d:/builds/"]` |
+</summary>
+
+</details>
 
 ---
 
