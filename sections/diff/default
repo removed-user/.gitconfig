@@ -1,0 +1,8 @@
+[diff]
+   renames = copies
+   algorithm = histogram
+   autoRefreshIndex = true
+   wordRegex = [[:alnum:]_]+|[^[:space:]]
+   mnemonicPrefix = true
+   dstPrefix = DST
+   srcPrefix = SRC
