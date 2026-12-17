@@ -1,0 +1,5 @@
+[merge]
+   tool = nvimdiff
+
+[mergetool "nvimdiff"]
+    layout = "(LOCAL,REMOTE) / MERGED"
