@@ -13,10 +13,9 @@ default = origin local
     fetch = 'refs/remotes/origin/HEAD:refs/heads/upstream'
     fetch = 'refs/remotes/origin/HEAD:refs/heads/main'
 
-# Negative refspec to prevent pruning the local branch
+# Negative refspec to Completely ignore (prevent pruning) the local branch
     fetch = ^refs/heads/local
     fetch = ^refs/remotes/local
-
     fetch = ^refs/heads/local/**
     fetch = ^refs/remotes/local/**
 
