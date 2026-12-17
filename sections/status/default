@@ -1,3 +1,10 @@
 [status]
+   showUntrackedFiles = true
+   renames = true
+
    aheadBehind = true
+
+   submoduleSummary = true
    branch = true
+
+   relativePaths = false
