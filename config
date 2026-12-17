@@ -54,8 +54,12 @@
     path = sections/hosts/insteadOf/pushInsteadOf
 
     path = sections/protocol/default
+
     path = sections/remote/default
     path = sections/branch/default
+
+    path = sections/remote/local
+    path = sections/branch/local
 
     path = sections/aliases/core
     path = sections/maintenance/default
