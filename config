@@ -11,9 +11,9 @@
    lockfilePid = true
    checkRoundtripEncoding = UTF-8 ascii
 
-      attributesfile = sections/git-attributes
+      attributesfile = sections/GIT_WORK_TREE/templates/.gitattributes
          # "${HOME}"/.config/git/attributes
-      excludesFile =  sections/git-ignore
+      excludesFile =  sections/GIT_WORK_TREE/templates/.gitignore
          # "${HOME}"/.config/git/ignore
 
 
@@ -24,7 +24,7 @@
 
 [init]
    defaultBranch = main
-   templateDir = .templates
+   templateDir = sections/GIT_WORK_TREE/templates
 
 [fetch]
     prune = true
