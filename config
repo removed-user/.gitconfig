@@ -75,15 +75,16 @@
    branch = true
 
 [include]
-    path = host/perhost_switch 
-    path = git/host/perhost_switch
+#path = host/perhost_switch 
+#path = git/host/perhost_switch
+    
+    path = sections/hosts/host-switch
+    path = sections/hosts/insteadOf/insteadOf
+    path = sections/hosts/insteadOf/pushInsteadOf
 
     path = sections/protocol/default
     path = sections/remote/default
     path = sections/branch/default
-
-    path = sections/hosts/insteadOf/insteadOf
-    path = sections/hosts/insteadOf/pushInsteadOf
 
     path = sections/aliases/core
     path = sections/maintenance/default
@@ -94,8 +95,5 @@
     path = sections/data/paths
 
 # A config that only configures your config directory... how meta?
-#[includeIf "gitdir:~/.config/git"]
-#    path = ~/.config/git/gitconfig.config
-
 [includeIf "gitdir:~/.config/git"]
     path = git_config_gitdir/gitconfig.config
