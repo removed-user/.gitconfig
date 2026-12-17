@@ -74,5 +74,5 @@
     path = sections/data/paths
 
 # A config that only configures your config directory... how meta?
-[includeIf "gitdir:~/.config/git"]
+[includeIf "worktree:~/.config/git"]
     path = git_config_gitdir/gitconfig.config
