@@ -75,8 +75,6 @@
    branch = true
 
 [include]
-    path = host/insteadOf
-    path = git/host/insteadOf
     path = host/perhost_switch 
     path = git/host/perhost_switch
 
