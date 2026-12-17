@@ -1,0 +1,16 @@
+# GitLab (HTTPS and SSH)
+[includeIf "hasconfig:remote.*.url:http://gitlab.com/**"]
+    path = host/gitlab
+[includeIf "hasconfig:remote.*.url:https://gitlab.com/**"]
+    path = host/gitlab
+[includeIf "hasconfig:remote.*.url:git@gitlab.com:*/**"]
+    path = host/gitlab
+
+
+# GitHub (HTTPS and SSH)
+[includeIf "hasconfig:remote.*.url:http://github.com/**"]
+    path =  host/github
+[includeIf "hasconfig:remote.*.url:https://github.com/**"]
+    path =  host/github
+[includeIf "hasconfig:remote.*.url:git@github.com:*/**"]
+    path =  host/github
