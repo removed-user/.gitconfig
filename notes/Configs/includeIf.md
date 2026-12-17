@@ -9,14 +9,12 @@
 | **`hostname:`** | The machine's hostname (`gethostname()`). | `[includeIf "hostname:work-laptop"]` |
 
 <details>
-<summary>*Case_Insensitive*</summary>
+<summary>"Case_Insensitive"</summary>
 
 | Prefix | Matches Against | Example |
 | :--- | :--- | :--- | 
 | **`gitdir/i:`** | Same as `gitdir:`, but **case-insensitive** (useful on Windows/macOS). | `[includeIf "gitdir/i:c:/projects/"]` |
 | **`worktree/i:`** | Same as `worktree:`, but **case-insensitive**. | `[includeIf "worktree/i:d:/builds/"]` |
-</summary>
-
 </details>
 
 ---
