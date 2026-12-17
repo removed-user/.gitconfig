@@ -28,6 +28,8 @@ default = origin local
     fetch = '+refs/pull/*/head:refs/remotes/origin/pr/head/*'
     fetch = '+refs/pull/*/merge:refs/remotes/origin/pr/merge/*'
 
+# `url = .` deficated internal git value referring to the local database... 
+## Here it initializes a fast pretend remote that our local branch connects to.
 [remote "local"]
     url = .
 
