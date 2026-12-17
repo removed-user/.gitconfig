@@ -82,8 +82,8 @@
     path = sections/remote/default
     path = sections/branch/default
 
-    path = sections/insteadOf/insteadOf
-    path = sections/insteadOf/pushInsteadOf
+    path = sections/hosts/insteadOf/insteadOf
+    path = sections/hosts/insteadOf/pushInsteadOf
 
     path = sections/aliases/core
     path = sections/maintenance/default
