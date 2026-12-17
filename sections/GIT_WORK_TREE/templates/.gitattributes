@@ -7,15 +7,15 @@
 
 # Text Files
 
-				*.txt       text -whitespace
-				*.md             -whitespace
-				*.md        text -whitespace diff=markdown
-				*.mdx       text -whitespace diff=markdown
+	*.txt       text -whitespace
+	*.md             -whitespace
+	*.md        text -whitespace diff=markdown
+	*.mdx       text -whitespace diff=markdown
 				
-				*.html      text diff=html
-				*.css       text diff=css
-				*.mustache  text
-				*.sql       text
+	*.html      text diff=html
+	*.css       text diff=css
+	*.mustache  text
+	*.sql       text
 
 ## Increasingly opaque textfiles
 				*.epub                 diff=astextplain
