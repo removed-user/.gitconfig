@@ -7,5 +7,7 @@
 	remote = origin
 	merge = refs/heads/main
 
+# inherit/always would cause conflicts with local/dev branches
+
 [branch]
     autoSetupMerge = true
