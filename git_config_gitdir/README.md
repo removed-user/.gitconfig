@@ -1,2 +1,3 @@
 # Special Config Directory
-> Holds configuration for the `"git config"` Dir: `~/.config/git`
+> Holds configuration for the `"git config"` dir
+> Dir: `~/.config/git` `/etc/git/`
