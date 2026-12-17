@@ -11,11 +11,10 @@
    lockfilePid = true
    checkRoundtripEncoding = UTF-8 ascii
 
-   attributesfile = sections/git-attributes
-      # "${HOME}"/.config/git/attributes
-
-   excludesFile =  sections/git-ignore
-      # "${HOME}"/.config/git/ignore
+      attributesfile = sections/git-attributes
+         # "${HOME}"/.config/git/attributes
+      excludesFile =  sections/git-ignore
+         # "${HOME}"/.config/git/ignore
 
 
    sshCommand =  env -i CALLER=git dash -c "${HOME}/.config/git/shell/ssh_agent/ssh_command.sh"
