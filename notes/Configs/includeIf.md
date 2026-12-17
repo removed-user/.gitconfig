@@ -3,12 +3,13 @@
 | Prefix | Matches Against | Example |
 | :--- | :--- | :--- |
 | **`gitdir:`** | The path to the `.git` directory (case-sensitive). | `[includeIf "gitdir:~/work/"]` |
-| **`gitdir/i:`** | Same as `gitdir:`, but **case-insensitive** (useful on Windows/macOS). | `[includeIf "gitdir/i:c:/projects/"]` |
 | **`worktree:`** | The path to the working tree (useful when using `git worktree`). | `[includeIf "worktree:~/builds/"]` |
-| **`worktree/i:`** | Same as `worktree:`, but **case-insensitive**. | `[includeIf "worktree/i:d:/builds/"]` |
 | **`onbranch:`** | The name of the currently checked-out branch. | `[includeIf "onbranch:main"]` |
 | **`hasconfig:remote.*.url:`** | Any configured remote URL matching the pattern (Git 2.36+). | `[includeIf "hasconfig:remote.*.url:https://github.com**"]` |
 | **`hostname:`** | The machine's hostname (`gethostname()`). | `[includeIf "hostname:work-laptop"]` |
+
+| **`gitdir/i:`** | Same as `gitdir:`, but **case-insensitive** (useful on Windows/macOS). | `[includeIf "gitdir/i:c:/projects/"]` |
+| **`worktree/i:`** | Same as `worktree:`, but **case-insensitive**. | `[includeIf "worktree/i:d:/builds/"]` |
 
 ---
 
