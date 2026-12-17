@@ -1,0 +1,3 @@
+[submodule]
+recurse = true
+fetchJobs = 0
