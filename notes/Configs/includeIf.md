@@ -2,7 +2,7 @@
 
 | Prefix | Matches Against | Example |
 | :--- | :--- | :--- |
-| **`gitdir:`** | The path to the `.git` directory. | `[includeIf "gitdir:~/work/"]` |
+| **`gitdir:`** | The path to the `.git` directory. | `[includeIf "gitdir:~/work/.git"]` |
 | **`worktree:`** | The path to the working tree. | `[includeIf "worktree:~/builds/"]` |
 | **`onbranch:`** | The name of the currently checked-out branch. | `[includeIf "onbranch:main"]` |
 | **`hasconfig:remote.*.url:`** | Any configured remote URL matching the pattern. | `[includeIf "hasconfig:remote.*.url:https://github.com**"]` |
