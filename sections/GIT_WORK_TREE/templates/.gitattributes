@@ -1,8 +1,9 @@
-				*.lock -diff merge=null
-				lazy-lock.json -diff merge=null
+# Use the "null merge driver" to skip merging these files
+    *.lock -diff merge=null
+    lazy-lock.json -diff merge=null
 
 # Auto detect text files and perform LF normalization
-				* text=auto eol=lf
+* text=auto eol=lf
 
 # Text Files
 
