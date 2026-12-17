@@ -7,61 +7,61 @@
 
 # Text Files
 
-				*.txt        text -whitespace
-				*.md               -whitespace
-				*.md       text -whitespace diff=markdown
-				*.mdx     text -whitespace diff=markdown
+				*.txt       text -whitespace
+				*.md             -whitespace
+				*.md        text -whitespace diff=markdown
+				*.mdx       text -whitespace diff=markdown
 				
-				*.html                   text diff=html
-				*.css                     text diff=css
-				*.mustache         text
-				*.sql                      text
+				*.html      text diff=html
+				*.css       text diff=css
+				*.mustache  text
+				*.sql       text
 
 ## Increasingly opaque textfiles
-				*.epub     diff=astextplain
-				*.adoc     text
-				*.tab        text
-				*.textile  text
+				*.epub                 diff=astextplain
+				*.adoc      text
+				*.tab       text
+				*.textile   text
 
 				*.patch          -whitespace
-				*.tex         text diff=tex
-				*.bibtex   text diff=bibtex
+				*.tex       text diff=tex
+				*.bibtex    text diff=bibtex
 
 # Allow tabs for indentation in Makefiles and Go files, but flag trailing spaces
 		Makefile whitespace=trailing-space,-indent-with-non-tab
 		*.go whitespace=trailing-space,-indent-with-non-tab
 
 # Scripts
-				*.bash     text eol=lf
-    *.bosh     text eol=lf
-				*.dash     text eol=lf
-				*.ash       text eol=lf
-				*.zsh       text eol=lf
-				*.ksh       text eol=lf
-				*.sh         text eol=lf
+	*.bash      text eol=lf
+    *.bosh      text eol=lf
+	*.dash      text eol=lf
+	*.ash       text eol=lf
+	*.zsh       text eol=lf
+	*.ksh       text eol=lf
+	*.sh        text eol=lf
 
-			*.fish     text eol=crlf
+	  *.fish      text eol=crlf
 
 # Serialisation
-				*.json       text
-				*.toml      text
-				*.yaml     text
-				*.xml       text
-				*.yml       text
+	*.json      text
+	*.toml      text
+	*.yaml      text
+	*.xml       text
+	*.yml       text
 				
 ### Improper serialization
- 			*.tsv       text
-				*.csv      text eol=lf
+ 	*.tsv       text
+	*.csv       text eol=lf
 				
 # Archives
-				*.lzma     binary
-  		*.bz2       binary
-				*.tar         binary
-				*.zst        binary
-				*.bz         binary
-				*.gz         binary
-				*.lz          binary
-				*.xz         binary
+	*.lzma       binary
+  	*.bz2        binary
+	*.tar        binary
+	*.zst        binary
+	*.bz         binary
+	*.gz         binary
+	*.lz         binary
+	*.xz         binary
 
 # misspelling of .bz2
 	 	*.bzip2    binary
