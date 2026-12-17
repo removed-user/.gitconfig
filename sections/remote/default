@@ -27,22 +27,3 @@ default = origin local
    ### Forgejo / Gitea
     fetch = '+refs/pull/*/head:refs/remotes/origin/pr/head/*'
     fetch = '+refs/pull/*/merge:refs/remotes/origin/pr/merge/*'
-
-# `url = .` deficated internal git value referring to the local database... 
-## Here it initializes a fast pretend remote that our local branch connects to.
-[remote "local"]
-    url = .
-
-    prune = true
-    # 1. read-only offline reference (local/local)
-    fetch = +refs/remotes/origin/HEAD:refs/remotes/local/local
-#    fetch = +refs/remotes/origin/main:refs/remotes/local/local
-
-# Don't fetch main/master to a main/master branch on local
-    fetch = ^refs/heads/main
-    fetch = ^refs/heads/master
-
-   # 2. Auto delete any "main"/"master" branch on push
-    push = :refs/remotes/local/main
-    push = :refs/remotes/local/master
-#   fetch = refs/remotes/origin/main:refs/heads/local
