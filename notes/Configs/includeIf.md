@@ -3,9 +3,9 @@
 | Prefix | Matches Against | Example |
 | :--- | :--- | :--- |
 | **`gitdir:`** | The path to the `.git` directory. | `[includeIf "gitdir:~/work/"]` |
-| **`worktree:`** | The path to the working tree (useful when using `git worktree`). | `[includeIf "worktree:~/builds/"]` |
+| **`worktree:`** | The path to the working tree. | `[includeIf "worktree:~/builds/"]` |
 | **`onbranch:`** | The name of the currently checked-out branch. | `[includeIf "onbranch:main"]` |
-| **`hasconfig:remote.*.url:`** | Any configured remote URL matching the pattern (Git 2.36+). | `[includeIf "hasconfig:remote.*.url:https://github.com**"]` |
+| **`hasconfig:remote.*.url:`** | Any configured remote URL matching the pattern. | `[includeIf "hasconfig:remote.*.url:https://github.com**"]` |
 | **`hostname:`** | The machine's hostname (`gethostname()`). | `[includeIf "hostname:work-laptop"]` |
 
 <details>
