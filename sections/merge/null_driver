@@ -1,0 +1,3 @@
+[merge "null"]
+   name = null driver Ignores lockfiles
+   driver = true
