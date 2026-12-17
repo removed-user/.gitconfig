@@ -45,15 +45,6 @@
 #[rebase]
 #   autostash = 1
 
-[diff]
-   renames = copies
-   algorithm = histogram
-   autoRefreshIndex = true
-   wordRegex = [[:alnum:]_]+|[^[:space:]]
-   mnemonicPrefix = true
-   dstPrefix = DST
-   srcPrefix = SRC
-
 [merge]
    tool = nvimdiff
    log = true
@@ -86,6 +77,7 @@
     path = sections/maintenance/default
     path = sections/submodule/default
     path = sections/status/default
+    path = sections/diff/default
 
     path = sections/miscellaneous
     path = sections/color
