@@ -88,6 +88,7 @@
 
     path = sections/aliases/core
     path = sections/maintenance/default
+    path = sections/submodule/default
 
     path = sections/miscellaneous
     path = sections/color
