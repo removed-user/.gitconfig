@@ -12,18 +12,21 @@ default = origin local
     fetch = 'refs/remotes/origin/HEAD:refs/heads/main'
 
 # Negative refspec to Completely ignore (prevent pruning) the local branch
-    fetch = ^refs/heads/local
-    fetch = ^refs/remotes/local
-    fetch = ^refs/heads/local/**
-    fetch = ^refs/remotes/local/**
+    fetch = '^refs/heads/local'
+    fetch = '^refs/remotes/local'
+    fetch = '^refs/heads/local/**'
+    fetch = '^refs/remotes/local/**'
 
 # Fetch Pull Requests
    ### Github
     fetch = '+refs/pull/*/head:refs/remotes/origin/pr/head/*'
     fetch = '+refs/pull/*/merge:refs/remotes/origin/pr/merge/*'
    ### Gitlab
-    fetch = +refs/merge-requests/*/head:refs/remotes/origin/mr/head/*
-    fetch = +refs/merge-requests/*/merge:refs/remotes/origin/mr/merge/*
+    fetch = '+refs/merge-requests/*/head:refs/remotes/origin/mr/head/*'
+    fetch = '+refs/merge-requests/*/merge:refs/remotes/origin/mr/merge/*'
+   ### Forgejo / Gitea
+    fetch = '+refs/pull/*/head:refs/remotes/origin/pr/head/*'
+    fetch = '+refs/pull/*/merge:refs/remotes/origin/pr/merge/*'
 
 [remote "local"]
     url = .
