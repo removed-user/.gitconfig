@@ -4,6 +4,7 @@
 
 - Catch + resolve *merge conflicts* **commit-by-commit**, instead of one large merge commit.
 **Why:**
+  
   Keeps: 
    - commits focused
    - project history clean.
