@@ -8,8 +8,6 @@
 default = origin local
 
 [remote "origin"]
-    fetch = '+refs/pull/*/head:refs/remotes/origin/pr/head/*'
-    fetch = '+refs/pull/*/merge:refs/remotes/origin/pr/merge/*'
     fetch = 'refs/remotes/origin/HEAD:refs/heads/upstream'
     fetch = 'refs/remotes/origin/HEAD:refs/heads/main'
 
@@ -19,6 +17,13 @@ default = origin local
     fetch = ^refs/heads/local/**
     fetch = ^refs/remotes/local/**
 
+# Fetch Pull Requests
+   ### Github
+    fetch = '+refs/pull/*/head:refs/remotes/origin/pr/head/*'
+    fetch = '+refs/pull/*/merge:refs/remotes/origin/pr/merge/*'
+   ### Gitlab
+    fetch = +refs/merge-requests/*/head:refs/remotes/origin/mr/head/*
+    fetch = +refs/merge-requests/*/merge:refs/remotes/origin/mr/merge/*
 
 [remote "local"]
     url = .
