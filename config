@@ -79,6 +79,11 @@
     path = sections/status/default
     path = sections/diff/default
 
+    path = sections/merge/default
+    path = sections/merge/null_driver
+    path = sections/merge/mergetool/default
+    path = sections/merge/mergetool/nvimdiff
+
     path = sections/miscellaneous
     path = sections/color
 
