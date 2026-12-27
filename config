@@ -33,7 +33,7 @@
     all = true
     pruneTags = true
     output = full
-	followRemoteHEAD = true
+	followRemoteHEAD = always
 	showForcedUpdates = true
 	recurseSubmodules = true
 
