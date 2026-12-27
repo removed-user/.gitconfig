@@ -11,11 +11,6 @@
    quotePath = true
    lockfilePid = true
    checkRoundtripEncoding = UTF-8 ascii
-   
-
-
-
-
 
       attributesfile = sections/GIT_WORK_TREE/templates/.gitattributes
          # "${HOME}"/.config/git/attributes
@@ -34,12 +29,13 @@
 
 [fetch]
     prune = true
-    recurseSubmodules = true
     parallel = 0
     all = true
     pruneTags = true
     output = full
+	followRemoteHEAD = true
 	showForcedUpdates = true
+	recurseSubmodules = true
 
 [pull]
     rebase = true
