@@ -8,14 +8,14 @@ Holds configuration for the **$GIT_CONFIG** dir
 > User Dir:
    - `~/.config/git`
 > Repo Dirs:
-   `~/.config/git/.git`
-   `/etc/git/.git`
+   - `~/.config/git/.git`
+   - `/etc/git/.git`
 
 ---
 
 > "Source of Truth" Dir:
-`~/.config/git/git_config_gitdir`
-`/etc/git/git_config_gitdir`
+   - `~/.config/git/git_config_gitdir`
+   - `/etc/git/git_config_gitdir`
 
 
 # Notes 
