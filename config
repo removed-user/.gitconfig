@@ -33,6 +33,7 @@
     all = true
     pruneTags = true
     output = full
+	showForcedUpdates = true
 
 [pull]
     rebase = true
