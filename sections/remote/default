@@ -5,7 +5,7 @@
 # Also sets an ordering precedence; fetching in the proper order
  
 [remotes]
-default = origin local
+default = clean origin local
 
 [remote "origin"]
     #fetch = refs/remotes/origin/main:refs/heads/main
