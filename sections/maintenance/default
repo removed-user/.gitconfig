@@ -1,3 +1,6 @@
 [maintenance]
    strategy=incremental
    autoDetach=true
+
+[gc]
+packRefs = false
