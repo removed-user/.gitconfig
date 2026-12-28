@@ -13,9 +13,10 @@
    checkRoundtripEncoding = UTF-8 ascii
 
       attributesfile = sections/GIT_WORK_TREE/templates/.gitattributes
-         # "${HOME}"/.config/git/attributes
       excludesFile =  sections/GIT_WORK_TREE/templates/.gitignore
-         # "${HOME}"/.config/git/ignore
+
+		 # "${HOME}"/.config/git/attributes
+		 # "${HOME}"/.config/git/ignore
 
 
    sshCommand =  env -i CALLER=git dash -c "${HOME}/.config/git/shell/ssh_agent/ssh_command.sh"
@@ -58,10 +59,11 @@
 
     path = sections/protocol/default
 
-    path = sections/remote/default
-    path = sections/branch/default
-
+	path = sections/remote/clean
+	path = sections/remote/default
     path = sections/remote/local
+
+    path = sections/branch/default
     path = sections/branch/local
 
     path = sections/aliases/core
