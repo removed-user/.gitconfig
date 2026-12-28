@@ -1,5 +1,10 @@
-# `url = .` deficated internal git value referring to the local database... 
-## Here it initializes a fast pretend remote that our local branch connects to.
+# Initialize a fake remote ref that our local branch connects to.
+
+## Mirror `origin/main` into that fake remote on every fetch
+[remote "origin"]
+    fetch = +refs/heads/main:refs/remotes/local/local
+
+# `url = .` refers to local database... 
 [remote "local"]
     url = .
     prune = true
@@ -12,6 +17,7 @@
 # Don't fetch main/master to a main/master branch on local
     fetch = ^refs/heads/main
     fetch = ^refs/heads/master
+    fetch = ^refs/heads/HEAD
 
    # 2. Auto delete any "main"/"master" branch on push
     push = :refs/remotes/local/main
