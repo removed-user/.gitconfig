@@ -1,11 +1,11 @@
 [remote "clean"]
 # 1. Auto delete any... "HEAD" branch
-    fetch = :refs/heads/HEAD
+    push = :refs/heads/HEAD
 
 # 2. Auto delete any "main"/"master" branch
-    fetch = :refs/remotes/local/main
-    fetch = :refs/remotes/local/master
-    fetch = :refs/remotes/origin/local
+    push = :refs/remotes/local/main
+    push = :refs/remotes/local/master
+    push = :refs/remotes/origin/local
 
 # 3. Don't fetch into main/master/HEAD
     fetch = ^refs/heads/main
