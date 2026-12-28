@@ -8,7 +8,9 @@
 default = origin local
 
 [remote "origin"]
-    fetch = refs/remotes/origin/main:refs/heads/main
+    #fetch = refs/remotes/origin/main:refs/heads/main
+    fetch = +refs/heads/main:refs/remotes/origin/main
+    
    #fetch = refs/remotes/origin/main:refs/heads/upstream
 
 # Negative refspec to Completely ignore (prevent pruning) the local branch
