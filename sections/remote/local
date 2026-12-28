@@ -5,8 +5,8 @@
 
     prune = true
     # 1. read-only offline reference (local/local)
-    fetch = +refs/remotes/origin/HEAD:refs/remotes/local/local
-#    fetch = +refs/remotes/origin/main:refs/remotes/local/local
+    fetch = +refs/remotes/origin/main:refs/remotes/local/local
+    #fetch = +refs/remotes/origin/HEAD:refs/remotes/local/local
 
 # Don't fetch main/master to a main/master branch on local
     fetch = ^refs/heads/main
