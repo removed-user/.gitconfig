@@ -1,4 +1,4 @@
 [branch "local"]
   	remote = local
-    merge = ""
+    merge = refs/remotes/origin/main
     pushremote = ""
