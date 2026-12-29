@@ -2,7 +2,7 @@
 
     ### Mirror `origin/main` into the fake remote on every fetch
 [remote "origin"]
-    fetch = +refs/heads/main:refs/remotes/local/local
+#    fetch = +refs/heads/main:refs/remotes/local/local
     fetch = +refs/heads/main:refs/remotes/local/latest
 
     ### Negative refspec to ignore (prevent pruning) the local branch
@@ -17,12 +17,10 @@
     prune = true
     
     ### 1. read-only offline reference (local/local)
-    fetch = +refs/remotes/origin/main:refs/remotes/local/local
+#   fetch = +refs/remotes/origin/main:refs/remotes/local/local
     fetch = +refs/remotes/origin/main:refs/remotes/local/latest
 
-     fetch = +refs/remotes/origin/main:refs/heads/latest
-   # fetch = +refs/remotes/origin/main:refs/heads/latest
-
+#   fetch = +refs/remotes/origin/main:refs/heads/latest
 
     ### 2. Don't fetch main/master to a main/master branch on local
     fetch = ^refs/heads/main
