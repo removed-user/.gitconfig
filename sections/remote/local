@@ -16,9 +16,6 @@
     url = .
     prune = true
     
-    ### Auto remove any accidentally created branches named HEAD
-    fetch = +:refs/heads/HEAD
-    
     ### 1. read-only offline reference (local/local)
     fetch = +refs/remotes/origin/main:refs/remotes/local/local
 
