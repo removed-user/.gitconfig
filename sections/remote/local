@@ -3,7 +3,7 @@
     ### Mirror `origin/main` into the fake remote on every fetch
 [remote "origin"]
 #    fetch = +refs/heads/main:refs/remotes/local/local
-    fetch = +refs/remotes/local/latest:refs/remotes/local/prev
+    fetch = +refs/heads/latest:refs/remotes/local/prev
     fetch = +refs/heads/main:refs/remotes/local/latest
 
     ### Negative refspec to ignore (prevent pruning) the local branch
