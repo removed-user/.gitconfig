@@ -1,5 +1,4 @@
 [remote "clean"]
-
     url = .
     skipFetchAll = true
 # 1. Auto delete any... "HEAD" branch
