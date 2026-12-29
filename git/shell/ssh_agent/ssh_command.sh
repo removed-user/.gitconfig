@@ -46,6 +46,16 @@ msg 'git key-service'
 return 1; fi; fi
    }
 
+set_log_file() {
+FOR_USER="${USER}"
+if [ ! -d "/var/log/git/ssh" ]; then ( sudo mkdir -p "/var/log/git/ssh"; sudo chown -R "${FOR_USER}":users "/var/log/git/ssh") ; fi; 
+n=1
+while [ -e "/var/log/git/ssh/ssh_debug_${n}.log" ]; do
+    n=$((n + 1))
+done
+LOG_FILE="/tmp/ssh_debug_${n}.log"
+}
+   
 ### Hardened SSH Options for Git
 #### Most should be standard ssh config; But!
 ##### Setting it here makes it work without a well configured host
@@ -149,7 +159,7 @@ GIT_HOSTS="gitlab github" set_known_host_options
 exec_ssh() { ( _git_ssh_env; unset GOAL PIDFILE EXTERNAL_AUTH_SOCK EXTERNAL_AGENT_PID HAS_SOCKET HAS_PIDFILE RUNNING KEYS_LOADED VALID_PID STALE_PID ORPHAN PID_SET PID_SOURCE GOAL_REACHED attempts
   set_args; eval "set -- ${SSH_ARGS} \"\$@\""
       SSH_AGENT_PID="$GIT_SSH_AGENT_PID" SSH_AUTH_SOCK="$GIT_SSH_AUTH_SOCK" \
-   exec /usr/bin/ssh -F /dev/null "$@";
+   exec /usr/bin/ssh -F /dev/null -E "${LOG_FILE}" "$@";
    ); }
 
  ## Get/Set Environment + PID
