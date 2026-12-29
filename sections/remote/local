@@ -20,7 +20,7 @@
     fetch = +refs/remotes/origin/main:refs/remotes/local/local
     fetch = +refs/remotes/origin/main:refs/remotes/local/latest
 
-   # fetch = +refs/remotes/origin/main:refs/heads/latest
+     fetch = +refs/remotes/origin/main:refs/heads/latest
    # fetch = +refs/remotes/origin/main:refs/heads/latest
 
 
