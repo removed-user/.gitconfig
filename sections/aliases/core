@@ -7,6 +7,3 @@
 
     key_agent = "!f() { set -eu; . \"$(git data-ssh-agent-common)\"; _git_agent \"$@\"; }; f"
     key_add   = "!f() { set -eu; . \"$(git data-ssh-agent-common)\"; _git_add \"$@\"; }; f"
-
-#    my-repo-status = "!git -C \"$(git my-repo-root)\" status"
-#    cleanup-local-branches = "!git fetch -p && git for-each-ref --format='%(refname:short) %(upstream:track)' refs/heads | awk '$2 == \"[gone]\" {print $1}' | xargs -r git branch -D"
