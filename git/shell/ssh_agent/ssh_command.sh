@@ -33,12 +33,16 @@ _git_ssh_env
 #      fi
 ######
 if [ -z "$GIT_SSH_AGENT_PID" ]; then if [ ! -r "$PIDFILE" ]; then
+ 
+err 'No Pidfile'
+msg 'git key-service'
    ## start agent, async in background; disconnected from gits stdin; redirecting stdout + stderr 
-    "${AGENT_PREFIX_DIR}/git_agent_runner.sh" </dev/null >/dev/null 2>&1 &
-   ## Wait up to 2 seconds (20 x 0.1s) for socket & PIDFILE to appear
-     i=0; until { [ -S "$GIT_SSH_AUTH_SOCK" ] && [ -r "$PIDFILE" ]; } || [ "$i" -ge 20 ]; do sleep 0.1; i=$((i + 1)); done; fi
-        read -r GIT_SSH_AGENT_PID < "$PIDFILE" || err 'Failed to read PIDFILE'; fi
+   ## "${AGENT_PREFIX_DIR}/git_agent_runner.sh" </dev/null >/dev/null 2>&1 &
+     ## Wait up to 2 seconds (20 x 0.1s) for socket & PIDFILE to appear
+   # i=0; until { [ -S "$GIT_SSH_AUTH_SOCK" ] && [ -r "$PIDFILE" ]; } || [ "$i" -ge 20 ]; do sleep 0.1; i=$((i + 1)); done; fi
+   #    read -r GIT_SSH_AGENT_PID < "$PIDFILE" || err 'Failed to read PIDFILE'; fi
 ######
+return 1
    }
 
 ### Hardened SSH Options for Git
