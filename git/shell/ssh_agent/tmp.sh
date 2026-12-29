@@ -16,4 +16,4 @@ print_info() (
                 printf '===========================\n'
             } | tee t
 )
-print_info 
+print_info "$@"
