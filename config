@@ -66,6 +66,7 @@
     path = sections/branch/default
 	path = sections/branch/main
     path = sections/branch/latest
+    path = sections/branch/dev
 
     path = sections/aliases/core
     path = sections/maintenance/default
