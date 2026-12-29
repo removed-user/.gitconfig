@@ -34,5 +34,5 @@
     push = :refs/remotes/local/main
     push = :refs/remotes/local/master
     
-    ### 4. Auto delete any
+    ### 4. Auto delete any HEAD branch
     push = :refs/heads/HEAD
