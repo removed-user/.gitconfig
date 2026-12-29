@@ -11,4 +11,3 @@
     fetch = ^refs/heads/main
     fetch = ^refs/heads/master
     fetch = ^refs/heads/HEAD
-    fetch = ^refs/remotes/*/*
