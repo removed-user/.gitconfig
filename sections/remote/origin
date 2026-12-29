@@ -1,0 +1,9 @@
+[remote "origin"]
+    prune = true
+    fetch = +refs/heads/main:refs/remotes/origin/main
+    ### 4. Auto delete any HEAD branch
+    push = :refs/heads/HEAD
+
+## Backwards refspec
+   #fetch = refs/remotes/origin/main:refs/heads/main
+   #fetch = refs/remotes/origin/main:refs/heads/upstream
