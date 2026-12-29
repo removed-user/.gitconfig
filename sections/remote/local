@@ -18,6 +18,11 @@
     
     ### 1. read-only offline reference (local/local)
     fetch = +refs/remotes/origin/main:refs/remotes/local/local
+    fetch = +refs/remotes/origin/main:refs/remotes/local/latest
+
+   # fetch = +refs/remotes/origin/main:refs/heads/latest
+   # fetch = +refs/remotes/origin/main:refs/heads/latest
+
 
     ### 2. Don't fetch main/master to a main/master branch on local
     fetch = ^refs/heads/main
