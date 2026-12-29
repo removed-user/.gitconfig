@@ -6,11 +6,12 @@
 
     data-ssh-agent-dir = "!f() { printf '%s/git/shell/ssh_agent/%s\n' \"$(git data-git-config-root)\" \"${1:-}\"; }; f"
     data-ssh-agent-common = "!f() { git data-ssh-agent-dir common.sh; }; f"
+    data-ssh-agent-runner = "!f() { git data-ssh-agent-dir git_agent_runner.sh; }; f"
 
     key-agent = "!f() { set -eu; . \"$(git data-ssh-agent-common)\"; _git_agent \"$@\"; }; f"
     key-add   = "!f() { set -eu; . \"$(git data-ssh-agent-common)\"; _git_add \"$@\"; }; f"
 
-    key-service   = "!f() { set -eu; . \"$(git data-ssh-agent-common)\"; _git_add \"$@\"; }; f"
+    key-service   = "!f() { set -eu; . \"$(git data-ssh-agent-common)\"; \"$(git data-ssh-agent-runner)\" ; }; f"
 
 
 
