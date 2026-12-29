@@ -8,8 +8,11 @@
 default = clean origin local
 
 [remote "origin"]
-    #fetch = refs/remotes/origin/main:refs/heads/main
     fetch = +refs/heads/main:refs/remotes/origin/main
+    ### 4. Auto delete any HEAD branch
+
+
+
     
    #fetch = refs/remotes/origin/main:refs/heads/upstream
 
@@ -23,3 +26,6 @@ default = clean origin local
    ### Forgejo / Gitea
     fetch = +refs/pull/*/head:refs/remotes/origin/pr/head/*
     fetch = +refs/pull/*/merge:refs/remotes/origin/pr/merge/*
+
+## Backwards refspec
+    #fetch = refs/remotes/origin/main:refs/heads/main
