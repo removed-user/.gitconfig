@@ -3,7 +3,15 @@
 
     data-git-config-alias-dir = "!f() { dirname \"$(git config --show-origin --get alias.data-git-config-alias-dir | cut -f1 | sed 's/^file://')\"; }; f"
     data-git-config-root = "!f() { dir=$(dirname \"$(git config --show-origin --get alias.data-git-config-root | cut -f1 | sed 's/^file://')\"); git -C \"$dir\" rev-parse --show-toplevel; }; f"
+
+    data-ssh-agent-dir = "!f() { printf '%s/git/shell/ssh_agent/%s\n' \"$(git data-git-config-root)\" \"${1:-}\"; }; f"
     data-ssh-agent-common = "!f() { printf '%s/git/shell/ssh_agent/common.sh\n' \"$(git data-git-config-root)\"; }; f"
 
     key-agent = "!f() { set -eu; . \"$(git data-ssh-agent-common)\"; _git_agent \"$@\"; }; f"
     key-add   = "!f() { set -eu; . \"$(git data-ssh-agent-common)\"; _git_add \"$@\"; }; f"
+
+    key-service   = "!f() { set -eu; . \"$(git data-ssh-agent-common)\"; _git_add \"$@\"; }; f"
+
+
+
+git/shell/ssh_agent/git_agent_runner.sh
