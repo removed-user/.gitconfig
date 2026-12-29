@@ -19,20 +19,25 @@
     ### 1. read-only offline reference (local/local)
     fetch = +refs/remotes/origin/main:refs/remotes/local/local
 
-    
-    #fetch = refs/remotes/local/local:refs/heads/local
-    #   fetch = refs/remotes/origin/main:refs/heads/local
-    #fetch = +refs/remotes/origin/HEAD:refs/remotes/local/local
-
-    ### Don't fetch main/master to a main/master branch on local
+    ### 2. Don't fetch main/master to a main/master branch on local
     fetch = ^refs/heads/main
     fetch = ^refs/heads/master
     fetch = ^refs/heads/HEAD
     fetch = ^refs/heads/feat
 
-    ### 3. Auto delete any "main"/"master" branch on push
+    ### 3. Prevent pruning of protected local refs
+	fetch = ^refs/remotes/local/local
+	fetch = ^refs/remotes/local/latest
+	fetch = ^refs/remotes/local/dev
+
+    ### 3. Auto delete any local/{"main","master"} branch on push
     push = :refs/remotes/local/main
     push = :refs/remotes/local/master
     
     ### 4. Auto delete any HEAD branch
     push = :refs/heads/HEAD
+
+    ## Failed Experiments
+    #fetch = refs/remotes/local/local:refs/heads/local
+    #fetch = refs/remotes/origin/main:refs/heads/local
+    #fetch = +refs/remotes/origin/HEAD:refs/remotes/local/local
