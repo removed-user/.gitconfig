@@ -5,5 +5,5 @@
     data-git-config-root = "!f() { dir=$(dirname \"$(git config --show-origin --get alias.data-git-config-root | cut -f1 | sed 's/^file://')\"); git -C \"$dir\" rev-parse --show-toplevel; }; f"
     data-ssh-agent-common = "!f() { printf '%s/git/shell/ssh_agent/common.sh\n' \"$(git data-git-config-root)\"; }; f"
 
-    key_agent = "!f() { set -eu; . \"$(git data-ssh-agent-common)\"; _git_agent \"$@\"; }; f"
-    key_add   = "!f() { set -eu; . \"$(git data-ssh-agent-common)\"; _git_add \"$@\"; }; f"
+    key-agent = "!f() { set -eu; . \"$(git data-ssh-agent-common)\"; _git_agent \"$@\"; }; f"
+    key-add   = "!f() { set -eu; . \"$(git data-ssh-agent-common)\"; _git_add \"$@\"; }; f"
