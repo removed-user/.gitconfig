@@ -3,7 +3,6 @@
     ### Mirror `origin/main` into the fake remote on every fetch
 [remote "origin"]
 #    fetch = +refs/heads/main:refs/remotes/local/local
-    fetch = +refs/heads/latest:refs/remotes/local/prev
     fetch = +refs/heads/main:refs/remotes/local/latest
 
     ### Negative refspec to ignore (prevent pruning) the local branch
@@ -45,3 +44,7 @@
     #fetch = refs/remotes/local/local:refs/heads/local
     #fetch = refs/remotes/origin/main:refs/heads/local
     #fetch = +refs/remotes/origin/HEAD:refs/remotes/local/local
+
+ ## Create prev branch, usually HEAD~2 when you want it.
+ ### could setup another fake remote between clean and origin or just... use git commands to read previous commits
+	#fetch = +refs/heads/latest:refs/remotes/local/prev
