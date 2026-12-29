@@ -1,6 +1,6 @@
 [branch "latest"]
   	remote = local
-    
+    rebase = false
     ### Lookup   LHS: of remote.local.fetch;
     ### resolves :RHS refs/remotes/local/local
     
