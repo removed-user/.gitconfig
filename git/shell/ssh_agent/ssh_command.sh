@@ -14,7 +14,8 @@ _git_ssh_env
    maybe_print_startup_info() { (
        caller_name=$(ps -p "$PPID" -o comm= 2>/dev/null)
        caller_args=$(ps -p "$PPID" -o args= 2>/dev/null)
-       case "${CALLER}" in
+       #case "${CALLER}" in
+       case "${caller_name}" in
            git) ;;
              *)
            printf '=== SSH Wrapper Startup ===\n' >&2
