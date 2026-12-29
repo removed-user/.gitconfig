@@ -64,7 +64,7 @@
     path = sections/remote/local
 
     path = sections/branch/default
-    path = sections/branch/local
+    path = sections/branch/latest
 
     path = sections/aliases/core
     path = sections/maintenance/default
