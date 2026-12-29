@@ -43,6 +43,7 @@ msg 'git key-service'
    #    read -r GIT_SSH_AGENT_PID < "$PIDFILE" || err 'Failed to read PIDFILE'; fi
 ######
 return 1
+fi
    }
 
 ### Hardened SSH Options for Git
