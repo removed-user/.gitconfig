@@ -1,4 +1,4 @@
-[branch "local"]
+[branch "latest"]
   	remote = local
     
     ### Lookup   LHS: of remote.local.fetch;
