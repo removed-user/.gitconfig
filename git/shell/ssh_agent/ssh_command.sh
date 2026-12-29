@@ -42,8 +42,7 @@ msg 'git key-service'
    # i=0; until { [ -S "$GIT_SSH_AUTH_SOCK" ] && [ -r "$PIDFILE" ]; } || [ "$i" -ge 20 ]; do sleep 0.1; i=$((i + 1)); done; fi
    #    read -r GIT_SSH_AGENT_PID < "$PIDFILE" || err 'Failed to read PIDFILE'; fi
 ######
-return 1
-fi
+return 1; fi; fi
    }
 
 ### Hardened SSH Options for Git
