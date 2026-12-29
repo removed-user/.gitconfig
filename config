@@ -14,12 +14,11 @@
 
       attributesfile = sections/GIT_WORK_TREE/templates/.gitattributes
       excludesFile =  sections/GIT_WORK_TREE/templates/.gitignore
-
 		 # "${HOME}"/.config/git/attributes
 		 # "${HOME}"/.config/git/ignore
 
 
-   sshCommand =  env -i CALLER=git dash -c "${HOME}/.config/git/shell/ssh_agent/ssh_command.sh"
+   sshCommand =  env -i CALLER=git dash -c "${HOME}/.config/git/git/shell/ssh_agent/ssh_command.sh"
    #sshCommand = env -i CALLER=git dash -xc "${HOME}/.config/git/shell/ssh_agent/test_script.sh"
    #sshCommand = env -i CALLER=git dash -xc "${HOME}/.config/git/shell/ssh_agent/tmp.sh"
    hooksPath = /dev/null
