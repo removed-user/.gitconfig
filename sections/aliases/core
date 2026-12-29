@@ -13,6 +13,25 @@
 
     key-service   = "!f() { set -eu; . \"$(git data-ssh-agent-common)\"; \"$(git data-ssh-agent-runner)\" ; }; f"
 
+set-exec = "!f() { find \"${1:-${GIT_PREFIX:-.}}\" -name '.git' -prune -o \\( -name '*.sh' -o -name '*.bash' -o -name '*.dash' -o -name '*.awk' \\) -exec chmod +x {} +; }; f"
+
+
+[alias "sync-local"]
+    command = "!f() { \
+        git_dir=$(git rev-parse --git-dir) || return 1; \
+        : > \"$git_dir/config\"; \
+        git config list --file=\"git_config_gitdir/gitconfig\" --null | while IFS= read -r -d '' entry; do \
+            key=\"${entry%%$'\\n'*}\"; \
+            val=\"${entry#*$'\\n'}\"; \
+            git config set --local --append \"$key\" \"$val\"; \
+        done; \
+        echo \"Synchronized $git_dir/config from git_config_gitdir/gitconfig\"; \
+    }; f"
+
+
+
+
+
 
 
 #git/shell/ssh_agent/git_agent_runner.sh
