@@ -1,0 +1,10 @@
+[branch "dev"]
+  	remote = local
+    rebase = true
+    ### Lookup   LHS: of remote.local.fetch;
+    ### resolves :RHS refs/remotes/local/local
+    
+    ### Should point "branch" local to
+    ### Wherever on "remote" local the below line is fetched to
+    merge = refs/remotes/origin/main
+    pushremote = "origin"
