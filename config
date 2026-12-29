@@ -59,7 +59,8 @@
     path = sections/protocol/default
 
 	path = sections/remote/clean
-	path = sections/remote/default
+    path = sections/remote/default
+	path = sections/remote/origin
     path = sections/remote/local
 
     path = sections/branch/default
