@@ -13,12 +13,6 @@ default = clean origin local
     
    #fetch = refs/remotes/origin/main:refs/heads/upstream
 
-# Negative refspec to Completely ignore (prevent pruning) the local branch
-    fetch = ^refs/heads/local
-    fetch = ^refs/remotes/local
-    fetch = ^refs/heads/local/*
-    fetch = ^refs/remotes/local/*
-
 # Fetch Pull Requests
    ### Github
     fetch = +refs/pull/*/head:refs/remotes/origin/pr/head/*
