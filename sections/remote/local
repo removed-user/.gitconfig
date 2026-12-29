@@ -1,25 +1,38 @@
 # Initialize a fake remote ref that our local branch connects to.
 
-## Mirror `origin/main` into that fake remote on every fetch
+    ### Mirror `origin/main` into the fake remote on every fetch
 [remote "origin"]
     fetch = +refs/heads/main:refs/remotes/local/local
+    fetch = +refs/heads/main:refs/remotes/local/latest_main
 
-# `url = .` refers to local database... 
+    ### Negative refspec to ignore (prevent pruning) the local branch
+    fetch = ^refs/heads/local
+    fetch = ^refs/remotes/local
+    fetch = ^refs/heads/local/*
+    fetch = ^refs/remotes/local/*
+
+    ### `url = .` refers to local database... 
 [remote "local"]
     url = .
     prune = true
-# Auto remove any accidentally created branches named HEAD
+    
+    ### Auto remove any accidentally created branches named HEAD
     fetch = :refs/heads/HEAD
-    # 1. read-only offline reference (local/local)
+    
+    ### 1. read-only offline reference (local/local)
     fetch = +refs/remotes/origin/main:refs/remotes/local/local
+
+    
+    #fetch = refs/remotes/local/local:refs/heads/local
+    #   fetch = refs/remotes/origin/main:refs/heads/local
     #fetch = +refs/remotes/origin/HEAD:refs/remotes/local/local
 
 # Don't fetch main/master to a main/master branch on local
     fetch = ^refs/heads/main
     fetch = ^refs/heads/master
     fetch = ^refs/heads/HEAD
+    fetch = ^refs/heads/feat
 
    # 2. Auto delete any "main"/"master" branch on push
     push = :refs/remotes/local/main
     push = :refs/remotes/local/master
-#   fetch = refs/remotes/origin/main:refs/heads/local
