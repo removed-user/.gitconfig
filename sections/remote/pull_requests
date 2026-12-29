@@ -8,6 +8,3 @@
    ### Forgejo / Gitea
     fetch = +refs/pull/*/head:refs/remotes/origin/pr/head/*
     fetch = +refs/pull/*/merge:refs/remotes/origin/pr/merge/*
-
-## Backwards refspec
-    #fetch = refs/remotes/origin/main:refs/heads/main
