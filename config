@@ -84,7 +84,7 @@
 
     ### A config that only configures your config directory... how meta?
 [includeIf "worktree:~/.config/git"]
-    path = git_config_gitdir/gitconfig.config
+    path = git_config_gitdir/gitconfig
 
 	### pull down all pull requests on my repos
 [includeIf "hasconfig:remote.*.url:**removed-user/**"]
