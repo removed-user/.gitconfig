@@ -31,7 +31,7 @@
     fetch = ^refs/heads/feat
 
     ### 3. Prevent pruning of protected local refs
-	fetch = ^refs/remotes/local/local
+#	fetch = ^refs/remotes/local/local
 	fetch = ^refs/remotes/local/latest
 	fetch = ^refs/remotes/local/dev
 
