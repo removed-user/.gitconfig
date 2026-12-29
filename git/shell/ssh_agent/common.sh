@@ -80,25 +80,3 @@ check_ssh_sk_helper
   ## Generic: Inject env into ssh-* on every call; for testing/checking states
      _git_agent() { ( set -eu; _git_ssh_env; SSH_AUTH_SOCK="$GIT_SSH_AUTH_SOCK" SSH_AGENT_PID="$GIT_SSH_AGENT_PID" ssh-agent "$@"; ); }
      _git_add()   { ( set -eu; _git_ssh_env; SSH_AUTH_SOCK="$GIT_SSH_AUTH_SOCK" SSH_AGENT_PID="$GIT_SSH_AGENT_PID" ssh-add "$@"; ); }
-
-
-# 2. Define it in the current dash environment
-
-#{ function_contents=$(cat << 'EOF'
-#EOF
-#)
-#eval "${function_contents}"
-#git config set --file "${GIT_CONFIG_DIR}/git/shell/aliases/core" alias.git-agent "!${function_contents}; _git_agent \"\$@\""
-#}
-
-
-
-#   ### Adds to the env set by (internal) _git_add; Sets options for command, and adds the key(s) recieved on stdin
-#    git_add_key() { ( 
-#       _git_add -t 4H -s '' -S '' \
-#         -H "${HOME}/.ssh/known_hosts_dir/known_hosts-github" \
-#         -H "${HOME}/.ssh/known_hosts_dir/known_hosts-gitlab" \
-#           -h github.com \
-#           -h gitlab.com \
-#             -E sha256 -  ; ) }
-#              # case "$KEYS_LOADED" in n) git_add_key;; y) ;; esac;
