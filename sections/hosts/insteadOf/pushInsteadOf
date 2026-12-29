@@ -1,8 +1,11 @@
 ### Standardize SSH URI syntax
 [url "ssh://git@github.com/removed-user"]
    pushInsteadOf = git@github.com:removed-user
+[url "ssh://git@github.com/removed-user"]
    pushInsteadOf = gh:removed-user
+[url "ssh://git@github.com/removed-user"]
    pushInsteadOf = http://github.com/removed-user
+[url "ssh://git@github.com/removed-user"]
    pushInsteadOf = https://github.com/removed-user
 
 #[url "ssh://git@gitlab.com"]
