@@ -15,17 +15,3 @@ default = clean origin local
 
     
    #fetch = refs/remotes/origin/main:refs/heads/upstream
-
-# Fetch Pull Requests
-   ### Github
-    fetch = +refs/pull/*/head:refs/remotes/origin/pr/head/*
-    fetch = +refs/pull/*/merge:refs/remotes/origin/pr/merge/*
-   ### Gitlab
-    fetch = +refs/merge-requests/*/head:refs/remotes/origin/mr/head/*
-    fetch = +refs/merge-requests/*/merge:refs/remotes/origin/mr/merge/*
-   ### Forgejo / Gitea
-    fetch = +refs/pull/*/head:refs/remotes/origin/pr/head/*
-    fetch = +refs/pull/*/merge:refs/remotes/origin/pr/merge/*
-
-## Backwards refspec
-    #fetch = refs/remotes/origin/main:refs/heads/main
