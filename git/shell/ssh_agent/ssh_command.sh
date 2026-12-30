@@ -24,19 +24,29 @@ maybe_print_startup_info() {
       PARENT_COMM=$(ps -p "$PPID" -o comm= 2>/dev/null)
       print_info() { (
             PARENT_ARGS=$(ps -p "$PPID" -o args= 2>/dev/null)
-            ARGS="${GIT_HOST} ${GIT_CMD} ${GIT_REPO} ${GIT_ARGS}"
+            ARGS="${GIT_HOST} ${GIT_CMD} ${GIT_REPO} ${REMAINING_GIT_ARGS}"
             set -- \
                 "=== ${TITLE} ===" "" \
                 "Script"  "${0##*/} (PID: $$)" \
                 "Caller"  "${PARENT_COMM} (PPID: $PPID)" \
                 "Command" "${PARENT_ARGS}" \
-                "Args"    "${ARGS:-none}" \
+                "Git Args"    "${ARGS:-none}" \
                 '===========================' ""
                 printf '  %-7s: %s\n' "$@" ); }
     
            case "${PARENT_COMM}" in
               git) TITLE='GIT STARTUP INFO' print_info > ssh_command.log
               #if [ "${0##*/}" != "ssh_command.sh" ]; then TITLE='GIT STARTUP INFO'; print_info > ssh_command.log; fi
+      arg_debug() { (
+              set -- \
+                "=== ARG_DEBUG ===" "" \
+                'GIT_HOST' "${GIT_HOST}"
+                ' GIT_CMD' "${GIT_CMD}"
+                'GIT_REPO' "${GIT_REPO}"
+                'GIT_ARGS' "${REMAINING_GIT_ARGS}"
+                '===========================' ""
+                printf '  %-7s: %s\n' "$@" > git_args ); }
+                arg_debug
               ;;
               *) TITLE='UNEXPECTED CALLER' print_info 2>&1 | tee ssh_command.log; return 1
               ;; esac
@@ -160,7 +170,7 @@ exec_ssh() { (
   set_args
   eval "set -- ${SSH_ARGS}"
   SSH_AGENT_PID="$GIT_SSH_AGENT_PID" SSH_AUTH_SOCK="$GIT_SSH_AUTH_SOCK" \
-    exec /usr/bin/ssh -F /dev/null "$@" "${GIT_HOST}" "${GIT_CMD} ${GIT_REPO}" ${GIT_ARGS}
+    exec /usr/bin/ssh -F /dev/null "$@" "${GIT_HOST}" "${GIT_CMD} ${GIT_REPO}" ${REMAINING_GIT_ARGS}
 ); }
 
 
@@ -183,7 +193,7 @@ GIT_REPO="${1#* }"
 
 # Failed Expansions GIT_CMD="${1:-}";  [ "$#" -gt 0 ] && shift; GIT_REPO="${1:-}"; [ "$#" -gt 0 ] && shift
 
-GIT_ARGS="$*"
+REMAINING_GIT_ARGS="$*"
 
 maybe_print_startup_info || return 1
 ensure_active_agent || return 1
