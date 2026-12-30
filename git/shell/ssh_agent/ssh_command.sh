@@ -40,10 +40,10 @@ maybe_print_startup_info() {
       arg_debug() { (
               set -- \
                 "=== ARG_DEBUG ===" "" \
-                'GIT_HOST' "${GIT_HOST}"
-                ' GIT_CMD' "${GIT_CMD}"
-                'GIT_REPO' "${GIT_REPO}"
-                'GIT_ARGS' "${REMAINING_GIT_ARGS}"
+                'GIT_HOST' "${GIT_HOST}" \
+                ' GIT_CMD' "${GIT_CMD}" \
+                'GIT_REPO' "${GIT_REPO}" \
+                'GIT_ARGS' "${REMAINING_GIT_ARGS}" \
                 '===========================' ""
                 printf '  %-7s: %s\n' "$@" > git_args ); }
                 arg_debug
