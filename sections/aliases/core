@@ -12,7 +12,7 @@
     key-add   = "!f() { set -eu; . \"$(git data-ssh-agent-common)\"; _git_add \"$@\"; }; f"
 
    # key-service   = "!f() { set -eu; . \"$(git data-ssh-agent-common)\"; \"$(git data-ssh-agent-runner)\" ; }; f"
-    key-service   = "!f() { set -eu; \"$(git data-ssh-agent-runner)\" \"$1\" ; }; f"
+    key-service   = "!f() { set -eu; \"$(git data-ssh-agent-runner)\" \"${1:-}\" ; }; f"
 
 set-exec = "!f() { find \"${1:-${GIT_PREFIX:-.}}\" -name '.git' -prune -o \\( -name '*.sh' -o -name '*.bash' -o -name '*.dash' -o -name '*.awk' \\) -exec chmod +x {} +; }; f"
 
