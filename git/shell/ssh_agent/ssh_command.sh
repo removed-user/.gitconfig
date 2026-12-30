@@ -24,11 +24,12 @@ print_startup_info() { (
                 "Command" "${PARENT_ARGS}" \
                 "Args"    "${GIT_ARGUEMENTS:-none}" \
                 '===========================' ""
-case "${caller_name}" in
-           git) return 1;;
-           bash) return 1;;
-            sh) printf "${FORMAT}" "$@" > t
-           ;; esac
+#case "${caller_name}" in
+#           git) return 1;;
+#           bash) return 1;;
+#            sh) 
+            printf "${FORMAT}" "$@" > t
+#           ;; esac
 ); }
 
 #    maybe_print_startup_info() { (
