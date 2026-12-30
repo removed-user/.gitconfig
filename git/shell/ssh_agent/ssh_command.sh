@@ -48,7 +48,8 @@ maybe_print_startup_info() {
     PARENT_COMM=$(ps -p "$PPID" -o comm= 2>/dev/null)
 
 print_info() ( PARENT_ARGS=$(ps -p "$PPID" -o args= 2>/dev/null)
-            FORMAT='  %-7s: %s\n';  set -- \
+            FORMAT='  %-7s: %s\n'
+            set -- \
                 "=== ${TITLE} ===" "" \
                 "Script"  "${0##*/} (PID: $$)" \
                 "Caller"  "${PARENT_COMM} (PPID: $PPID)" \
@@ -177,13 +178,11 @@ GIT_HOSTS="gitlab github" set_known_host_options
 
 
 exec_ssh() { (
-set -x
 _git_ssh_env; unset GOAL PIDFILE EXTERNAL_AUTH_SOCK EXTERNAL_AGENT_PID HAS_SOCKET HAS_PIDFILE RUNNING KEYS_LOADED VALID_PID STALE_PID ORPHAN PID_SET PID_SOURCE GOAL_REACHED attempts
   set_args; eval "set -- ${SSH_ARGS} ${GIT_HOST} ${GIT_ARGS}"
   # \"\$@\""
       SSH_AGENT_PID="$GIT_SSH_AGENT_PID" SSH_AUTH_SOCK="$GIT_SSH_AUTH_SOCK" \
    exec /usr/bin/ssh -F /dev/null "$@";
-   set +x
    ); }
 
 ## Get/Set Environment + PID
