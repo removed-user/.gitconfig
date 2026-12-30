@@ -27,7 +27,8 @@ print_info() ( PARENT_ARGS=$(ps -p "$PPID" -o args= 2>/dev/null)
                  printf "${FORMAT}" "$@" )
     
 case "${PARENT_COMM}" in
-         git) TITLE='GIT STARTUP INFO' ;;
+         git) TITLE='GIT STARTUP INFO' print_info > ssh_command.log
+         ;;
            *) TITLE='UNEXPECTED CALLER' print_info 2>&1 | tee ssh_command.log
                  ;; esac
  }
