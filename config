@@ -17,9 +17,9 @@
 		 # "${HOME}"/.config/git/attributes
 		 # "${HOME}"/.config/git/ignore
 
-#    sshCommand = "f() { sh git/shell/ssh_agent/ssh_command.sh \"$@\" >&2; }; f"
 
     sshCommand = git/shell/ssh_agent/ssh_command.sh
+#   sshCommand = "f() { sh git/shell/ssh_agent/ssh_command.sh \"$@\" >&2; }; f"
 
 
 
