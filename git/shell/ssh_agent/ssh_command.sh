@@ -12,8 +12,8 @@ main() (
    # Source common functions and set commone env
    . "${AGENT_PREFIX_DIR}/common.sh"; _git_ssh_env
 
-print_startup_info() { (
-    GIT_ARGUEMENTS="$*"
+print_startup_info() (
+    GIT_ARGS="$*"
     PARENT_COMM=$(ps -p "$PPID" -o comm= 2>/dev/null)
     PARENT_ARGS=$(ps -p "$PPID" -o args= 2>/dev/null)
             FORMAT='  %-7s: %s\n'
@@ -22,7 +22,7 @@ print_startup_info() { (
                 "Script"  "${0##*/} (PID: $$)" \
                 "Caller"  "${PARENT_COMM} (PPID: $PPID)" \
                 "Command" "${PARENT_ARGS}" \
-                "Args"    "${GIT_ARGUEMENTS:-none}" \
+                "Args"    "${GIT_ARGS:-none}" \
                 '===========================' ""
 #case "${caller_name}" in
 #           git) return 1;;
@@ -30,7 +30,7 @@ print_startup_info() { (
 #            sh) 
             printf "${FORMAT}" "$@" > t
 #           ;; esac
-); }
+)
 
 #    maybe_print_startup_info() { (
 #       caller_name=$(ps -p "$PPID" -o comm= 2>/dev/null)
