@@ -19,7 +19,7 @@
 
 #    sshCommand = "f() { sh git/shell/ssh_agent/ssh_command.sh \"$@\" >&2; }; f"
 
-    sshCommand = git/shell/ssh_agent/ssh_command.sh >&2
+    sshCommand = git/shell/ssh_agent/ssh_command.sh
 
 
 
