@@ -14,14 +14,33 @@ main() (
 
 # fix_args() { set -x; GIT_ARGS=""; for arg in "$@"; do val=$(printf '%s' "$1"   | sed "s/'/'\\\\''/g"); GIT_ARGS="${GIT_ARGS} '${val}'"; shift; done; set +x; }
 
-fix_args() {
-    GIT_ARGS=""
-    for arg in "$@"; do
-        val=$(printf '%s' "$arg" | sed "s/'/'\\\\''/g")
-        GIT_ARGS="${GIT_ARGS:+${GIT_ARGS} }'${val}'"
-    done
+#fix_args() {
+#    GIT_HOST=${1:-}
+#    [ "$#" -gt 0 ] && shift
+#    
+#    GIT_ARGS=""
+#    for arg in "$@"; do
+#        val=$(printf '%s' "$arg" | sed "s/'/'\\\\''/g")
+#        GIT_ARGS="${GIT_ARGS:+${GIT_ARGS} }'${val}'"
+#    done
+#}
+#
+#fix_args() {
+#    GIT_HOST=${1:-}
+#    [ "$#" -gt 0 ] && shift
+#
+#    GIT_ARGS=""
+#    for arg in "$@"; do
+#        # Escape backslashes first, then spaces
+#        val=$(printf '%s' "$arg" | sed 's/\\/\\\\/g; s/ /\\ /g')
+#        GIT_ARGS="${GIT_ARGS:+${GIT_ARGS} }${val}"
+#    done
+#}
+extract_args() {
+    GIT_HOST="${1:-}"
+    [ "$#" -gt 0 ] && shift
+    GIT_ARGS="$*"
 }
-
 
 
 maybe_print_startup_info() { 
@@ -160,7 +179,7 @@ GIT_HOSTS="gitlab github" set_known_host_options
 exec_ssh() { (
 set -x
 _git_ssh_env; unset GOAL PIDFILE EXTERNAL_AUTH_SOCK EXTERNAL_AGENT_PID HAS_SOCKET HAS_PIDFILE RUNNING KEYS_LOADED VALID_PID STALE_PID ORPHAN PID_SET PID_SOURCE GOAL_REACHED attempts
-  set_args; eval "set -- ${SSH_ARGS} ${GIT_ARGS}"
+  set_args; eval "set -- ${SSH_ARGS} ${GIT_HOST} ${GIT_ARGS}"
   # \"\$@\""
       SSH_AGENT_PID="$GIT_SSH_AGENT_PID" SSH_AUTH_SOCK="$GIT_SSH_AUTH_SOCK" \
    exec /usr/bin/ssh -F /dev/null "$@";
@@ -169,7 +188,7 @@ _git_ssh_env; unset GOAL PIDFILE EXTERNAL_AUTH_SOCK EXTERNAL_AGENT_PID HAS_SOCKE
 
 ## Get/Set Environment + PID
 _git_ssh_env
-fix_args "$@"
+extract_args "$@"
 maybe_print_startup_info "${GIT_ARGS}" || return 1
 ensure_active_agent || return 1
 
