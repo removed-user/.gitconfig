@@ -66,7 +66,8 @@ return 1; fi; fi
 ### Hardened SSH Options for Git
 #### Most should be standard ssh config; But!
 ##### Setting it here makes it work without a well configured host
-set_args() { SSH_ARGS="";
+set_args() { set +x
+SSH_ARGS="";
   # Escapes any ' as '\'' and wraps the entire option in single quotes
      opt() { val=$(printf '%s' "$1" | sed "s/'/'\\\\''/g"); SSH_ARGS="${SSH_ARGS} -o '${val}'"; }
      
@@ -156,6 +157,7 @@ opt Ciphers=chacha20-poly1305@openssh.com,aes256-gcm@openssh.com
 opt MACs=hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,umac-128-etm@openssh.com
 
 GIT_HOSTS="gitlab github" set_known_host_options
+set -x
 }
 
 
