@@ -9,16 +9,17 @@ main() (
    get_agent_dir() ( DASH_SOURCE=$(realpath -- "$0" 2>/dev/null || readlink -f -- "$0"); git -C "$(dirname -- "$DASH_SOURCE")" rev-parse --show-prefix | sed 's|/$||; /^$/s|^|.|' )
    AGENT_PREFIX_DIR="${GIT_CONFIG_DIR}"/"$(get_agent_dir)"
 
-set -x
    # Source common functions and set commone env
    . "${AGENT_PREFIX_DIR}/common.sh"; _git_ssh_env
 
 fix_args() {
+set -x
     GIT_ARGS=""
     for arg in "$@"; do
         val=$(printf '%s' "$arg" | sed "s/'/'\\\\''/g")
         GIT_ARGS="${GIT_ARGS} '${val}'"
     done
+set +x
 }
 
 maybe_print_startup_info() { 
@@ -55,7 +56,7 @@ else read -r GIT_SSH_AGENT_PID < "$PIDFILE"; fi; fi
 ### Hardened SSH Options for Git
 #### Most should be standard ssh config; But!
 ##### Setting it here makes it work without a well configured host
-set_args() { set +x
+set_args() {
 SSH_ARGS="";
   # Escapes any ' as '\'' and wraps the entire option in single quotes
      opt() { val=$(printf '%s' "$1" | sed "s/'/'\\\\''/g"); SSH_ARGS="${SSH_ARGS} -o '${val}'"; }
@@ -150,15 +151,17 @@ opt Ciphers=chacha20-poly1305@openssh.com,aes256-gcm@openssh.com
 opt MACs=hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,umac-128-etm@openssh.com
 
 GIT_HOSTS="gitlab github" set_known_host_options
-set -x
 }
 
 
-exec_ssh() { ( _git_ssh_env; unset GOAL PIDFILE EXTERNAL_AUTH_SOCK EXTERNAL_AGENT_PID HAS_SOCKET HAS_PIDFILE RUNNING KEYS_LOADED VALID_PID STALE_PID ORPHAN PID_SET PID_SOURCE GOAL_REACHED attempts
+exec_ssh() { (
+set -x
+_git_ssh_env; unset GOAL PIDFILE EXTERNAL_AUTH_SOCK EXTERNAL_AGENT_PID HAS_SOCKET HAS_PIDFILE RUNNING KEYS_LOADED VALID_PID STALE_PID ORPHAN PID_SET PID_SOURCE GOAL_REACHED attempts
   set_args; eval "set -- ${SSH_ARGS} ${GIT_ARGS}"
   # \"\$@\""
       SSH_AGENT_PID="$GIT_SSH_AGENT_PID" SSH_AUTH_SOCK="$GIT_SSH_AUTH_SOCK" \
    exec /usr/bin/ssh -F /dev/null "$@";
+   set -x
    ); }
 
 ## Get/Set Environment + PID
@@ -172,4 +175,3 @@ exec_ssh "$@"
 fi
 )
 main "$@"
-set +x
