@@ -57,18 +57,9 @@ set_args() {
            ## yes       : Refuses to connect to unknown or changed host keys
            ## accept-new: Allow new keys on new hosts
     set_known_host_options() { GIT_HOSTS="${GIT_HOSTS}" select_known_host_files; if [ -n "${KH_FILES}" ]; then opt "GlobalKnownHostsFile=${KH_FILES}"; opt "UserKnownHostsFile=${KH_FILES}"; opt StrictHostKeyChecking=yes; else opt StrictHostKeyChecking=accept-new; fi; };
-
-    set_verbosity() { 
-        SSH_VERBOSE="$(printf '%s' "${SSH_VERBOSE}" | wc -m)"
-        case "${SSH_VERBOSE}" in  0) opt LogLevel=INFO ;; 1|2|3) opt LogLevel=DEBUG"${SSH_VERBOSE}" ;; esac
-
-set_verbosity() {
-        case "${SSH_VERBOSE}" in 0) opt "LogLevel=INFO" ;; 1|v) opt "LogLevel=DEBUG1" ;; 2|vv) opt "LogLevel=DEBUG2" ;; 3|vvv) opt "LogLevel=DEBUG3" ;;
-        esac
-    }
+    set_verbosity() { case "${SSH_VERBOSE}" in 0) opt "LogLevel=INFO" ;; 1|v) opt "LogLevel=DEBUG1" ;; 2|vv) opt "LogLevel=DEBUG2" ;; 3|vvv) opt "LogLevel=DEBUG3" ;; esac; }
 
         
-      }
      # Why these options?
    ## UpdateHostKeys=no
    ### Prevents servers from silently adding/rotating keys in your `known_hosts`
