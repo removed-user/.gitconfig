@@ -12,6 +12,14 @@ main() (
    # Source common functions and set commone env
    . "${AGENT_PREFIX_DIR}/common.sh"; _git_ssh_env
 
+fix_args() {
+    GIT_ARGS=""
+    for arg in "$@"; do
+        val=$(printf '%s' "$arg" | sed "s/'/'\\\\''/g")
+        GIT_ARGS="${GIT_ARGS} '${val}'"
+    done
+}
+
 maybe_print_startup_info() { 
     COMMAND_ARGS="$*"
     PARENT_COMM=$(ps -p "$PPID" -o comm= 2>/dev/null)
