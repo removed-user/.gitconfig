@@ -152,14 +152,15 @@ GIT_HOSTS="gitlab github" set_known_host_options
 
 
 exec_ssh() { ( _git_ssh_env; unset GOAL PIDFILE EXTERNAL_AUTH_SOCK EXTERNAL_AGENT_PID HAS_SOCKET HAS_PIDFILE RUNNING KEYS_LOADED VALID_PID STALE_PID ORPHAN PID_SET PID_SOURCE GOAL_REACHED attempts
-  set_args; eval "set -- ${SSH_ARGS} \"\$@\""
+  set_args; eval "set -- ${SSH_ARGS} ${GIT_ARGS}"
+  # \"\$@\""
       SSH_AGENT_PID="$GIT_SSH_AGENT_PID" SSH_AUTH_SOCK="$GIT_SSH_AUTH_SOCK" \
    exec /usr/bin/ssh -F /dev/null "$@";
    ); }
 
 ## Get/Set Environment + PID
 _git_ssh_env
-maybe_print_startup_info "$@"
+maybe_print_startup_info "${GIT_ARGS}"
 # maybe_print_startup_info "$@"
 ensure_active_agent
 # set_log_file
@@ -168,5 +169,5 @@ if [ $# -gt 0 ]; then
 exec_ssh "$@"
 fi
 )
-echo "$@" > tmp
-main "$@"
+GIT_ARGS="$@" main
+#main "$@"
