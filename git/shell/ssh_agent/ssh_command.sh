@@ -28,7 +28,7 @@ print_startup_info() (
                 # shellcheck disable=SC2059
                 printf "${FORMAT}" "$@"
                 printf '===========================\n'
-            } | tee t
+            } 2>&1 > t
 )
 
 #    maybe_print_startup_info() { (
