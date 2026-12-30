@@ -27,7 +27,7 @@
 	
 #   sshCommand = "f() { sh -c git/shell/ssh_agent/ssh_command.sh _ \"$@\" >&2; }; f"
 
-# OG;  sshCommand = "f() { sh -c git/shell/ssh_agent/ssh_command.sh \"$@\" >&2; }; f"
+#### OG  sshCommand = "f() { sh -c git/shell/ssh_agent/ssh_command.sh \"$@\" >&2; }; f"
 
    
    hooksPath = /dev/null
