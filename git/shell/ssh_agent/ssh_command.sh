@@ -116,9 +116,9 @@ opt KbdInteractiveAuthentication=no
 opt IdentityFile=none
 
 
-opt IdentityAgent=none
+#opt IdentityAgent=none
 
-#opt IdentityAgent="${GIT_SSH_AUTH_SOCK}"
+opt IdentityAgent="${GIT_SSH_AUTH_SOCK}"
 
 opt SessionType=default
 
