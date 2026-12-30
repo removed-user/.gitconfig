@@ -88,9 +88,15 @@ set_verbosity
    ## SecurityKeyProvider=internal
    ### SecurityKeyProvider == SSH_SK_PROVIDER; So, It should always be "internal" for resident keys, if ssh-sk-helper has built-in libfido support
 
-opt User=git
 # Breaks tapping a yubikey even when keys are loaded
 opt BatchMode=no
+
+#opt IdentityAgent=none
+opt IdentityAgent="${GIT_SSH_AUTH_SOCK}"
+
+
+
+opt User=git
 opt UpdateHostKeys=no
 opt AddKeysToAgent=no
 opt Compression=yes
@@ -115,11 +121,6 @@ opt GSSAPIDelegateCredentials=no
 opt KbdInteractiveAuthentication=no
 
 opt IdentityFile=none
-
-
-#opt IdentityAgent=none
-opt IdentityAgent="${GIT_SSH_AUTH_SOCK}"
-
 opt SessionType=default
 
 opt ControlMaster=no
