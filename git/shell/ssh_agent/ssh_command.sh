@@ -67,7 +67,7 @@ set_ssh_args() {
            ## yes       : Refuses to connect to unknown or changed host keys
            ## accept-new: Allow new keys on new hosts
     set_known_host_options() { GIT_HOSTS="${GIT_HOSTS}" select_known_host_files; if [ -n "${KH_FILES}" ]; then opt "GlobalKnownHostsFile=${KH_FILES}"; opt "UserKnownHostsFile=${KH_FILES}"; opt StrictHostKeyChecking=yes; else opt StrictHostKeyChecking=accept-new; fi; };
-    set_verbosity() { case "${SSH_VERBOSE}" in 0) opt "LogLevel=INFO" ;; 1|v) opt "LogLevel=DEBUG1" ;; 2|vv) opt "LogLevel=DEBUG2" ;; 3|vvv) opt "LogLevel=DEBUG3" ;; esac; }
+    set_verbosity() { case "${SSH_VERBOSE}" in 0) opt "LogLevel=INFO" ;; 1|v) opt "LogLevel=DEBUG1" ;; 2|vv) opt "LogLevel=DEBUG2" ;; 3|vvv) opt "LogLevel=DEBUG3" ;; *) opt "LogLevel=INFO" ;; esac; }
 
         
      # Why these options?
@@ -147,12 +147,16 @@ set_ssh_args() {
     opt KexAlgorithms=mlkem768x25519-sha256,sntrup761x25519-sha512
     opt Ciphers=chacha20-poly1305@openssh.com,aes256-gcm@openssh.com
     opt MACs=hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,umac-128-etm@openssh.com
+
+
   }
   
 GIT_HOSTS="gitlab github"
 set_known_host_options
 set_verbosity
 set_static_opts
+    # extracts the longest prefix consisting only of spaces, and ${var#...} strips that exact prefix from the front of var
+    SSH_ARGS="${SSH_ARGS#"${SSH_ARGS%%[! ]*}"}"
 }
 
 
