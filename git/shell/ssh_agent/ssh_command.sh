@@ -12,17 +12,17 @@ main() (
    # Source common functions and set commone env
    . "${AGENT_PREFIX_DIR}/common.sh"; _git_ssh_env
 
+# fix_args() { set -x; GIT_ARGS=""; for arg in "$@"; do val=$(printf '%s' "$1"   | sed "s/'/'\\\\''/g"); GIT_ARGS="${GIT_ARGS} '${val}'"; shift; done; set +x; }
+
 fix_args() {
-set -x
     GIT_ARGS=""
     for arg in "$@"; do
-      #  val=$(printf '%s' "$arg" | sed "s/'/'\\\\''/g")
-        val=$(printf '%s' "$1"   | sed "s/'/'\\\\''/g")
-        GIT_ARGS="${GIT_ARGS} '${val}'"
-        shift 
+        val=$(printf '%s' "$arg" | sed "s/'/'\\\\''/g")
+        GIT_ARGS="${GIT_ARGS:+${GIT_ARGS} }'${val}'"
     done
-set +x
 }
+
+
 
 maybe_print_startup_info() { 
 #   GIT_ARGS="$*"
