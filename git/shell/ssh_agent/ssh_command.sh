@@ -156,13 +156,13 @@ set_static_opts
 #   exec /usr/bin/ssh -F /dev/null "$@";
 #   ); }
 
-# shellcheck disable=SC2120
+# shellcheck disable=SC2120,SC2086
 exec_ssh() { (
   _git_ssh_env; unset GOAL PIDFILE EXTERNAL_AUTH_SOCK EXTERNAL_AGENT_PID HAS_SOCKET HAS_PIDFILE RUNNING KEYS_LOADED VALID_PID STALE_PID ORPHAN PID_SET PID_SOURCE GOAL_REACHED attempts
   set_args
   eval "set -- ${SSH_ARGS}"
   SSH_AGENT_PID="$GIT_SSH_AGENT_PID" SSH_AUTH_SOCK="$GIT_SSH_AUTH_SOCK" \
-    exec /usr/bin/ssh -F /dev/null "$@" "${GIT_HOST}" ${GIT_ARGS}
+    exec /usr/bin/ssh -F /dev/null "$@" "${GIT_HOST}" "${GIT_CMD} ${GIT_REPO}" ${GIT_ARGS}
 ); }
 
 
@@ -171,10 +171,14 @@ exec_ssh() { (
 ## Get/Set Environment + PID
 _git_ssh_env
 
-GIT_HOST="${1:-}"
-GIT_ARGS="${*#"$1"}"        # Removes $1 from the front of $*
-GIT_ARGS="${GIT_ARGS# }"   # Trims the leading space left behind
+#GIT_HOST="${1:-}"
+#GIT_ARGS="${*#"$1"}"        # Removes $1 from the front of $*
+#GIT_ARGS="${GIT_ARGS# }"   # Trims the leading space left behind
 
+GIT_HOST="${1:-}"; [ "$#" -gt 0 ] && shift
+GIT_CMD="${1:-}";  [ "$#" -gt 0 ] && shift
+GIT_REPO="${1:-}"; [ "$#" -gt 0 ] && shift
+GIT_ARGS="$*"
 
 maybe_print_startup_info "${GIT_ARGS}" || return 1
 ensure_active_agent || return 1
