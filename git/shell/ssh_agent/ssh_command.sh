@@ -53,7 +53,7 @@ set_args() {
      
       # Creates an array of all available "Known hosts files" 
      select_known_host_files() { files=""; for host in ${GIT_HOSTS}; do if [ -r "${HOME}/.ssh/known_hosts_dir/known_hosts-${host}" ]; then files="${files:+${files} }${HOME}/.ssh/known_hosts_dir/known_hosts-${host}"; fi; done; KH_FILES="${files}"; }; 
-    # Sets `GlobalKnownHostsFile` + `UserKnownHostsFile` to that array
+     # Sets `GlobalKnownHostsFile` + `UserKnownHostsFile` to that array
        ## Sets StrictHostKeyChecking to yes, or accept-new
            ## yes       : Refuses to connect to unknown or changed host keys
            ## accept-new: Allow new keys on new hosts
@@ -62,13 +62,8 @@ set_args() {
     set_verbosity() { 
         SSH_VERBOSE="$(printf '%s' "${SSH_VERBOSE}" | wc -m)"
         case "${SSH_VERBOSE}" in  0) opt LogLevel=INFO ;; 1|2|3) opt LogLevel=DEBUG"${SSH_VERBOSE}" ;; esac
-     }
-
-GIT_HOSTS="gitlab github"
-set_known_host_options
-set_verbosity
-
-# Why these options?
+     
+     # Why these options?
    ## UpdateHostKeys=no
    ### Prevents servers from silently adding/rotating keys in your `known_hosts`
    ## AddKeysToAgent=no
@@ -76,78 +71,81 @@ set_verbosity
    ## SecurityKeyProvider=internal
    ### SecurityKeyProvider == SSH_SK_PROVIDER; So, It should always be "internal" for resident keys, if ssh-sk-helper has built-in libfido support
 
-# Breaks tapping a yubikey even when keys are loaded
-opt BatchMode=no
-
-#opt IdentityAgent=none
-opt IdentityAgent="${GIT_SSH_AUTH_SOCK}"
-
-
-
-opt User=git
-opt UpdateHostKeys=no
-opt AddKeysToAgent=no
-opt Compression=yes
-
-opt Tunnel=no
-opt StdinNull=no
-opt RequestTTY=no
-opt ForwardX11=no
-opt ForwardAgent=no
-
-opt EscapeChar=none
-opt RemoteCommand=none
-
-opt LocalCommand=none
-opt PermitLocalCommand=no
-
-opt ClearAllForwardings=yes
-opt GSSAPIAuthentication=no
-opt PasswordAuthentication=no
-opt EnableEscapeCommandline=no
-opt GSSAPIDelegateCredentials=no
-opt KbdInteractiveAuthentication=no
-
-opt IdentityFile=none
-opt SessionType=default
-
-opt ControlMaster=no
-opt ControlPath=none
-opt ControlPersist=no
-
-opt ForkAfterAuthentication=no
-opt HostbasedAuthentication=no
-opt NoHostAuthenticationForLocalhost=no
-
-opt ProxyJump=none
-opt ProxyCommand=none
-
-opt KnownHostsCommand=none
-opt PubkeyAuthentication=yes
-opt PreferredAuthentications=publickey
-opt CanonicalizeHostname=no
-
-opt VerifyHostKeyDNS=no
-opt VisualHostKey=no
-
-opt PermitRemoteOpen=none
-opt GatewayPorts=no
-
-opt ForwardX11Timeout=1
-opt ForwardX11Trusted=no
-opt ExitOnForwardFailure=yes
-
-opt XAuthLocation=none
-opt NumberOfPasswordPrompts=0
-opt ProxyUseFdpass=no
-opt StreamLocalBindUnlink=no
-
-opt PKCS11Provider=none
-opt SecurityKeyProvider=internal
-
-opt KexAlgorithms=mlkem768x25519-sha256,sntrup761x25519-sha512
-opt Ciphers=chacha20-poly1305@openssh.com,aes256-gcm@openssh.com
-opt MACs=hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,umac-128-etm@openssh.com
+    static_opts() {
+    # Breaks tapping a yubikey even when keys are loaded
+    opt BatchMode=no
+    #opt IdentityAgent=none
+    opt IdentityAgent="${GIT_SSH_AUTH_SOCK}"
+    
+    opt User=git
+    opt UpdateHostKeys=no
+    opt AddKeysToAgent=no
+    opt Compression=yes
+    
+    opt Tunnel=no
+    opt StdinNull=no
+    opt RequestTTY=no
+    opt ForwardX11=no
+    opt ForwardAgent=no
+    opt EscapeChar=none
+    opt RemoteCommand=none
+    
+    opt LocalCommand=none
+    opt PermitLocalCommand=no
+    
+    opt ClearAllForwardings=yes
+    opt GSSAPIAuthentication=no
+    opt PasswordAuthentication=no
+    opt EnableEscapeCommandline=no
+    opt GSSAPIDelegateCredentials=no
+    opt KbdInteractiveAuthentication=no
+    
+    opt IdentityFile=none
+    opt SessionType=default
+    
+    opt ControlMaster=no
+    opt ControlPath=none
+    opt ControlPersist=no
+    
+    opt ForkAfterAuthentication=no
+    opt HostbasedAuthentication=no
+    opt NoHostAuthenticationForLocalhost=no
+    
+    opt ProxyJump=none
+    opt ProxyCommand=none
+    
+    opt KnownHostsCommand=none
+    opt PubkeyAuthentication=yes
+    opt PreferredAuthentications=publickey
+    opt CanonicalizeHostname=no
+    
+    opt VerifyHostKeyDNS=no
+    opt VisualHostKey=no
+    
+    opt PermitRemoteOpen=none
+    opt GatewayPorts=no
+    
+    opt ForwardX11Timeout=1
+    opt ForwardX11Trusted=no
+    opt ExitOnForwardFailure=yes
+    
+    opt XAuthLocation=none
+    opt NumberOfPasswordPrompts=0
+    opt ProxyUseFdpass=no
+    opt StreamLocalBindUnlink=no
+    
+    opt PKCS11Provider=none
+    opt SecurityKeyProvider=internal
+    
+    opt KexAlgorithms=mlkem768x25519-sha256,sntrup761x25519-sha512
+    opt Ciphers=chacha20-poly1305@openssh.com,aes256-gcm@openssh.com
+    opt MACs=hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,umac-128-etm@openssh.com
+  }
+  
+GIT_HOSTS="gitlab github"
+set_known_host_options
+set_verbosity
+static_opts
 }
 
 
