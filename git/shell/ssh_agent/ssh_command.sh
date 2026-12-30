@@ -62,7 +62,7 @@ set_args() {
     set_verbosity() { 
         SSH_VERBOSE="$(printf '%s' "${SSH_VERBOSE}" | wc -m)"
         case "${SSH_VERBOSE}" in  0) opt LogLevel=INFO ;; 1|2|3) opt LogLevel=DEBUG"${SSH_VERBOSE}" ;; esac
-     
+      }
      # Why these options?
    ## UpdateHostKeys=no
    ### Prevents servers from silently adding/rotating keys in your `known_hosts`
