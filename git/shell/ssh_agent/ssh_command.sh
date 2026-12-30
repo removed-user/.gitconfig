@@ -10,21 +10,9 @@ main() (
    AGENT_PREFIX_DIR="${GIT_CONFIG_DIR}"/"$(get_agent_dir)"
 
    # Source common functions and set commone env
-   . "${AGENT_PREFIX_DIR}/common.sh"; _git_ssh_env
+   . "${AGENT_PREFIX_DIR}/common.sh"
+   _git_ssh_env
 
-# fix_args() { set -x; GIT_ARGS=""; for arg in "$@"; do val=$(printf '%s' "$1"   | sed "s/'/'\\\\''/g"); GIT_ARGS="${GIT_ARGS} '${val}'"; shift; done; set +x; }
-
-#fix_args() {
-#    GIT_HOST=${1:-}
-#    [ "$#" -gt 0 ] && shift
-#    
-#    GIT_ARGS=""
-#    for arg in "$@"; do
-#        val=$(printf '%s' "$arg" | sed "s/'/'\\\\''/g")
-#        GIT_ARGS="${GIT_ARGS:+${GIT_ARGS} }'${val}'"
-#    done
-#}
-#
 #fix_args() {
 #    GIT_HOST=${1:-}
 #    [ "$#" -gt 0 ] && shift
@@ -36,12 +24,12 @@ main() (
 #        GIT_ARGS="${GIT_ARGS:+${GIT_ARGS} }${val}"
 #    done
 #}
+
 extract_args() {
     GIT_HOST="${1:-}"
     [ "$#" -gt 0 ] && shift
     GIT_ARGS="$*"
 }
-
 
 maybe_print_startup_info() { 
 #   GIT_ARGS="$*"
@@ -91,6 +79,15 @@ SSH_ARGS="";
            ## accept-new: Allow new keys on new hosts
     set_known_host_options() { GIT_HOSTS="${GIT_HOSTS}" select_known_host_files; if [ -n "${KH_FILES}" ]; then opt "GlobalKnownHostsFile=${KH_FILES}"; opt "UserKnownHostsFile=${KH_FILES}"; opt StrictHostKeyChecking=yes; else opt StrictHostKeyChecking=accept-new; fi; };
 
+    set_verbosity() { 
+        SSH_VERBOSE="${SSH_VERBOSE:-$(printf "${SSH_VERBOSE}" | wc -m)}"
+        case "${SSH_VERBOSE}" in  0) opt LogLevel=INFO ;; 1|2|3) opt LogLevel=DEBUG"${SSH_VERBOSE}" ;; esac
+     }
+
+GIT_HOSTS="gitlab github"
+set_known_host_options
+set_verbosity
+
 # Why these options?
    ## UpdateHostKeys=no
    ### Prevents servers from silently adding/rotating keys in your `known_hosts`
@@ -98,14 +95,6 @@ SSH_ARGS="";
    ### Prevents SSH from automatically adding unencrypted disk keys into your agent. 
    ## SecurityKeyProvider=internal
    ### SecurityKeyProvider == SSH_SK_PROVIDER; So, It should always be "internal" for resident keys, if ssh-sk-helper has built-in libfido support
-
-
-set_verbosity() {
-SSH_VERBOSE="${SSH_VERBOSE:-$(printf "${SSH_VERBOSE}" | wc -m)}"
-case "${SSH_VERBOSE}" in
-0) opt LogLevel=INFO ;;
-1|2|3) opt LogLevel=DEBUG"${SSH_VERBOSE}" ;; esac
-}
 
 opt User=git
 # Breaks tapping a yubikey even when keys are loaded
@@ -137,7 +126,6 @@ opt IdentityFile=none
 
 
 #opt IdentityAgent=none
-
 opt IdentityAgent="${GIT_SSH_AUTH_SOCK}"
 
 opt SessionType=default
@@ -179,10 +167,6 @@ opt SecurityKeyProvider=internal
 opt KexAlgorithms=mlkem768x25519-sha256,sntrup761x25519-sha512
 opt Ciphers=chacha20-poly1305@openssh.com,aes256-gcm@openssh.com
 opt MACs=hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,umac-128-etm@openssh.com
-
-GIT_HOSTS="gitlab github"
-set_known_host_options
-set_verbosity
 }
 
 
