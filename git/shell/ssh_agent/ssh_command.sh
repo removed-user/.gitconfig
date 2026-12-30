@@ -13,10 +13,16 @@ main() (
 # shellcheck disable=SC1091
    . "${AGENT_PREFIX_DIR}/common.sh"
    _git_ssh_env
+   
+ensure_active_agent() {
+      if [ -z "$GIT_SSH_AGENT_PID" ]; then if [ -r "$PIDFILE" ]; then 
+      read -r GIT_SSH_AGENT_PID < "$PIDFILE"
+      else  err 'No Pidfile'; msg 'git key-service'; return 1; fi; fi
+   }
 
 maybe_print_startup_info() { 
-    PARENT_COMM=$(ps -p "$PPID" -o comm= 2>/dev/null)
-print_info() { (
+      PARENT_COMM=$(ps -p "$PPID" -o comm= 2>/dev/null)
+      print_info() { (
             PARENT_ARGS=$(ps -p "$PPID" -o args= 2>/dev/null)
             ARGS="${GIT_HOST} ${GIT_CMD} ${GIT_REPO} ${GIT_ARGS}"
             set -- \
@@ -35,12 +41,6 @@ print_info() { (
               *) TITLE='UNEXPECTED CALLER' print_info 2>&1 | tee ssh_command.log; return 1
               ;; esac
         }
-
-   ensure_active_agent() {
-      if [ -z "$GIT_SSH_AGENT_PID" ]; then if [ -r "$PIDFILE" ]; then 
-      read -r GIT_SSH_AGENT_PID < "$PIDFILE"
-      else  err 'No Pidfile'; msg 'git key-service'; return 1; fi; fi
-   }
    
 ### Hardened SSH Options for Git
 #### Most should be standard ssh config; But!
