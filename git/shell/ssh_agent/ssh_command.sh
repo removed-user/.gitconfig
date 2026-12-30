@@ -70,7 +70,7 @@ set_args() {
    ## SecurityKeyProvider=internal
    ### SecurityKeyProvider == SSH_SK_PROVIDER; So, It should always be "internal" for resident keys, if ssh-sk-helper has built-in libfido support
 
-    static_opts() {
+    set_static_opts() {
     # Breaks tapping a yubikey even when keys are loaded
     opt BatchMode=no
     #opt IdentityAgent=none
@@ -144,7 +144,7 @@ set_args() {
 GIT_HOSTS="gitlab github"
 set_known_host_options
 set_verbosity
-static_opts
+set_static_opts
 }
 
 
@@ -160,8 +160,9 @@ _git_ssh_env; unset GOAL PIDFILE EXTERNAL_AUTH_SOCK EXTERNAL_AGENT_PID HAS_SOCKE
 _git_ssh_env
 
 GIT_HOST="${1:-}"
-[ "$#" -gt 0 ] && shift
-GIT_ARGS="$*"
+GIT_ARGS="${*#"$1"}"        # Removes $1 from the front of $*
+GIT_ARGS="${GIT_ARGS# }"   # Trims the leading space left behind
+
 
 maybe_print_startup_info "${GIT_ARGS}" || return 1
 ensure_active_agent || return 1
