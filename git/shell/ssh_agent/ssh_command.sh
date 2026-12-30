@@ -45,21 +45,6 @@ msg 'git key-service'
 ######
 return 1; fi; fi
    }
-
-set_log_file() {
-#Disabled:  Makes git freeze 
-## Would have to parse the log and pass specific portions of it back to git. 
-## Probably never going to write that logic.
-FOR_USER="${USER}"
-if [ ! -d "/var/log/git/ssh" ]; then ( sudo mkdir -p "/var/log/git/ssh"; sudo chown -R "${FOR_USER}":users "/var/log/git/ssh") ; fi; 
-n=1
-while [ -e "/var/log/git/ssh/ssh_debug_${n}.log" ]; do
-    n=$((n + 1))
-done
-OPT_LOG_LEVEL='opt LogLevel=DEBUG3'
-LOG_FILE="/tmp/ssh_debug_${n}.log"
-SET_LOG_FILE='-E '"${LOG_FILE}"
-}
    
 ### Hardened SSH Options for Git
 #### Most should be standard ssh config; But!
@@ -153,10 +138,6 @@ opt KexAlgorithms=mlkem768x25519-sha256,sntrup761x25519-sha512
 opt Ciphers=chacha20-poly1305@openssh.com,aes256-gcm@openssh.com
 opt MACs=hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,umac-128-etm@openssh.com
 
-
-
-"${OPT_LOG_LEVEL}"
-
 GIT_HOSTS="gitlab github" set_known_host_options
 }
 
@@ -164,10 +145,10 @@ GIT_HOSTS="gitlab github" set_known_host_options
 exec_ssh() { ( _git_ssh_env; unset GOAL PIDFILE EXTERNAL_AUTH_SOCK EXTERNAL_AGENT_PID HAS_SOCKET HAS_PIDFILE RUNNING KEYS_LOADED VALID_PID STALE_PID ORPHAN PID_SET PID_SOURCE GOAL_REACHED attempts
   set_args; eval "set -- ${SSH_ARGS} \"\$@\""
       SSH_AGENT_PID="$GIT_SSH_AGENT_PID" SSH_AUTH_SOCK="$GIT_SSH_AUTH_SOCK" \
-   exec /usr/bin/ssh -F /dev/null "${SET_LOG_FILE}" "$@";
+   exec /usr/bin/ssh -F /dev/null "$@";
    ); }
 
- ## Get/Set Environment + PID
+## Get/Set Environment + PID
 _git_ssh_env
 maybe_print_startup_info "$@"
 ensure_active_agent
