@@ -18,7 +18,7 @@ maybe_print_startup_info() {
     PARENT_COMM=$(ps -p "$PPID" -o comm= 2>/dev/null)
 print_info() { (
             PARENT_ARGS=$(ps -p "$PPID" -o args= 2>/dev/null)
-            ARGS="${GIT_HOST} ${GIT_ARGS}"
+            ARGS="${GIT_HOST} ${GIT_CMD} ${GIT_REPO} ${GIT_ARGS}"
             set -- \
                 "=== ${TITLE} ===" "" \
                 "Script"  "${0##*/} (PID: $$)" \
