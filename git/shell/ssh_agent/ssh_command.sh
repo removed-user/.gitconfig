@@ -81,7 +81,8 @@ SSH_ARGS="";
 
 
 opt User=git
-opt BatchMode=yes
+# Breaks tapping a yubikey even when keys are loaded
+opt BatchMode=no
 opt UpdateHostKeys=no
 opt AddKeysToAgent=no
 opt Compression=yes
