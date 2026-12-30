@@ -8,24 +8,44 @@
 main() (
    get_agent_dir() ( DASH_SOURCE=$(realpath -- "$0" 2>/dev/null || readlink -f -- "$0"); git -C "$(dirname -- "$DASH_SOURCE")" rev-parse --show-prefix | sed 's|/$||; /^$/s|^|.|' )
    AGENT_PREFIX_DIR="${GIT_CONFIG_DIR}"/"$(get_agent_dir)"
-   . "${AGENT_PREFIX_DIR}/common.sh"
-_git_ssh_env
 
-   maybe_print_startup_info() { (
-       caller_name=$(ps -p "$PPID" -o comm= 2>/dev/null)
-       caller_args=$(ps -p "$PPID" -o args= 2>/dev/null)
-       #case "${CALLER}" in
-       case "${caller_name}" in
-           git) ;;
-             *)
-           printf '=== SSH Wrapper Startup ===\n' >&2
-           printf '  Script : %s (PID: %s)\n' "${0##*/}" "$$" >&2
-           printf '  Caller : %s (PPID: %s)\n' "${caller_name:-unknown}" "$PPID" >&2
-           printf '  Command: %s\n' "${caller_args:-unknown}" >&2
-           printf '  Args   : %s\n' "${*:-none}" >&2
-           printf '===========================\n' >&2 ;;
-        esac
-         ); }
+   # Source common functions and set commone env
+   . "${AGENT_PREFIX_DIR}/common.sh"; _git_ssh_env
+
+print_startup_info() (
+    ORIG_ARGS="$*"
+    PARENT_COMM=$(ps -p "$PPID" -o comm= 2>/dev/null)
+    PARENT_ARGS=$(ps -p "$PPID" -o args= 2>/dev/null)
+            FORMAT='  %-7s: %s\n'
+            set -- \
+                "Script"  "${0##*/} (PID: $$)" \
+                "Caller"  "${PARENT_COMM} (PPID: $PPID)" \
+                "Command" "${PARENT_ARGS}" \
+                "Args"    "${ORIG_ARGS:-none}"
+
+            {
+                printf '=== SSH Wrapper Startup ===\n'
+                # shellcheck disable=SC2059
+                printf "${FORMAT}" "$@"
+                printf '===========================\n'
+            } | tee t
+)
+
+#    maybe_print_startup_info() { (
+#       caller_name=$(ps -p "$PPID" -o comm= 2>/dev/null)
+#       caller_args=$(ps -p "$PPID" -o args= 2>/dev/null)
+       ##case "${CALLER}" in
+ #      case "${caller_name}" in
+#           git) ;;
+#             *)
+#           printf '=== SSH Wrapper Startup ===\n' >&2
+#           printf '  Script : %s (PID: %s)\n' "${0##*/}" "$$" >&2
+#           printf '  Caller : %s (PPID: %s)\n' "${caller_name:-unknown}" "$PPID" >&2
+#           printf '  Command: %s\n' "${caller_args:-unknown}" >&2
+#           printf '  Args   : %s\n' "${*:-none}" >&2
+#           printf '===========================\n' >&2 ;;
+#        esac
+#         ); }
 
    ensure_active_agent() {
 #      [ -z "$GIT_SSH_AGENT_PID" ] && if [ -r "$PIDFILE" ]; then
@@ -150,7 +170,8 @@ exec_ssh() { ( _git_ssh_env; unset GOAL PIDFILE EXTERNAL_AUTH_SOCK EXTERNAL_AGEN
 
 ## Get/Set Environment + PID
 _git_ssh_env
-maybe_print_startup_info "$@"
+print_startup_info "$@"
+# maybe_print_startup_info "$@"
 ensure_active_agent
 # set_log_file
 
