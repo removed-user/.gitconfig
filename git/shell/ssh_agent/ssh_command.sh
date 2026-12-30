@@ -114,7 +114,11 @@ opt GSSAPIDelegateCredentials=no
 opt KbdInteractiveAuthentication=no
 
 opt IdentityFile=none
-opt IdentityAgent="${GIT_SSH_AUTH_SOCK}"
+
+
+opt IdentityAgent=none
+
+#opt IdentityAgent="${GIT_SSH_AUTH_SOCK}"
 
 opt SessionType=default
 
