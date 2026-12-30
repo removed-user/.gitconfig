@@ -12,15 +12,12 @@ main() (
    # Source common functions and set commone env
    . "${AGENT_PREFIX_DIR}/common.sh"; _git_ssh_env
 
-print_startup_info() { 
+maybe_print_startup_info() { 
+    COMMAND_ARGS="$*"
     PARENT_COMM=$(ps -p "$PPID" -o comm= 2>/dev/null)
-case "${PARENT_COMM}" in
-         git) GIT_ARGS="$*" ;;
-           *) (
-           COMMAND_ARGS="${GIT_ARGS}"
-           PARENT_ARGS=$(ps -p "$PPID" -o args= 2>/dev/null)
-            FORMAT='  %-7s: %s\n'
-            set -- \
+
+print_info() ( PARENT_ARGS=$(ps -p "$PPID" -o args= 2>/dev/null)
+            FORMAT='  %-7s: %s\n';  set -- \
                 '=== Unexpected Caller ===' "" \
                 "Script"  "${0##*/} (PID: $$)" \
                 "Caller"  "${PARENT_COMM} (PPID: $PPID)" \
@@ -28,6 +25,10 @@ case "${PARENT_COMM}" in
                 "Args"    "${COMMAND_ARGS:-none}" \
                 '===========================' ""
                  printf "${FORMAT}" "$@" > t; return 1; )
+    
+case "${PARENT_COMM}" in
+         git) ;;
+           *) print_info
                  ;; esac
  }
 
@@ -170,7 +171,7 @@ exec_ssh() { ( _git_ssh_env; unset GOAL PIDFILE EXTERNAL_AUTH_SOCK EXTERNAL_AGEN
 
 ## Get/Set Environment + PID
 _git_ssh_env
-print_startup_info "$@"
+maybe_print_startup_info "$@"
 # maybe_print_startup_info "$@"
 ensure_active_agent
 # set_log_file
