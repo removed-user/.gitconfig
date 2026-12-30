@@ -36,22 +36,6 @@ case "${PARENT_COMM}" in
                  ;; esac
  }
 
-#    maybe_print_startup_info() { (
-#       caller_name=$(ps -p "$PPID" -o comm= 2>/dev/null)
-#       caller_args=$(ps -p "$PPID" -o args= 2>/dev/null)
-       ##case "${CALLER}" in
- #      case "${caller_name}" in
-#           git) ;;
-#             *)
-#           printf '=== SSH Wrapper Startup ===\n' >&2
-#           printf '  Script : %s (PID: %s)\n' "${0##*/}" "$$" >&2
-#           printf '  Caller : %s (PPID: %s)\n' "${caller_name:-unknown}" "$PPID" >&2
-#           printf '  Command: %s\n' "${caller_args:-unknown}" >&2
-#           printf '  Args   : %s\n' "${*:-none}" >&2
-#           printf '===========================\n' >&2 ;;
-#        esac
-#         ); }
-
    ensure_active_agent() {
 #      [ -z "$GIT_SSH_AGENT_PID" ] && if [ -r "$PIDFILE" ]; then
 #      read -r GIT_SSH_AGENT_PID < "$PIDFILE"; else 
@@ -101,7 +85,6 @@ opt UpdateHostKeys=no
 opt AddKeysToAgent=no
 opt Compression=yes
 
-
 opt Tunnel=no
 opt StdinNull=no
 opt RequestTTY=no
@@ -113,6 +96,7 @@ opt RemoteCommand=none
 
 opt LocalCommand=none
 opt PermitLocalCommand=no
+
 opt ClearAllForwardings=yes
 opt GSSAPIAuthentication=no
 opt PasswordAuthentication=no
