@@ -21,7 +21,7 @@ fix_args() {
 }
 
 maybe_print_startup_info() { 
-    COMMAND_ARGS="$*"
+#   GIT_ARGS="$*"
     PARENT_COMM=$(ps -p "$PPID" -o comm= 2>/dev/null)
 
 print_info() ( PARENT_ARGS=$(ps -p "$PPID" -o args= 2>/dev/null)
@@ -30,14 +30,13 @@ print_info() ( PARENT_ARGS=$(ps -p "$PPID" -o args= 2>/dev/null)
                 "Script"  "${0##*/} (PID: $$)" \
                 "Caller"  "${PARENT_COMM} (PPID: $PPID)" \
                 "Command" "${PARENT_ARGS}" \
-                "Args"    "${COMMAND_ARGS:-none}" \
+                "Args"    "${GIT_ARGS:-none}" \
                 '===========================' ""
                  printf "${FORMAT}" "$@" )
     
 case "${PARENT_COMM}" in
          git) 
          #if [ "${0##*/}" != "ssh_command.sh" ]; then TITLE='GIT STARTUP INFO'; print_info > ssh_command.log; fi
-         GIT_ARGS="${COMMAND_ARGS}"
          TITLE='GIT STARTUP INFO' print_info > ssh_command.log
          ;;
            *) TITLE='UNEXPECTED CALLER' print_info 2>&1 | tee ssh_command.log; return 1
@@ -168,7 +167,7 @@ exec_ssh() { ( _git_ssh_env; unset GOAL PIDFILE EXTERNAL_AUTH_SOCK EXTERNAL_AGEN
 
 ## Get/Set Environment + PID
 _git_ssh_env
-fix_args
+fix_args "$@"
 maybe_print_startup_info "${GIT_ARGS}"
 ensure_active_agent
 # set_log_file
