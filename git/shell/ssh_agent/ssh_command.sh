@@ -72,7 +72,7 @@ set_args() {
     set_known_host_options() { GIT_HOSTS="${GIT_HOSTS}" select_known_host_files; if [ -n "${KH_FILES}" ]; then opt "GlobalKnownHostsFile=${KH_FILES}"; opt "UserKnownHostsFile=${KH_FILES}"; opt StrictHostKeyChecking=yes; else opt StrictHostKeyChecking=accept-new; fi; };
 
     set_verbosity() { 
-        SSH_VERBOSE="${SSH_VERBOSE:-$(printf '%s' "${SSH_VERBOSE}" | wc -m)}"
+        SSH_VERBOSE="$(printf '%s' "${SSH_VERBOSE}" | wc -m)"
         case "${SSH_VERBOSE}" in  0) opt LogLevel=INFO ;; 1|2|3) opt LogLevel=DEBUG"${SSH_VERBOSE}" ;; esac
      }
 
