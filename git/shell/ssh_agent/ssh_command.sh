@@ -46,21 +46,19 @@ print_info() ( PARENT_ARGS=$(ps -p "$PPID" -o args= 2>/dev/null)
                 '===========================' ""
                  printf "${FORMAT}" "$@" )
     
-case "${PARENT_COMM}" in
-         git) 
-         #if [ "${0##*/}" != "ssh_command.sh" ]; then TITLE='GIT STARTUP INFO'; print_info > ssh_command.log; fi
-         TITLE='GIT STARTUP INFO' print_info > ssh_command.log
-         ;;
-           *) TITLE='UNEXPECTED CALLER' print_info 2>&1 | tee ssh_command.log; return 1
-                 ;; esac
- }
+           case "${PARENT_COMM}" in
+              git)  #if [ "${0##*/}" != "ssh_command.sh" ]; then TITLE='GIT STARTUP INFO'; print_info > ssh_command.log; fi
+                 TITLE='GIT STARTUP INFO' print_info > ssh_command.log
+              ;;
+              *)
+                 TITLE='UNEXPECTED CALLER' print_info 2>&1 | tee ssh_command.log; return 1
+              ;; esac
+        }
 
    ensure_active_agent() {
-if [ -z "$GIT_SSH_AGENT_PID" ]; then if [ ! -r "$PIDFILE" ]; then 
-err 'No Pidfile'; msg 'git key-service'
-   #    read -r GIT_SSH_AGENT_PID < "$PIDFILE" || err 'Failed to read PIDFILE'; fi
-return 1; 
-else read -r GIT_SSH_AGENT_PID < "$PIDFILE"; fi; fi
+      if [ -z "$GIT_SSH_AGENT_PID" ]; then if [ -r "$PIDFILE" ]; then 
+      read -r GIT_SSH_AGENT_PID < "$PIDFILE"
+      else  err 'No Pidfile'; msg 'git key-service'; return 1; fi; fi
    }
    
 ### Hardened SSH Options for Git
