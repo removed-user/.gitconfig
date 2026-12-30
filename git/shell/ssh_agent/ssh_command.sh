@@ -148,13 +148,25 @@ set_static_opts
 }
 
 
-exec_ssh() { (
-_git_ssh_env; unset GOAL PIDFILE EXTERNAL_AUTH_SOCK EXTERNAL_AGENT_PID HAS_SOCKET HAS_PIDFILE RUNNING KEYS_LOADED VALID_PID STALE_PID ORPHAN PID_SET PID_SOURCE GOAL_REACHED attempts
-  set_args; eval "set -- ${SSH_ARGS} ${GIT_HOST} ${GIT_ARGS}"
+#exec_ssh() { (
+#_git_ssh_env; unset GOAL PIDFILE EXTERNAL_AUTH_SOCK EXTERNAL_AGENT_PID HAS_SOCKET HAS_PIDFILE RUNNING KEYS_LOADED VALID_PID STALE_PID ORPHAN PID_SET PID_SOURCE GOAL_REACHED attempts
+#  set_args; eval "set -- ${SSH_ARGS} ${GIT_HOST} ${GIT_ARGS}"
   # \"\$@\""
-      SSH_AGENT_PID="$GIT_SSH_AGENT_PID" SSH_AUTH_SOCK="$GIT_SSH_AUTH_SOCK" \
-   exec /usr/bin/ssh -F /dev/null "$@";
-   ); }
+#      SSH_AGENT_PID="$GIT_SSH_AGENT_PID" SSH_AUTH_SOCK="$GIT_SSH_AUTH_SOCK" \
+#   exec /usr/bin/ssh -F /dev/null "$@";
+#   ); }
+
+# shellcheck disable=SC2120
+exec_ssh() { (
+  _git_ssh_env; unset GOAL PIDFILE EXTERNAL_AUTH_SOCK EXTERNAL_AGENT_PID HAS_SOCKET HAS_PIDFILE RUNNING KEYS_LOADED VALID_PID STALE_PID ORPHAN PID_SET PID_SOURCE GOAL_REACHED attempts
+  set_args
+  eval "set -- ${SSH_ARGS}"
+  SSH_AGENT_PID="$GIT_SSH_AGENT_PID" SSH_AUTH_SOCK="$GIT_SSH_AUTH_SOCK" \
+    exec /usr/bin/ssh -F /dev/null "$@" "${GIT_HOST}" ${GIT_ARGS}
+); }
+
+
+
 
 ## Get/Set Environment + PID
 _git_ssh_env
