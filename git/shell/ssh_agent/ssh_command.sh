@@ -9,6 +9,7 @@ main() (
    get_agent_dir() ( DASH_SOURCE=$(realpath -- "$0" 2>/dev/null || readlink -f -- "$0"); git -C "$(dirname -- "$DASH_SOURCE")" rev-parse --show-prefix | sed 's|/$||; /^$/s|^|.|' )
    AGENT_PREFIX_DIR="${GIT_CONFIG_DIR}"/"$(get_agent_dir)"
 
+set -x
    # Source common functions and set commone env
    . "${AGENT_PREFIX_DIR}/common.sh"; _git_ssh_env
 
@@ -176,3 +177,4 @@ exec_ssh "$@"
 fi
 )
 main "$@"
+set +x
