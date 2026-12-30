@@ -16,8 +16,10 @@ fix_args() {
 set -x
     GIT_ARGS=""
     for arg in "$@"; do
-        val=$(printf '%s' "$arg" | sed "s/'/'\\\\''/g")
+      #  val=$(printf '%s' "$arg" | sed "s/'/'\\\\''/g")
+        val=$(printf '%s' "$1"   | sed "s/'/'\\\\''/g")
         GIT_ARGS="${GIT_ARGS} '${val}'"
+        shift 
     done
 set +x
 }
@@ -161,7 +163,7 @@ _git_ssh_env; unset GOAL PIDFILE EXTERNAL_AUTH_SOCK EXTERNAL_AGENT_PID HAS_SOCKE
   # \"\$@\""
       SSH_AGENT_PID="$GIT_SSH_AGENT_PID" SSH_AUTH_SOCK="$GIT_SSH_AUTH_SOCK" \
    exec /usr/bin/ssh -F /dev/null "$@";
-   set -x
+   set +x
    ); }
 
 ## Get/Set Environment + PID
