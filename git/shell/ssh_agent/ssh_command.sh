@@ -180,7 +180,7 @@ GIT_CMD="${1:-}";  [ "$#" -gt 0 ] && shift
 GIT_REPO="${1:-}"; [ "$#" -gt 0 ] && shift
 GIT_ARGS="$*"
 
-maybe_print_startup_info "${GIT_ARGS}" || return 1
+maybe_print_startup_info || return 1
 ensure_active_agent || return 1
     
 if [ -n "${GIT_HOST}" ]; then 
