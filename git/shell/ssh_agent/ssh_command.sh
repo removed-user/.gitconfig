@@ -168,8 +168,8 @@ exec_ssh() { ( _git_ssh_env; unset GOAL PIDFILE EXTERNAL_AUTH_SOCK EXTERNAL_AGEN
 
 ## Get/Set Environment + PID
 _git_ssh_env
+fix_args
 maybe_print_startup_info "${GIT_ARGS}"
-# maybe_print_startup_info "$@"
 ensure_active_agent
 # set_log_file
 
@@ -177,5 +177,4 @@ if [ $# -gt 0 ]; then
 exec_ssh "$@"
 fi
 )
-GIT_ARGS="$@" main
-#main "$@"
+main "$@"
