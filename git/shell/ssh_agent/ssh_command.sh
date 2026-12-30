@@ -18,7 +18,7 @@ maybe_print_startup_info() {
 
 print_info() ( PARENT_ARGS=$(ps -p "$PPID" -o args= 2>/dev/null)
             FORMAT='  %-7s: %s\n';  set -- \
-                '=== Unexpected Caller ===' "" \
+                "=== ${TITLE} ===" "" \
                 "Script"  "${0##*/} (PID: $$)" \
                 "Caller"  "${PARENT_COMM} (PPID: $PPID)" \
                 "Command" "${PARENT_ARGS}" \
@@ -27,8 +27,8 @@ print_info() ( PARENT_ARGS=$(ps -p "$PPID" -o args= 2>/dev/null)
                  printf "${FORMAT}" "$@" )
     
 case "${PARENT_COMM}" in
-         git) ;;
-           *) print_info 2>&1 | tee ssh_command.log
+         git) TITLE='GIT STARTUP INFO' ;;
+           *) TITLE='UNEXPECTED CALLER' print_info 2>&1 | tee ssh_command.log
                  ;; esac
  }
 
