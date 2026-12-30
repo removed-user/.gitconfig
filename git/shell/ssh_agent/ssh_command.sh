@@ -19,7 +19,7 @@ maybe_print_startup_info() {
 print_info() { (
             PARENT_ARGS=$(ps -p "$PPID" -o args= 2>/dev/null)
             ARGS="${GIT_HOST} ${GIT_ARGS}"
-            FORMAT='  %-7s: %s\n'
+            #FORMAT='  %-7s: %s\n'
             set -- \
                 "=== ${TITLE} ===" "" \
                 "Script"  "${0##*/} (PID: $$)" \
@@ -27,7 +27,8 @@ print_info() { (
                 "Command" "${PARENT_ARGS}" \
                 "Args"    "${ARGS:-none}" \
                 '===========================' ""
-                 printf "${FORMAT}" "$@" ); }
+                printf '  %-7s: %s\n' "$@" ); }
+               # printf "${FORMAT}" "$@" ); }
     
            case "${PARENT_COMM}" in
               git) TITLE='GIT STARTUP INFO' print_info > ssh_command.log
