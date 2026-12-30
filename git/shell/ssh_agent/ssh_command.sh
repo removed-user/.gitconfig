@@ -39,13 +39,13 @@ maybe_print_startup_info() {
               #if [ "${0##*/}" != "ssh_command.sh" ]; then TITLE='GIT STARTUP INFO'; print_info > ssh_command.log; fi
       arg_debug() { (
               set -- \
-                "=== ARG_DEBUG ===" "" \
-                'GIT_HOST' "${GIT_HOST}" \
-                ' GIT_CMD' "${GIT_CMD}" \
-                'GIT_REPO' "${GIT_REPO}" \
-                'GIT_ARGS' "${REMAINING_GIT_ARGS}" \
+                "======== ARG_DEBUG ========" "" \
+                'GIT_HOST:' "${GIT_HOST}" \
+                ' GIT_CMD:' "${GIT_CMD}" \
+                'GIT_REPO:' "${GIT_REPO}" \
+                'GIT_ARGS:' "${REMAINING_GIT_ARGS}" \
                 '===========================' ""
-                printf '  %-7s: %s\n' "$@" > git_args ); }
+                printf '  %-7s %s\n' "$@" > git_args ); }
                 arg_debug
               ;;
               *) TITLE='UNEXPECTED CALLER' print_info 2>&1 | tee ssh_command.log; return 1
