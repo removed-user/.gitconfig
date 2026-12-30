@@ -168,4 +168,5 @@ if [ $# -gt 0 ]; then
 exec_ssh "$@"
 fi
 )
+echo "$@" > tmp
 main "$@"
