@@ -10,6 +10,7 @@ main() (
    AGENT_PREFIX_DIR="${GIT_CONFIG_DIR}"/"$(get_agent_dir)"
 
    # Source common functions and set commone env
+# shellcheck disable=SC1091
    . "${AGENT_PREFIX_DIR}/common.sh"
    _git_ssh_env
 
