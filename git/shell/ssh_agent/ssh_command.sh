@@ -25,33 +25,26 @@ main() (
 #    done
 #}
 
-extract_args() {
-    GIT_HOST="${1:-}"
-    [ "$#" -gt 0 ] && shift
-    GIT_ARGS="$*"
-}
-
 maybe_print_startup_info() { 
-#   GIT_ARGS="$*"
     PARENT_COMM=$(ps -p "$PPID" -o comm= 2>/dev/null)
-
-print_info() ( PARENT_ARGS=$(ps -p "$PPID" -o args= 2>/dev/null)
+print_info() (
+            PARENT_ARGS=$(ps -p "$PPID" -o args= 2>/dev/null)
+            ARGS="${GIT_HOST} ${GIT_ARGS}"
             FORMAT='  %-7s: %s\n'
             set -- \
                 "=== ${TITLE} ===" "" \
                 "Script"  "${0##*/} (PID: $$)" \
                 "Caller"  "${PARENT_COMM} (PPID: $PPID)" \
                 "Command" "${PARENT_ARGS}" \
-                "Args"    "${GIT_ARGS:-none}" \
+                "Args"    "${ARGS:-none}" \
                 '===========================' ""
                  printf "${FORMAT}" "$@" )
     
            case "${PARENT_COMM}" in
-              git)  #if [ "${0##*/}" != "ssh_command.sh" ]; then TITLE='GIT STARTUP INFO'; print_info > ssh_command.log; fi
-                 TITLE='GIT STARTUP INFO' print_info > ssh_command.log
+              git) TITLE='GIT STARTUP INFO' print_info > ssh_command.log
+              #if [ "${0##*/}" != "ssh_command.sh" ]; then TITLE='GIT STARTUP INFO'; print_info > ssh_command.log; fi
               ;;
-              *)
-                 TITLE='UNEXPECTED CALLER' print_info 2>&1 | tee ssh_command.log; return 1
+              *) TITLE='UNEXPECTED CALLER' print_info 2>&1 | tee ssh_command.log; return 1
               ;; esac
         }
 
@@ -65,8 +58,8 @@ print_info() ( PARENT_ARGS=$(ps -p "$PPID" -o args= 2>/dev/null)
 #### Most should be standard ssh config; But!
 ##### Setting it here makes it work without a well configured host
 set_args() {
-SSH_ARGS="";
-  # Escapes any ' as '\'' and wraps the entire option in single quotes
+     SSH_ARGS="";
+     # Escapes any ' as '\'' and wraps the entire option in single quotes
      opt() { val=$(printf '%s' "$1" | sed "s/'/'\\\\''/g"); SSH_ARGS="${SSH_ARGS} -o '${val}'"; }
      
       # Creates an array of all available "Known hosts files" 
@@ -178,13 +171,16 @@ _git_ssh_env; unset GOAL PIDFILE EXTERNAL_AUTH_SOCK EXTERNAL_AGENT_PID HAS_SOCKE
 
 ## Get/Set Environment + PID
 _git_ssh_env
-extract_args "$@"
+
+GIT_HOST="${1:-}"
+[ "$#" -gt 0 ] && shift
+GIT_ARGS="$*"
+
 maybe_print_startup_info "${GIT_ARGS}" || return 1
 ensure_active_agent || return 1
-
+    
 if [ $# -gt 0 ]; then 
 exec_ssh
-#exec_ssh "$@"
 fi
 )
 main "$@"
