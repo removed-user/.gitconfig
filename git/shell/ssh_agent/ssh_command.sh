@@ -174,8 +174,15 @@ _git_ssh_env
 #GIT_ARGS="${GIT_ARGS# }"   # Trims the leading space left behind
 
 GIT_HOST="${1:-}"; [ "$#" -gt 0 ] && shift
-GIT_CMD="${1:-}";  [ "$#" -gt 0 ] && shift
-GIT_REPO="${1:-}"; [ "$#" -gt 0 ] && shift
+
+# Split $1 (originally $2, e.g. "git-receive-pack 'removed-user/.gitconfig.git'")
+# on the first space into GIT_CMD and GIT_REPO:
+GIT_CMD="${1%% *}"
+GIT_REPO="${1#* }"
+[ "$#" -gt 0 ] && shift
+
+# Failed Expansions GIT_CMD="${1:-}";  [ "$#" -gt 0 ] && shift; GIT_REPO="${1:-}"; [ "$#" -gt 0 ] && shift
+
 GIT_ARGS="$*"
 
 maybe_print_startup_info || return 1
