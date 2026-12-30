@@ -147,26 +147,14 @@ set_ssh_args() {
     opt KexAlgorithms=mlkem768x25519-sha256,sntrup761x25519-sha512
     opt Ciphers=chacha20-poly1305@openssh.com,aes256-gcm@openssh.com
     opt MACs=hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,umac-128-etm@openssh.com
-
-
   }
-  
-GIT_HOSTS="gitlab github"
-set_known_host_options
-set_verbosity
-set_static_opts
+    GIT_HOSTS="gitlab github"
+    set_known_host_options
+    set_verbosity
+    set_static_opts
     # extracts the longest prefix consisting only of spaces, and ${var#...} strips that exact prefix from the front of var
     SSH_ARGS="${SSH_ARGS#"${SSH_ARGS%%[! ]*}"}"
 }
-
-
-#exec_ssh() { (
-#_git_ssh_env; unset GOAL PIDFILE EXTERNAL_AUTH_SOCK EXTERNAL_AGENT_PID HAS_SOCKET HAS_PIDFILE RUNNING KEYS_LOADED VALID_PID STALE_PID ORPHAN PID_SET PID_SOURCE GOAL_REACHED attempts
-#  set_args; eval "set -- ${SSH_ARGS} ${GIT_HOST} ${GIT_ARGS}"
-  # \"\$@\""
-#      SSH_AGENT_PID="$GIT_SSH_AGENT_PID" SSH_AUTH_SOCK="$GIT_SSH_AUTH_SOCK" \
-#   exec /usr/bin/ssh -F /dev/null "$@";
-#   ); }
 
 # shellcheck disable=SC2120,SC2086
 exec_ssh() { (
