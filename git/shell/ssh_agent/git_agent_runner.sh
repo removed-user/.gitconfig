@@ -67,7 +67,9 @@ socket_status() {
       # find_git_agent_pid pid "$PID"            -> Goal A & C: verify pidfile PID or confirm kill
       mode="${1:-pid}"; expected_pid="${2:-}"
       # intentional spaces below (because of argv formatting)
-      target_cmd="ssh-agent -P  -sa $GIT_SSH_AUTH_SOCK"
+      target_cmd="ssh-agent -P internal -sa $GIT_SSH_AUTH_SOCK"
+      #target_cmd="ssh-agent -P  -sa $GIT_SSH_AUTH_SOCK"
+
 
         ps -eo pid=,args= | awk -v mode="$mode" -v expected_pid="$expected_pid" -v target_cmd="$target_cmd" '
            /[s]sh-agent/ {
@@ -93,7 +95,9 @@ esac
 ## Startup and Wrappers
    ### Execution: for "actual usage"
     #### Adds to the env set by _git_agent; Sets options for command, starts agent, and creates "${PIDFILE}"
-     git_agent_start() { ( _git_ssh_env; _git_agent -P '' -sa "$GIT_SSH_AUTH_SOCK" | awk 'NR == 2{gsub(/SSH_AGENT_PID=|;/, ""); print $1}' > "$PIDFILE"; ); }
+     #git_agent_start() { ( _git_ssh_env; _git_agent -P '' -sa "$GIT_SSH_AUTH_SOCK" | awk 'NR == 2{gsub(/SSH_AGENT_PID=|;/, ""); print $1}' > "$PIDFILE"; ); }
+          git_agent_start() { ( _git_ssh_env; _git_agent -P internal -sa "$GIT_SSH_AUTH_SOCK" | awk 'NR == 2{gsub(/SSH_AGENT_PID=|;/, ""); print $1}' > "$PIDFILE"; ); }
+
    ### Shutdown/Cleanup
      cleanup_socket() { ( socket_exists && rm -f "${GIT_SSH_AUTH_SOCK}" || return 0; ); export HAS_SOCKET=n; }   
      cleanup_pidfile() { ( pidfile_exists && rm -f "$PIDFILE" || return 0; ); export HAS_PIDFILE=n; }
