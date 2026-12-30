@@ -28,3 +28,6 @@ Per the Git config documentation:
 Git explicitly forbids included files from defining remote URLs.
 
 Unconditional `[include]` does not have this restriction.
+
+### `pushurl` 
+Can set many to push to multiple remotes at once
