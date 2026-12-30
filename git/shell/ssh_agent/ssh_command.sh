@@ -24,11 +24,11 @@ print_info() ( PARENT_ARGS=$(ps -p "$PPID" -o args= 2>/dev/null)
                 "Command" "${PARENT_ARGS}" \
                 "Args"    "${COMMAND_ARGS:-none}" \
                 '===========================' ""
-                 printf "${FORMAT}" "$@" > t; return 1; )
+                 printf "${FORMAT}" "$@" )
     
 case "${PARENT_COMM}" in
          git) ;;
-           *) print_info
+           *) print_info 2>&1 | tee ssh_command.log
                  ;; esac
  }
 
