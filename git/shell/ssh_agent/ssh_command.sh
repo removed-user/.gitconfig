@@ -14,18 +14,6 @@ main() (
    . "${AGENT_PREFIX_DIR}/common.sh"
    _git_ssh_env
 
-#fix_args() {
-#    GIT_HOST=${1:-}
-#    [ "$#" -gt 0 ] && shift
-#
-#    GIT_ARGS=""
-#    for arg in "$@"; do
-#        # Escape backslashes first, then spaces
-#        val=$(printf '%s' "$arg" | sed 's/\\/\\\\/g; s/ /\\ /g')
-#        GIT_ARGS="${GIT_ARGS:+${GIT_ARGS} }${val}"
-#    done
-#}
-
 maybe_print_startup_info() { 
     PARENT_COMM=$(ps -p "$PPID" -o comm= 2>/dev/null)
 print_info() { (
@@ -181,7 +169,7 @@ GIT_ARGS="$*"
 maybe_print_startup_info "${GIT_ARGS}" || return 1
 ensure_active_agent || return 1
     
-if [ $# -gt 0 ]; then 
+if [ -n "${GIT_HOST}" ]; then 
 exec_ssh
 fi
 )
