@@ -100,6 +100,9 @@ SSH_ARGS="";
    ### SecurityKeyProvider == SSH_SK_PROVIDER; So, It should always be "internal" for resident keys, if ssh-sk-helper has built-in libfido support
 
 
+opt LogLevel=DEBUG"${SSH_VERBOSE:-$(printf "${SSH_VERBOSE}" | wc -m)}"
+
+
 opt User=git
 # Breaks tapping a yubikey even when keys are loaded
 opt BatchMode=no
