@@ -100,8 +100,12 @@ SSH_ARGS="";
    ### SecurityKeyProvider == SSH_SK_PROVIDER; So, It should always be "internal" for resident keys, if ssh-sk-helper has built-in libfido support
 
 
-opt LogLevel=DEBUG"${SSH_VERBOSE:-$(printf "${SSH_VERBOSE}" | wc -m)}"
-
+set_verbosity() {
+SSH_VERBOSE="${SSH_VERBOSE:-$(printf "${SSH_VERBOSE}" | wc -m)}"
+case "${SSH_VERBOSE}" in
+0) opt LogLevel=INFO ;;
+1|2|3) opt LogLevel=DEBUG"${SSH_VERBOSE}" ;; esac
+}
 
 opt User=git
 # Breaks tapping a yubikey even when keys are loaded
@@ -176,7 +180,9 @@ opt KexAlgorithms=mlkem768x25519-sha256,sntrup761x25519-sha512
 opt Ciphers=chacha20-poly1305@openssh.com,aes256-gcm@openssh.com
 opt MACs=hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,umac-128-etm@openssh.com
 
-GIT_HOSTS="gitlab github" set_known_host_options
+GIT_HOSTS="gitlab github"
+set_known_host_options
+set_verbosity
 }
 
 
