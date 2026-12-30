@@ -55,7 +55,7 @@ maybe_print_startup_info() {
 ### Hardened SSH Options for Git
 #### Most should be standard ssh config; But!
 ##### Setting it here makes it work without a well configured host
-set_args() {
+set_ssh_args() {
      SSH_ARGS="";
      # Escapes any ' as '\'' and wraps the entire option in single quotes
      opt() { val=$(printf '%s' "$1" | sed "s/'/'\\\\''/g"); SSH_ARGS="${SSH_ARGS} -o '${val}'"; }
@@ -167,12 +167,12 @@ set_static_opts
 # shellcheck disable=SC2120,SC2086
 exec_ssh() { (
   _git_ssh_env; unset GOAL PIDFILE EXTERNAL_AUTH_SOCK EXTERNAL_AGENT_PID HAS_SOCKET HAS_PIDFILE RUNNING KEYS_LOADED VALID_PID STALE_PID ORPHAN PID_SET PID_SOURCE GOAL_REACHED attempts
-  set_args
+  set -- 
+  set_ssh_args
   eval "set -- ${SSH_ARGS}"
   SSH_AGENT_PID="$GIT_SSH_AGENT_PID" SSH_AUTH_SOCK="$GIT_SSH_AUTH_SOCK" \
     exec /usr/bin/ssh -F /dev/null "$@" "${GIT_HOST}" "${GIT_CMD} ${GIT_REPO}" ${REMAINING_GIT_ARGS}
 ); }
-
 
 
 
