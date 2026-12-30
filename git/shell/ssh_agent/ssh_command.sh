@@ -18,12 +18,12 @@ print_startup_info() (
     PARENT_ARGS=$(ps -p "$PPID" -o args= 2>/dev/null)
             FORMAT='  %-7s: %s\n'
             set -- \
-                '=== SSH Wrapper Startup ===\n' \
+                '=== SSH Wrapper Startup ===' \
                 "Script"  "${0##*/} (PID: $$)" \
                 "Caller"  "${PARENT_COMM} (PPID: $PPID)" \
                 "Command" "${PARENT_ARGS}" \
                 "Args"    "${ORIG_ARGS:-none}" \
-                '===========================\n'
+                '==========================='
 
             {
                 # shellcheck disable=SC2059
