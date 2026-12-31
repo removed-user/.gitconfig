@@ -6,3 +6,10 @@ if [ "${_INTERNAL_ASKPASS:-}" = 1 ]; then
   fi
   exit 0
 fi
+
+
+
+active_tty=$(stat -c '%X %U %n' /dev/pts/* /dev/tty[0-9]* 2>/dev/null \
+  | awk -v u="$USER" '$2 == u {print $1, $3}' \
+  | sort -rn \
+  | awk 'NR==1 {print $2}')
