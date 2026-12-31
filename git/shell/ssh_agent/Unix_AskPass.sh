@@ -7,6 +7,16 @@
 : "${GIT_CONFIG_DIR:=${HOME}/.config/git}"
 main() { (
     run_askpass() { (
+      get_active_tty() { (
+         # TTY lookup:
+         # -d: list device nodes
+         # -l: long format (owner is $3)
+         # -t: sort by time (newest first)
+         # -u: Use atime (access time) instead of mtime (modification time)
+         ls -dltu /dev/pts/* /dev/tty[0-9]* /dev/ttyv* 2>/dev/null |
+         awk -v USER="${USER}" '$3 == USER { print $NF; exit }' 
+        ); }
+        
       capture_caller_info() { (
             PARENT_COMM=$(ps -p "$PPID" -o comm= 2>/dev/null)
             PARENT_ARGS=$(ps -p "$PPID" -o args= 2>/dev/null)
@@ -18,17 +28,8 @@ main() { (
                 "Command" "${PARENT_ARGS}" \
                 "Args"    "${ARGS:-none}" \
                 '===========================' ""
-                printf '  %-7s: %s\n' "$@" > askpass_helper.log ); }
-
-  get_active_tty() { (
-      # TTY lookup:
-      # -d: list device nodes
-      # -l: long format (owner is $3)
-      # -t: sort by time (newest first)
-      # -u: Use atime (access time) instead of mtime (modification time)
-    ls -dltu /dev/pts/* /dev/tty[0-9]* /dev/ttyv* 2>/dev/null |
-    awk -v USER="${USER}" '$3 == USER { print $NF; exit }' 
-    ); }
+                printf '  %-7s: %s\n' "$@" > askpass_helper.log 
+                ); }
 
 Request_Action() { (
     read_tty_secret() {
