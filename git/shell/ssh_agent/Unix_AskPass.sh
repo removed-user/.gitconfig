@@ -7,7 +7,7 @@
 : "${GIT_CONFIG_DIR:=${HOME}/.config/git}"
 main() { (
 
-should_i_run() (
+should_i_run() { (
 if [ "${RUN_ASKPASS:-0}" = "1" ]; then
 return 0
 else
@@ -20,7 +20,8 @@ printf '%b%s%b: %s\n' "${RED}" '[Askpass Helper]:' "${CLR}" "${MESSAGE1}" >&2;;
 printf '%b%s%b: %s\n' "${RED}" '[Askpass Helper]:' "${CLR}" "${MESSAGE2}" >&2;;
 printf '%b%s%b: %s\n' "${RED}" '[Askpass Helper]:' "${CLR}" "${MESSAGE3}" >&2;;
 fi
-)
+); }
+
   # POSIX-agnostic active TTY lookup:
   # -d: list device nodes themselves
   # -l: long format (exposes owner in $3)
