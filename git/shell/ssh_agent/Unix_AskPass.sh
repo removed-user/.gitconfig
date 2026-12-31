@@ -30,12 +30,11 @@ main() { (
 
 Request_Action() { (
 
-   save_termios() { _OLD_STTY=$(stty -g < "${ACTIVE_TTY}"); }
    restore_termios() { stty "${_OLD_STTY}" < "${ACTIVE_TTY}"; }
-
    # Helper: restores terminal echo on ANY exit (normal, error, or signal)
    echo_guard() {
-    _GUARD_TTY="$1"
+         save_termios() { _OLD_STTY=$(stty -g < "${ACTIVE_TTY}"); }
+         save_termios
       trap 'restore_termios' EXIT
       trap 'exit 130' INT
       trap 'exit 129' HUP
@@ -57,10 +56,9 @@ run_auth_type_branches() {
       exit 0
       ;;
     FIDO2_PIN)
-      echo_guard "${ACTIVE_TTY}"
+      echo_guard
       print_request_message 'FIDO2 PIN' "$1"
 
-      save_termios
       stty -echo < "${ACTIVE_TTY}" 2>/dev/null
       awk '{ print; exit 0 } END { if (NR == 0) exit 1 }' < "${ACTIVE_TTY}" || exit 1
       restore_termios
@@ -69,10 +67,9 @@ run_auth_type_branches() {
       exit 0
    ;;
     ENTER_PASSWORD)
-      echo_guard "${ACTIVE_TTY}"
+      echo_guard
       print_request_message 'PASSWORD' "$1"
-
-      save_termios
+      
       stty -echo < "${ACTIVE_TTY}" 2>/dev/null
       awk '{ print; exit 0 } END { if (NR == 0) exit 1 }' < "${ACTIVE_TTY}" || exit 1
       restore_termios
