@@ -16,9 +16,9 @@ CLR='\033[0m'
 MESSAGE1='This script is an "AskPass" helper'
 MESSAGE2='It should ONLY be run by other tools/scripts and -'
 MESSAGE3='ONLY by setting the ASKPASS_HELPER variable to this files path'
-printf '%b%s%b: %s\n' "${RED}" '[Askpass Helper]:' "${CLR}" "${MESSAGE1}" >&2;;
-printf '%b%s%b: %s\n' "${RED}" '[Askpass Helper]:' "${CLR}" "${MESSAGE2}" >&2;;
-printf '%b%s%b: %s\n' "${RED}" '[Askpass Helper]:' "${CLR}" "${MESSAGE3}" >&2;;
+printf '%b%s%b: %s\n' "${RED}" '[Askpass Helper]:' "${CLR}" "${MESSAGE1}" >&2;
+printf '%b%s%b: %s\n' "${RED}" '[Askpass Helper]:' "${CLR}" "${MESSAGE2}" >&2;
+printf '%b%s%b: %s\n' "${RED}" '[Askpass Helper]:' "${CLR}" "${MESSAGE3}" >&2;
 fi
 ); }
 
