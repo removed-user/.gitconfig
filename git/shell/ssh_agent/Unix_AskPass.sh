@@ -29,16 +29,18 @@ main() { (
     ); }
 
 Request_Action() { (
-  # Helper: restores terminal echo on ANY exit (normal, error, or signal)
+
+   save_termios() { _OLD_STTY=$(stty -g < "${ACTIVE_TTY}"); }
+   restore_termios() { stty "${_OLD_STTY}" < "${ACTIVE_TTY}"; }
+
+   # Helper: restores terminal echo on ANY exit (normal, error, or signal)
    echo_guard() {
     _GUARD_TTY="$1"
-      trap 'stty echo < "${_GUARD_TTY}" 2>/dev/null' EXIT
+      trap 'restore_termios' EXIT
       trap 'exit 130' INT
       trap 'exit 129' HUP
       trap 'exit 143' TERM
     }
-save_termios() { _OLD_STTY=$(stty -g < "${ACTIVE_TTY}"); }
-restore_termios() { stty "${_OLD_STTY}" < "${ACTIVE_TTY}"; }
     
 # With `stty -echo` set: 
 # The "terminal driver" swallows the newline/linefeed from pressing Enter
