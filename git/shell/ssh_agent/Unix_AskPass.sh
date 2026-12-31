@@ -11,14 +11,18 @@ should_i_run() { (
 if [ "${RUN_ASKPASS:-0}" = "1" ]; then
 return 0
 else
-RED='\033[0;31m'
-CLR='\033[0m'
-MESSAGE1='This script is an "AskPass" helper'
-MESSAGE2='It should ONLY be run by other tools/scripts and -'
-MESSAGE3='ONLY by setting the ASKPASS_HELPER variable to this files path'
-printf '%b%s%b: %s\n' "${RED}" '[Askpass Helper]:' "${CLR}" "${MESSAGE1}" >&2;
-printf '%b%s%b: %s\n' "${RED}" '[Askpass Helper]:' "${CLR}" "${MESSAGE2}" >&2;
-printf '%b%s%b: %s\n' "${RED}" '[Askpass Helper]:' "${CLR}" "${MESSAGE3}" >&2;
+      usage() { (
+        RED='\033[0;31m'; CLR='\033[0m'
+            set -- \
+                "=== Askpass Helper ===" "" \
+                'This script is an "AskPass" helper' \
+                'It should ONLY be run by -' \
+                'other tools/scripts' \
+                'Setting the `ASKPASS_HELPER` variable to this scripts path' \
+                '===========================' ""
+              printf "  %b%-7s%b: %s\n" "${RED}" '[ERROR]' "${CLR}" "$@" >&2
+            ); }
+usage 
 return 1
 fi
 ); }
