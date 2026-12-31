@@ -25,7 +25,7 @@ if [ "${RUN_ASKPASS:-0}" = "1" ]; then
 return 0
 else
 usage 
-exit 1
+return 1
 fi
 ); }
 
@@ -101,7 +101,7 @@ run_auth_type_branches() {
   fi
 
 ); }
-should_i_run
+should_i_run; return $?
 
 
 
