@@ -31,10 +31,25 @@ main() { (
 
 Request_Action() { (
 
+
+read_tty_secret() {
+    restore_termios() {
+        [ -n "${_OLD_STTY}" ] && stty "${_OLD_STTY}" < "${ACTIVE_TTY}" 2>/dev/null
+    }
+    echo_guard
+
+    print_request_message "${Case_name}" "${MESSAGE}"
+
+    stty -echo < "${ACTIVE_TTY}" 2>/dev/null
+    awk '{ print; exit 0 } END { if (NR == 0) exit 1 }' < "${ACTIVE_TTY}" || exit 1
+    restore_termios
+    printf '\r\n' > "${ACTIVE_TTY}"
+}
+
    restore_termios() { stty "${_OLD_STTY}" < "${ACTIVE_TTY}"; }
    # Helper: restores terminal echo on ANY exit (normal, error, or signal)
    echo_guard() {
-         save_termios() { _OLD_STTY=$(stty -g < "${ACTIVE_TTY}"); }
+         save_termios() { _OLD_STTY=$(stty -g < "${ACTIVE_TTY}" 2>dev/null); }
          save_termios
       trap 'restore_termios' EXIT
       trap 'exit 130' INT
