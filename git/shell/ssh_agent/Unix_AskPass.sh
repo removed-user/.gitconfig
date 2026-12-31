@@ -25,7 +25,7 @@ if [ "${RUN_ASKPASS:-0}" = "1" ]; then
 return 0
 else
 usage 
-return 1
+exit 1
 fi
 ); }
 
