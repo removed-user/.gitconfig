@@ -5,8 +5,6 @@
 : "${GID:=$(getent passwd "$USER" | cut -d: -f4)}"
 : "${GROUP:=$(getent group "${GID}" | cut -d: -f1)}"
 : "${GIT_CONFIG_DIR:=${HOME}/.config/git}"
-main() { (
-
 should_i_run() { (
       usage() { (
         RED='\033[0;31m'; CLR='\033[0m'
@@ -27,8 +25,7 @@ should_i_run() { (
                return 1
             fi
         ); }
-
-
+main() { (
       process_info() { (
             PARENT_ARGS=$(ps -p "$PPID" -o args= 2>/dev/null)
             ARGS="$@"
@@ -60,23 +57,23 @@ Request_Action() { (
       trap 'exit 143' TERM
     }
     
-# request_message() { (
-#    printf '\a\r\n[FIDO2] %s\r\n' "$1" > "${ACTIVE_TTY}"
-# ); }
-
 # With `stty -echo` set: 
 # The "terminal driver" swallows the newline/linefeed from pressing Enter
 # without advancing the cursor
 
 run_auth_type_branches() {
+   print_request_message() { (
+      printf '\a\r\n[%s] %s\r\n' "$1" "$2" > "${ACTIVE_TTY}"
+   ); }
+   
   case "${AUTH_TYPE}" in
     RESIDENT_KEY)
-      printf '\a\r\n[FIDO2] %s\r\n' "$1" > "${ACTIVE_TTY}"
+      print_request_message 'FIDO2' "$1"
       exit 0
       ;;
     FIDO2_PIN)
       echo_guard "${ACTIVE_TTY}"
-      printf '\a\r\n[FIDO2 PIN] %s ' "$1" > "${ACTIVE_TTY}"
+      print_request_message 'FIDO2 PIN' "$1"
       
       stty -echo < "${ACTIVE_TTY}" 2>/dev/null
       awk '{ print; exit 0 } END { if (NR == 0) exit 1 }' < "${ACTIVE_TTY}" || exit 1
@@ -87,8 +84,7 @@ run_auth_type_branches() {
    ;;
     ENTER_PASSWORD)
       echo_guard "${ACTIVE_TTY}"
-      printf '\a\r\n[PASSWORD] %s ' "$1" > "${ACTIVE_TTY}"
-
+      print_request_message 'PASSWORD' "$1"
       stty -echo < "${ACTIVE_TTY}" 2>/dev/null
       awk '{ print; exit 0 } END { if (NR == 0) exit 1 }' < "${ACTIVE_TTY}" || exit 1
       stty echo < "${ACTIVE_TTY}" 2>/dev/null
@@ -97,7 +93,7 @@ run_auth_type_branches() {
       exit 0
       ;;
     *)
-      printf '[ASKPASS] Unknown AUTH_TYPE: %s\n' "${AUTH_TYPE}" > "${ACTIVE_TTY}"
+       print_request_message 'ASKPASS' "Unknown AUTH_TYPE: ${AUTH_TYPE}"
       exit 1
       ;;
   esac
@@ -111,9 +107,10 @@ run_auth_type_branches() {
      return 1
   fi
 ); }
-should_i_run || return 1
+
 
 
 Request_Action "$@"
 ); }
+should_i_run || return 1
 main "$@"
