@@ -38,14 +38,15 @@ main() { (
                 '===========================' ""
                 printf '  %-7s: %s\n' "$@" ); }
 
-  # POSIX-agnostic active TTY lookup:
-  # -d: list device nodes themselves
-  # -l: long format (exposes owner in $3)
-  # -t: sort by modification time (newest first)
-  # -u: replace mtime with access time (atime) for both display and sorting
-  get_active_tty() ( ls -dltu /dev/pts/* /dev/tty[0-9]* /dev/ttyv* 2>/dev/null |
+  get_active_tty() { (
+      # TTY lookup:
+      # -d: list device nodes
+      # -l: long format (owner is $3)
+      # -t: sort by time (newest first)
+      # -u: Use atime (access time) instead of mtime (modification time)
+    ls -dltu /dev/pts/* /dev/tty[0-9]* /dev/ttyv* 2>/dev/null |
     awk -v USER="${USER}" '$3 == USER { print $NF; exit }' 
-    )
+    ); }
 
 Request_Action() { (
   # Helper: restores terminal echo on ANY exit (normal, error, or signal)
@@ -85,11 +86,11 @@ run_auth_type_branches() {
     ENTER_PASSWORD)
       echo_guard "${ACTIVE_TTY}"
       print_request_message 'PASSWORD' "$1"
+      
       stty -echo < "${ACTIVE_TTY}" 2>/dev/null
       awk '{ print; exit 0 } END { if (NR == 0) exit 1 }' < "${ACTIVE_TTY}" || exit 1
       stty echo < "${ACTIVE_TTY}" 2>/dev/null
       printf '\r\n' > "${ACTIVE_TTY}"
-   
       exit 0
       ;;
     *)
@@ -107,10 +108,8 @@ run_auth_type_branches() {
      return 1
   fi
 ); }
-
-
-
 Request_Action "$@"
 ); }
+
 should_i_run || return 1
 main "$@"
