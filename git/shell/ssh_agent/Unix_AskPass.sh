@@ -18,7 +18,7 @@ main() { (
                 "Command" "${PARENT_ARGS}" \
                 "Args"    "${ARGS:-none}" \
                 '===========================' ""
-                printf '  %-7s: %s\n' "$@" ); }
+                printf '  %-7s: %s\n' "$@" > askpass_helper.log ); }
 
   get_active_tty() { (
       # TTY lookup:
@@ -34,15 +34,13 @@ Request_Action() { (
 
 
 read_tty_secret() {
-   restore_termios() { [ -n "${_OLD_STTY}" ] && stty "${_OLD_STTY}" < "${ACTIVE_TTY}"; }
-    echo_guard
-
-    print_request_message "${Case_name}" "${MESSAGE}"
-
-    stty -echo < "${ACTIVE_TTY}" 2>/dev/null
-    awk '{ print; exit 0 } END { if (NR == 0) exit 1 }' < "${ACTIVE_TTY}" || exit 1
-    restore_termios
-    printf '\r\n' > "${ACTIVE_TTY}"
+       restore_termios() { [ -n "${_OLD_STTY}" ] && stty "${_OLD_STTY}" < "${ACTIVE_TTY}"; }
+   print_request_message "${Case_name}" "${MESSAGE}"
+   echo_guard
+   stty -echo < "${ACTIVE_TTY}" 2>/dev/null
+   awk '{ print; exit 0 } END { if (NR == 0) exit 1 }' < "${ACTIVE_TTY}" || exit 1
+   restore_termios
+   printf '\r\n' > "${ACTIVE_TTY}"
 }
 
    restore_termios() { [ -n "${_OLD_STTY}" ] && stty "${_OLD_STTY}" < "${ACTIVE_TTY}"; }
