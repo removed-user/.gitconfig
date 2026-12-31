@@ -34,7 +34,7 @@ main() { (
 Request_Action() { (
     read_tty_secret() {
        #Helper: Saves terminal settings
-       save_termios() { _OLD_STTY=$(stty -g < "${ACTIVE_TTY}" 2>dev/null); }
+       save_termios() { _OLD_STTY=$(stty -g < "${ACTIVE_TTY}" 2>/dev/null); }
        #Helper: restores terminal settings
        restore_termios() { [ -n "${_OLD_STTY}" ] && stty "${_OLD_STTY}" < "${ACTIVE_TTY}" 2>/dev/null; }
        #Helper: Restores terminal echo on ANY exit (normal, error, or signal)
