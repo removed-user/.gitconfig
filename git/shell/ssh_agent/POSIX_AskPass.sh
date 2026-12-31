@@ -18,6 +18,14 @@ if [ "${_INTERNAL_ASKPASS:-}" = "1" ]; then
     awk -v USER="${USER}" '$3 == USER { print $NF; exit }' 
     )
 
+  # Helper: restores terminal echo on ANY exit (normal, error, or signal)
+  echo_guard() {
+    _GUARD_TTY="$1"
+    trap 'stty echo < "${_GUARD_TTY}" 2>/dev/null' EXIT
+    trap 'exit 130' INT
+    trap 'exit 129' HUP
+    trap 'exit 143' TERM
+  }
 
   ACTIVE_TTY=$(get_active_tty)
   if [ -n "${ACTIVE_TTY}" ] && [ -w "${ACTIVE_TTY}" ]; then
@@ -35,7 +43,7 @@ else return 1; fi
       ;;
 
     FIDO2_PIN)
-      trap 'stty echo < "${ACTIVE_TTY}" 2>/dev/null; exit 130' INT TERM HUP
+      echo_guard "${ACTIVE_TTY}"
       printf '\a\r\n[FIDO2 PIN] %s ' "$1" > "${ACTIVE_TTY}"
       stty -echo < "${ACTIVE_TTY}" 2>/dev/null
       IFS= read -r SECRET < "${ACTIVE_TTY}"
@@ -43,10 +51,10 @@ else return 1; fi
       printf '\r\n' > "${ACTIVE_TTY}"
       printf '%s\n' "${SECRET}"
       exit 0
-      ;;
+   ;;
 
     ENTER_PASSWORD)
-      trap 'stty echo < "${ACTIVE_TTY}" 2>/dev/null; exit 130' INT TERM HUP
+      echo_guard "${ACTIVE_TTY}"
       printf '\a\r\n[PASSWORD] %s ' "$1" > "${ACTIVE_TTY}"
       stty -echo < "${ACTIVE_TTY}" 2>/dev/null
       IFS= read -r SECRET < "${ACTIVE_TTY}"
