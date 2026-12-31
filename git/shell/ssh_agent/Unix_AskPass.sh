@@ -45,20 +45,15 @@ Request_Action() { (
           trap 'exit 129' HUP
           trap 'exit 143' TERM
         }
+        
         echo_guard
         stty -echo < "${ACTIVE_TTY}" 2>/dev/null
         awk '{ print; exit 0 } END { if (NR == 0) exit 1 }' < "${ACTIVE_TTY}" || exit 1
         restore_termios
+        # Because of `stty -echo` 
+        # The "terminal driver" swallows the [Enter] keys newline/linefeed without advancing the cursor
         printf '\r\n' > "${ACTIVE_TTY}"
     }
-
-
-
-
-    
-# With `stty -echo` set: 
-# The "terminal driver" swallows the newline/linefeed from pressing Enter
-# without advancing the cursor
 
 run_auth_type_branches() {
    print_request_message() { (printf '\a\r\n[%s] %s\r\n' "$1" "$2" > "${ACTIVE_TTY}"; ); }
@@ -70,21 +65,12 @@ run_auth_type_branches() {
       ;;
     FIDO2_PIN)
       print_request_message 'FIDO2 PIN' "$1"
-
-      stty -echo < "${ACTIVE_TTY}" 2>/dev/null
-      awk '{ print; exit 0 } END { if (NR == 0) exit 1 }' < "${ACTIVE_TTY}" || exit 1
-      restore_termios
-      printf '\r\n' > "${ACTIVE_TTY}"
-
+      read_tty_secret
       exit 0
    ;;
     ENTER_PASSWORD)
       print_request_message 'PASSWORD' "$1"
-      
-      stty -echo < "${ACTIVE_TTY}" 2>/dev/null
-      awk '{ print; exit 0 } END { if (NR == 0) exit 1 }' < "${ACTIVE_TTY}" || exit 1
-      restore_termios
-      printf '\r\n' > "${ACTIVE_TTY}"
+      read_tty_secret
       exit 0
       ;;
     *)
