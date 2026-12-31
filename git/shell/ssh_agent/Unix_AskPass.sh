@@ -31,7 +31,6 @@ main() { (
                 printf '  %-7s: %s\n' "$@" > askpass_helper.log 
                 ); }
 
-Request_Action() { (
     read_tty_secret() {
        #Helper: Saves terminal settings
        save_termios() { _OLD_STTY=$(stty -g < "${ACTIVE_TTY}" 2>/dev/null); }
@@ -87,8 +86,6 @@ run_auth_type_branches() {
   else 
      return 1
   fi
-); }
-Request_Action "$@"
 ); }
 
    should_i_run() { (
