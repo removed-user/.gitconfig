@@ -41,22 +41,24 @@ run_auth_type_branches() {
     FIDO2_PIN)
       echo_guard "${ACTIVE_TTY}"
       printf '\a\r\n[FIDO2 PIN] %s ' "$1" > "${ACTIVE_TTY}"
+      
       stty -echo < "${ACTIVE_TTY}" 2>/dev/null
-      IFS= read -r SECRET < "${ACTIVE_TTY}"
+      awk '{ print; exit 0 } END { if (NR == 0) exit 1 }' < "${ACTIVE_TTY}" || exit 1
       stty echo < "${ACTIVE_TTY}" 2>/dev/null
       printf '\r\n' > "${ACTIVE_TTY}"
-      printf '%s\n' "${SECRET}"
+
       exit 0
    ;;
 
     ENTER_PASSWORD)
       echo_guard "${ACTIVE_TTY}"
       printf '\a\r\n[PASSWORD] %s ' "$1" > "${ACTIVE_TTY}"
+
       stty -echo < "${ACTIVE_TTY}" 2>/dev/null
-      IFS= read -r SECRET < "${ACTIVE_TTY}"
+      awk '{ print; exit 0 } END { if (NR == 0) exit 1 }' < "${ACTIVE_TTY}" || exit 1
       stty echo < "${ACTIVE_TTY}" 2>/dev/null
       printf '\r\n' > "${ACTIVE_TTY}"
-      printf '%s\n' "${SECRET}"
+   
       exit 0
       ;;
     *)
