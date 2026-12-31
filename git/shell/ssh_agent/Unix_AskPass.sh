@@ -31,37 +31,37 @@ main() { (
     ); }
 
 Request_Action() { (
-
-
-read_tty_secret() {
-       restore_termios() { [ -n "${_OLD_STTY}" ] && stty "${_OLD_STTY}" < "${ACTIVE_TTY}"; }
-   print_request_message "${Case_name}" "${MESSAGE}"
-   echo_guard
-   stty -echo < "${ACTIVE_TTY}" 2>/dev/null
-   awk '{ print; exit 0 } END { if (NR == 0) exit 1 }' < "${ACTIVE_TTY}" || exit 1
-   restore_termios
-   printf '\r\n' > "${ACTIVE_TTY}"
-}
-
-   restore_termios() { [ -n "${_OLD_STTY}" ] && stty "${_OLD_STTY}" < "${ACTIVE_TTY}"; }
-   # Helper: restores terminal echo on ANY exit (normal, error, or signal)
-   echo_guard() {
-         save_termios() { _OLD_STTY=$(stty -g < "${ACTIVE_TTY}" 2>dev/null); }
-         save_termios
-      trap 'restore_termios' EXIT
-      trap 'exit 130' INT
-      trap 'exit 129' HUP
-      trap 'exit 143' TERM
+    read_tty_secret() {
+       #Helper: Saves terminal settings
+       save_termios() { _OLD_STTY=$(stty -g < "${ACTIVE_TTY}" 2>dev/null); }
+       #Helper: restores terminal settings
+       restore_termios() { [ -n "${_OLD_STTY}" ] && stty "${_OLD_STTY}" < "${ACTIVE_TTY}" 2>/dev/null; }
+       #Helper: Restores terminal echo on ANY exit (normal, error, or signal)
+       echo_guard() {
+          save_termios
+          trap 'restore_termios' EXIT
+          trap 'exit 130' INT
+          trap 'exit 129' HUP
+          trap 'exit 143' TERM
+        }
+        print_request_message "${Case_name}" "${MESSAGE}"
+        echo_guard
+        stty -echo < "${ACTIVE_TTY}" 2>/dev/null
+        awk '{ print; exit 0 } END { if (NR == 0) exit 1 }' < "${ACTIVE_TTY}" || exit 1
+        restore_termios
+        printf '\r\n' > "${ACTIVE_TTY}"
     }
+
+
+
+
     
 # With `stty -echo` set: 
 # The "terminal driver" swallows the newline/linefeed from pressing Enter
 # without advancing the cursor
 
 run_auth_type_branches() {
-   print_request_message() { (
-      printf '\a\r\n[%s] %s\r\n' "$1" "$2" > "${ACTIVE_TTY}"
-   ); }
+   print_request_message() { (printf '\a\r\n[%s] %s\r\n' "$1" "$2" > "${ACTIVE_TTY}"; ); }
    
   case "${AUTH_TYPE}" in
     RESIDENT_KEY)
@@ -69,7 +69,6 @@ run_auth_type_branches() {
       exit 0
       ;;
     FIDO2_PIN)
-      echo_guard
       print_request_message 'FIDO2 PIN' "$1"
 
       stty -echo < "${ACTIVE_TTY}" 2>/dev/null
@@ -80,7 +79,6 @@ run_auth_type_branches() {
       exit 0
    ;;
     ENTER_PASSWORD)
-      echo_guard
       print_request_message 'PASSWORD' "$1"
       
       stty -echo < "${ACTIVE_TTY}" 2>/dev/null
