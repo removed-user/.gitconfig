@@ -27,6 +27,10 @@ if [ "${_INTERNAL_ASKPASS:-}" = "1" ]; then
     trap 'exit 143' TERM
   }
 
+# With `stty -echo` set: 
+# The "terminal driver" swallows the newline/linefeed from pressing Enter
+# without advancing the cursor
+
 run_auth_type_branches() {
   case "${AUTH_TYPE}" in
     RESIDENT_KEY)
