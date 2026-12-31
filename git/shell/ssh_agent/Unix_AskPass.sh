@@ -7,7 +7,7 @@
 : "${GIT_CONFIG_DIR:=${HOME}/.config/git}"
 main() { (
     run_askpass() { (
-      process_info() { (
+      capture_caller_info() { (
             PARENT_COMM=$(ps -p "$PPID" -o comm= 2>/dev/null)
             PARENT_ARGS=$(ps -p "$PPID" -o args= 2>/dev/null)
             ARGS="$@"
