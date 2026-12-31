@@ -37,6 +37,8 @@ Request_Action() { (
       trap 'exit 129' HUP
       trap 'exit 143' TERM
     }
+save_termios() { _OLD_STTY=$(stty -g < "${ACTIVE_TTY}"); }
+restore_termios() { stty "${_OLD_STTY}" < "${ACTIVE_TTY}"; }
     
 # With `stty -echo` set: 
 # The "terminal driver" swallows the newline/linefeed from pressing Enter
