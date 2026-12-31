@@ -5,10 +5,22 @@
 : "${GID:=$(getent passwd "$USER" | cut -d: -f4)}"
 : "${GROUP:=$(getent group "${GID}" | cut -d: -f1)}"
 : "${GIT_CONFIG_DIR:=${HOME}/.config/git}"
-Request_Action() { (
+main() { (
 
-if [ "${_INTERNAL_ASKPASS:-}" = "1" ]; then
-
+should_i_run() (
+if [ "${RUN_ASKPASS:-0}" = "1" ]; then
+return 0
+else
+RED='\033[0;31m'
+CLR='\033[0m'
+MESSAGE1='This script is an "AskPass" helper'
+MESSAGE2='It should ONLY be run by other tools/scripts and -'
+MESSAGE3='ONLY by setting the ASKPASS_HELPER variable to this files path'
+printf '%b%s%b: %s\n' "${RED}" '[Askpass Helper]:' "${CLR}" "${MESSAGE1}" >&2;;
+printf '%b%s%b: %s\n' "${RED}" '[Askpass Helper]:' "${CLR}" "${MESSAGE2}" >&2;;
+printf '%b%s%b: %s\n' "${RED}" '[Askpass Helper]:' "${CLR}" "${MESSAGE3}" >&2;;
+fi
+)
   # POSIX-agnostic active TTY lookup:
   # -d: list device nodes themselves
   # -l: long format (exposes owner in $3)
@@ -18,14 +30,19 @@ if [ "${_INTERNAL_ASKPASS:-}" = "1" ]; then
     awk -v USER="${USER}" '$3 == USER { print $NF; exit }' 
     )
 
+Request_Action() { (
   # Helper: restores terminal echo on ANY exit (normal, error, or signal)
-  echo_guard() {
+   echo_guard() {
     _GUARD_TTY="$1"
-    trap 'stty echo < "${_GUARD_TTY}" 2>/dev/null' EXIT
-    trap 'exit 130' INT
-    trap 'exit 129' HUP
-    trap 'exit 143' TERM
-  }
+      trap 'stty echo < "${_GUARD_TTY}" 2>/dev/null' EXIT
+      trap 'exit 130' INT
+      trap 'exit 129' HUP
+      trap 'exit 143' TERM
+    }
+    
+# request_message() { (
+#    printf '\a\r\n[FIDO2] %s\r\n' "$1" > "${ACTIVE_TTY}"
+# ); }
 
 # With `stty -echo` set: 
 # The "terminal driver" swallows the newline/linefeed from pressing Enter
@@ -37,7 +54,6 @@ run_auth_type_branches() {
       printf '\a\r\n[FIDO2] %s\r\n' "$1" > "${ACTIVE_TTY}"
       exit 0
       ;;
-
     FIDO2_PIN)
       echo_guard "${ACTIVE_TTY}"
       printf '\a\r\n[FIDO2 PIN] %s ' "$1" > "${ACTIVE_TTY}"
@@ -49,7 +65,6 @@ run_auth_type_branches() {
 
       exit 0
    ;;
-
     ENTER_PASSWORD)
       echo_guard "${ACTIVE_TTY}"
       printf '\a\r\n[PASSWORD] %s ' "$1" > "${ACTIVE_TTY}"
@@ -74,11 +89,14 @@ run_auth_type_branches() {
      run_auth_type_branches
      return $?
   else 
-     
      return 1
   fi
-#    printf '\a\r\n[FIDO2] %s\r\n' "$1" > "${ACTIVE_TTY}"
 
-fi
 ); }
+should_i_run
+
+
+
 Request_Action "$@"
+); }
+main "$@"
