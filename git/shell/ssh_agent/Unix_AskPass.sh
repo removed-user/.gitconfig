@@ -8,7 +8,6 @@
 main() { (
 
 should_i_run() { (
-set -e
       usage() { (
         RED='\033[0;31m'; CLR='\033[0m'
             printf "  %b%-7s%b\n  === Askpass Helper ===\n" "${RED}" "[ERROR]" "${CLR}"  >&2
@@ -21,13 +20,26 @@ set -e
                 '===========================' 
               printf "  %-10s\n" "$@" >&2
             ); }
-if [ "${RUN_ASKPASS:-0}" = "1" ]; then
-return 0
-else
-usage 
-return 1
-fi
-); }
+            if [ "${RUN_ASKPASS:-0}" = "1" ]; then
+               return 0
+            else
+               usage 
+               return 1
+            fi
+        ); }
+
+
+      process_info() { (
+            PARENT_ARGS=$(ps -p "$PPID" -o args= 2>/dev/null)
+            ARGS="$@"
+            set -- \
+                "=== ${TITLE} ===" "" \
+                "Script"  "${0##*/} (PID: $$)" \
+                "Caller"  "${PARENT_COMM} (PPID: $PPID)" \
+                "Command" "${PARENT_ARGS}" \
+                "Args"    "${ARGS:-none}" \
+                '===========================' ""
+                printf '  %-7s: %s\n' "$@" ); }
 
   # POSIX-agnostic active TTY lookup:
   # -d: list device nodes themselves
@@ -91,7 +103,6 @@ run_auth_type_branches() {
   esac
   }
 
-
   ACTIVE_TTY=$(get_active_tty)
   if [ -n "${ACTIVE_TTY}" ] && [ -w "${ACTIVE_TTY}" ]; then
      run_auth_type_branches
@@ -99,10 +110,8 @@ run_auth_type_branches() {
   else 
      return 1
   fi
-
 ); }
-should_i_run; return $?
-
+should_i_run || return 1
 
 
 Request_Action "$@"
