@@ -5,26 +5,6 @@
 : "${GID:=$(getent passwd "$USER" | cut -d: -f4)}"
 : "${GROUP:=$(getent group "${GID}" | cut -d: -f1)}"
 : "${GIT_CONFIG_DIR:=${HOME}/.config/git}"
-should_i_run() { (
-      usage() { (
-        RED='\033[0;31m'; CLR='\033[0m'
-            printf "  %b%-7s%b\n  === Askpass Helper ===\n" "${RED}" "[ERROR]" "${CLR}"  >&2
-            set -- \
-                'This script is an "AskPass" helper' \
-                'It should ONLY be run by -' \
-                '1.) other tools/scripts' \
-                '2.) Setting `ASKPASS_HELPER=path/to/this/script`' \
-                '3.) Setting `RUN_ASKPASS=1`' \
-                '===========================' 
-              printf "  %-10s\n" "$@" >&2
-            ); }
-            if [ "${RUN_ASKPASS:-0}" = "1" ]; then
-               return 0
-            else
-               usage 
-               return 1
-            fi
-        ); }
 main() { (
       process_info() { (
             PARENT_ARGS=$(ps -p "$PPID" -o args= 2>/dev/null)
@@ -110,6 +90,27 @@ run_auth_type_branches() {
 ); }
 Request_Action "$@"
 ); }
+
+should_i_run() { (
+      usage() { (
+        RED='\033[0;31m'; CLR='\033[0m'
+            printf "  %b%-7s%b\n  === Askpass Helper ===\n" "${RED}" "[ERROR]" "${CLR}"  >&2
+            set -- \
+                'This script is an "AskPass" helper' \
+                'It should ONLY be run by -' \
+                '1.) other tools/scripts' \
+                '2.) Setting `ASKPASS_HELPER=path/to/this/script`' \
+                '3.) Setting `RUN_ASKPASS=1`' \
+                '===========================' 
+              printf "  %-10s\n" "$@" >&2
+            ); }
+            if [ "${RUN_ASKPASS:-0}" = "1" ]; then
+               return 0
+            else
+               usage 
+               return 1
+            fi
+        ); }
 
 should_i_run || return 1
 main "$@"
