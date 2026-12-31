@@ -8,9 +8,7 @@
 main() { (
 
 should_i_run() { (
-if [ "${RUN_ASKPASS:-0}" = "1" ]; then
-return 0
-else
+set -e
       usage() { (
         RED='\033[0;31m'; CLR='\033[0m'
             printf "  %b%-7s%b\n  === Askpass Helper ===\n" "${RED}" "[ERROR]" "${CLR}"  >&2
@@ -23,6 +21,9 @@ else
                 '===========================' 
               printf "  %-10s\n" "$@" >&2
             ); }
+if [ "${RUN_ASKPASS:-0}" = "1" ]; then
+return 0
+else
 usage 
 return 1
 fi
