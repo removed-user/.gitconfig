@@ -13,14 +13,14 @@ return 0
 else
       usage() { (
         RED='\033[0;31m'; CLR='\033[0m'
-            printf "  %b%-7s%b === %bAskpass Helper%b ===\n" "${RED}" "[ERROR]" "${CLR}" "${RED}" "${CLR}" >&2
+            printf "  %b%-7s%b\n  === Askpass Helper ===\n" "${RED}" "[ERROR]" "${CLR}"  >&2
             set -- \
                 'This script is an "AskPass" helper' \
                 'It should ONLY be run by -' \
                 'other tools/scripts' \
                 'Setting the `ASKPASS_HELPER` variable to this scripts path' \
                 '===========================' 
-              printf "  %-7s\n" "$@" >&2
+              printf "  %-10s\n" "$@" >&2
             ); }
 usage 
 return 1
