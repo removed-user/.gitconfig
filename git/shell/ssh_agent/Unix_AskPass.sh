@@ -86,7 +86,7 @@ run_auth_type_branches() {
 
   ACTIVE_TTY=$(get_active_tty)
   if [ -n "${ACTIVE_TTY}" ] && [ -w "${ACTIVE_TTY}" ]; then
-     run_auth_type_branches
+     run_auth_type_branches "$@"
      return $?
   else 
      return 1
