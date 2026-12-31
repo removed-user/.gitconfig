@@ -17,8 +17,9 @@ else
             set -- \
                 'This script is an "AskPass" helper' \
                 'It should ONLY be run by -' \
-                'other tools/scripts' \
-                'Setting the `ASKPASS_HELPER` variable to this scripts path' \
+                '1.) other tools/scripts' \
+                '2.) Setting `ASKPASS_HELPER=path/to/this/script`' \
+                '3.) Setting `RUN_ASKPASS=1`' \
                 '===========================' 
               printf "  %-10s\n" "$@" >&2
             ); }
