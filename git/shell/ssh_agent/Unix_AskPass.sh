@@ -45,7 +45,6 @@ Request_Action() { (
           trap 'exit 129' HUP
           trap 'exit 143' TERM
         }
-        print_request_message "${Case_name}" "${MESSAGE}"
         echo_guard
         stty -echo < "${ACTIVE_TTY}" 2>/dev/null
         awk '{ print; exit 0 } END { if (NR == 0) exit 1 }' < "${ACTIVE_TTY}" || exit 1
