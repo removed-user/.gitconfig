@@ -27,15 +27,7 @@ if [ "${_INTERNAL_ASKPASS:-}" = "1" ]; then
     trap 'exit 143' TERM
   }
 
-  ACTIVE_TTY=$(get_active_tty)
-  if [ -n "${ACTIVE_TTY}" ] && [ -w "${ACTIVE_TTY}" ]; then
-caller_type
-exit $?
-else return 1; fi
-
-
-#    printf '\a\r\n[FIDO2] %s\r\n' "$1" > "${ACTIVE_TTY}"
-
+run_auth_type_branches() {
   case "${AUTH_TYPE}" in
     RESIDENT_KEY)
       printf '\a\r\n[FIDO2] %s\r\n' "$1" > "${ACTIVE_TTY}"
@@ -68,6 +60,19 @@ else return 1; fi
       exit 1
       ;;
   esac
+  }
+
+
+  ACTIVE_TTY=$(get_active_tty)
+  if [ -n "${ACTIVE_TTY}" ] && [ -w "${ACTIVE_TTY}" ]; then
+     run_auth_type_branches
+     return $?
+  else 
+     
+     return 1
+  fi
+#    printf '\a\r\n[FIDO2] %s\r\n' "$1" > "${ACTIVE_TTY}"
+
 fi
 ); }
 Request_Action "$@"
