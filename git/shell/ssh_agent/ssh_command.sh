@@ -138,7 +138,7 @@ set_ssh_args() {
     opt ExitOnForwardFailure=yes
     
     opt XAuthLocation=none
-    opt NumberOfPasswordPrompts=0
+    opt NumberOfPasswordPrompts=1
     opt ProxyUseFdpass=no
     opt StreamLocalBindUnlink=no
     
