@@ -148,9 +148,7 @@ if [ -z "${AUTH_TYPE}" ]; then determine_request_type "$@"; fi
         should_i_run || return 1
         run_askpass "$@"
 ); }
-set -x
 main "$@"
-set +x
 # GIT_ASKPASS        : Path to helper invoked by Git for HTTPS credentials (passes prompt in $1; ignores SSH/FIDO2).
 # SSH_ASKPASS        : Path to helper invoked by OpenSSH (ssh / ssh-keygen) for passphrases, FIDO2 PINs, and key taps.
 # SSH_ASKPASS_PROMPT : Set by OpenSSH (8.4+) to indicate prompt mode:
