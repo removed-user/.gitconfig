@@ -16,7 +16,6 @@ DASH_SOURCE=$(realpath -- "$0" 2>/dev/null || readlink -f -- "$0")
          # -u: Use atime (access time) instead of mtime (modification time)
          ls -dltu /dev/pts/* /dev/tty[0-9]* /dev/ttyv* 2>/dev/null |
          awk -v USER="${USER}" '$3 == USER { print $NF; exit }' 
-         [ -n "${ACTIVE_TTY}" ] || return 1
         ); }
         
       determine_request_type() {
@@ -42,7 +41,7 @@ DASH_SOURCE=$(realpath -- "$0" 2>/dev/null || readlink -f -- "$0")
                 '===========================' ""
                 printf '  %-7s %s\n' "$@" > logs/askpass_helper.log 
                 ); }
-                capture_caller_info
+                capture_caller_info "$@"
       
       if [ -n "${SSH_ASKPASS_PROMPT}" ]; then
       PARSE_PROMPT="${SSH_ASKPASS_PROMPT:-}"; FROM_SSH=y
@@ -120,9 +119,9 @@ run_auth_type_branches() {
   esac
   }
 
-  ACTIVE_TTY=$(get_active_tty)
+  ACTIVE_TTY=$(get_active_tty); [ -n "${ACTIVE_TTY}" ] || return 1
+
   if [ -w "${ACTIVE_TTY}" ]; then
-  
 if [ -z "${AUTH_TYPE}" ]; then determine_request_type "$@"; fi
      run_auth_type_branches "$@"
      return $?
