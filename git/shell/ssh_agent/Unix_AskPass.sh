@@ -31,34 +31,34 @@ main() { (
                 printf '  %-7s: %s\n' "$@" > askpass_helper.log 
                 ); }
 
-    read_tty_secret() {
-       #Helper: Saves terminal settings
-       save_termios() { _OLD_STTY=$(stty -g < "${ACTIVE_TTY}" 2>/dev/null); }
-       #Helper: restores terminal settings
-       restore_termios() { [ -n "${_OLD_STTY}" ] && stty "${_OLD_STTY}" < "${ACTIVE_TTY}" 2>/dev/null; }
-       #Helper: Restores terminal echo on ANY exit (normal, error, or signal)
-       terminal_guard() {
-          save_termios
-          trap 'restore_termios' EXIT
-          trap 'restore_termios; exit 130' INT
-          trap 'restore_termios; exit 129' HUP
-          trap 'restore_termios; exit 143' TERM    
-        }
+      read_tty_secret() {
+         #Helper: Saves terminal settings
+         save_termios() { _OLD_STTY=$(stty -g < "${ACTIVE_TTY}" 2>/dev/null); }
+         #Helper: restores terminal settings
+         restore_termios() { [ -n "${_OLD_STTY}" ] && stty "${_OLD_STTY}" < "${ACTIVE_TTY}" 2>/dev/null; }
+         #Helper: Restores terminal echo on ANY exit (normal, error, or signal)
+         terminal_guard() {
+            save_termios
+            trap 'restore_termios' EXIT
+            trap 'restore_termios; exit 130' INT
+            trap 'restore_termios; exit 129' HUP
+            trap 'restore_termios; exit 143' TERM    
+          }
         
-        terminal_guard
-        stty -echo icanon echonl eof undef < "${ACTIVE_TTY}" 2>/dev/null
-        # Strictly line oriented, print input line; quit immediately
-        sed -n '1{p;q;}' < "${ACTIVE_TTY}" | grep '^' || exit 1
-        # awk '{ print; exit 0 } END { if (NR == 0) exit 1 }' < "${ACTIVE_TTY}" || exit 1
+          terminal_guard
+          stty -echo icanon echonl eof undef < "${ACTIVE_TTY}" 2>/dev/null
+          # Strictly line oriented, print input line; quit immediately
+          sed -n '1{p;q;}' < "${ACTIVE_TTY}" | grep '^' || exit 1
+          # awk '{ print; exit 0 } END { if (NR == 0) exit 1 }' < "${ACTIVE_TTY}" || exit 1
 
         
-        restore_termios
-        # Because of `stty -echo` 
-        # The "terminal driver" swallows the [Enter] keys newline/linefeed without advancing the cursor
-        #Added echonl stty opt; printf '\r\n' > "${ACTIVE_TTY}"
-    }
+          restore_termios
+          # Because of `stty -echo` 
+          # The "terminal driver" swallows the [Enter] keys newline/linefeed without advancing the cursor
+          #Added echonl stty opt; printf '\r\n' > "${ACTIVE_TTY}"
+      }
 
-
+determine_request_type() {
 if [ -z "${AUTH_TYPE:-}" ]; then
     case "${SSH_ASKPASS_PROMPT:-}" in
         none)
@@ -79,7 +79,7 @@ if [ -z "${AUTH_TYPE:-}" ]; then
             ;;
     esac
 fi
-
+}
 
 run_auth_type_branches() {
    print_request_message() { (printf '\a\r\n[%s] %s\r\n' "$1" "$2" > "${ACTIVE_TTY}"; ); }
@@ -108,6 +108,7 @@ run_auth_type_branches() {
 
   ACTIVE_TTY=$(get_active_tty)
   if [ -n "${ACTIVE_TTY}" ] && [ -w "${ACTIVE_TTY}" ]; then
+     capture_caller_info
      run_auth_type_branches "$@"
      return $?
   else 
