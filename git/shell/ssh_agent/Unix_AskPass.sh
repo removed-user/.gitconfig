@@ -121,7 +121,7 @@ run_auth_type_branches() {
   ACTIVE_TTY=$(get_active_tty)
   if [ -n "${ACTIVE_TTY}" ] && [ -w "${ACTIVE_TTY}" ]; then
      capture_caller_info
-if [ -z "${AUTH_TYPE}" ]; then determine_request_type; fi
+if [ -z "${AUTH_TYPE}" ]; then determine_request_type "$@"; fi
      run_auth_type_branches "$@"
      return $?
   else 
