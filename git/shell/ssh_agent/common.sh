@@ -5,9 +5,10 @@
 : "${GID:=$(getent passwd "$USER" | cut -d: -f4)}"
 : "${GROUP:=$(getent group "${GID}" | cut -d: -f1)}"
 : "${GIT_CONFIG_DIR:=${HOME}/.config/git}"
+SSH_ASKPASS="$(git config get data.paths.askpass 2>/dev/null || true)"
 
 # 2. Set if not set
-export USER HOME UID GID GROUP GIT_CONFIG_DIR
+export USER HOME UID GID GROUP GIT_CONFIG_DIR SSH_ASKPASS
 
 ## Error/Status Messages
 message() { (
@@ -34,9 +35,6 @@ info() ( message CYAN "$@"; )
 ensure_agent_dir() { (set -eu; if [ ! -d /run/user/"${UID}"/git_agent ]; then sudo mkdir -p /run/user/"${UID}"/git_agent && sudo chown -R "${USER}":"${GROUP}" /run/user/"${UID}"/git_agent ; fi; ); }
 check_ssh_sk_helper() { (set -eu; if ldd "${SSH_SK_HELPER}" | grep libfido2 >/dev/null 2>&1; then return 0; else err 'Provided SSH_SK_HELPER: '"${SSH_SK_HELPER}"' Does not support libfido2'; return 1; fi; ); }
 
-
-
-
 item_exists() {
 report_missing() ( binary=${1}; case "${binary}" in fido2-token|fido2-cred|fido2-assert) PKG='libfido2-tools' ;; xxd) PKG=xxd ;; rg|ripgrep) PKG='ripgrep' ;; nvim|neovim) PKG='neovim' ;; fzf) PKG='fzf' ;;  bat|batcat) PKG='bat batcat' ;; ssh-sk-helper|ssh-pkcs11-helper|ssh-keygen|ssh-keyscan|ssh-keysign|ssh|ssh-add|ssh-agent|ssh-argv0|ssh-copy-id) PKG='openssh-client' ;; esac ; err 'Missing: '"${binary}"; fx 'Please Install: '"${PKG}"; info 'apt install '"${PKG}" )
 for ITEM in "$@"; do 
@@ -52,8 +50,8 @@ for ITEM in "$@"; do
          else report_missing "${ITEM}"; fi
  done    
 }
-item_exists fido2-token ssh-sk-helper nvim rg fzf xxd
 
+item_exists fido2-token ssh-sk-helper nvim rg fzf xxd
 ensure_agent_dir
 check_ssh_sk_helper
 
@@ -66,10 +64,11 @@ check_ssh_sk_helper
          : "${GID:=$(getent passwd "$USER" | cut -d: -f4)}"
          : "${GROUP:=$(getent group "${GID}" | cut -d: -f1)}"
          : "${GIT_CONFIG_DIR:=${HOME}/.config/git}"
+
          PIDFILE=/run/user/"${UID}"/git_agent/git_ssh_agent.pid
          GIT_SSH_AUTH_SOCK=/run/user/"${UID}"/git_agent/git_ssh_agent.sock
          GIT_SSH_AGENT_PID="${GIT_SSH_AGENT_PID:-}" 
-         SSH_ASKPASS=''
+         SSH_ASKPASS="$(git config get data.paths.askpass 2>/dev/null || true)"
          SSH_ASKPASS_REQUIRE=never
          DISPLAY=''
          SSH_PKCS11_PROVIDER=''
