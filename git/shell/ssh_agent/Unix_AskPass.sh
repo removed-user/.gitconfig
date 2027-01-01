@@ -23,7 +23,7 @@ DASH_SOURCE=$(realpath -- "$0" 2>/dev/null || readlink -f -- "$0")
             PARENT_ARGS=$(ps -p "$PPID" -o args= 2>/dev/null)
             ARGS="$@"
             set -- \
-                "=== ${TITLE} ===" "" \
+                "=== Askpass Helper ===" "" \
                 "Script:"  "${0##*/} (PID: $$)" \
                 "Caller:"  "${PARENT_COMM} (PPID: $PPID)" \
                 "Command:" "${PARENT_ARGS}" \
