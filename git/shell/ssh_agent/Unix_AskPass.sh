@@ -37,7 +37,7 @@ main() { (
        #Helper: restores terminal settings
        restore_termios() { [ -n "${_OLD_STTY}" ] && stty "${_OLD_STTY}" < "${ACTIVE_TTY}" 2>/dev/null; }
        #Helper: Restores terminal echo on ANY exit (normal, error, or signal)
-       echo_guard() {
+       terminal_guard() {
           save_termios
           trap 'restore_termios' EXIT
           trap 'restore_termios; exit 130' INT
@@ -45,8 +45,8 @@ main() { (
           trap 'restore_termios; exit 143' TERM    
         }
         
-        echo_guard
-        stty -echo < "${ACTIVE_TTY}" 2>/dev/null
+        terminal_guard
+        stty -echo eof undef < "${ACTIVE_TTY}" 2>/dev/null
         # Strictly line oriented, print input line; quit immediately
         sed -n '1{p;q;}' < "${ACTIVE_TTY}" | grep '^' || exit 1
         # awk '{ print; exit 0 } END { if (NR == 0) exit 1 }' < "${ACTIVE_TTY}" || exit 1
