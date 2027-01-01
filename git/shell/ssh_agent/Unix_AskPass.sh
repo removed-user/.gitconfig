@@ -28,14 +28,13 @@ DASH_SOURCE=$(realpath -- "$0" 2>/dev/null || readlink -f -- "$0")
                 "Caller:"  "${PARENT_COMM} (PPID: $PPID)" \
                 "Command:" "${PARENT_ARGS}" \
                 "Args:"    "${ARGS:-none}" \
-                '===========================' "" \
-                "ASKPASS DATA:" "SSH" \
-                '===========================' "" \
+                '===========================' "" \ 
+                "" "" \
+                          "ASKPASS DATA:" "" \
+                '============== SSH =============' "" \
                 'SSH_ASKPASS:' "${SSH_ASKPASS}" \
                 'SSH_ASKPASS_PROMPT:' "${SSH_ASKPASS_PROMPT}" \
-                '===========================' "" \
-                "ASKPASS DATA:" "GIT" \
-                '===========================' "" \
+                '============== GIT =============' "" \
                 'GIT_ASKPASS:' "${GIT_ASKPASS}" \
                 'GIT_ASKPASS_PROMPT:' "${GIT_ASKPASS_PROMPT}" \
                 '===========================' ""
