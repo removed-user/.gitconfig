@@ -7,6 +7,25 @@
 : "${GIT_CONFIG_DIR:=${HOME}/.config/git}"
 main() { (
 DASH_SOURCE=$(realpath -- "$0" 2>/dev/null || readlink -f -- "$0")
+
+   should_i_run() { (
+      usage() { (
+        RED='\033[0;31m'; CLR='\033[0m'
+            printf "  %b%-7s%b\n  === Askpass Helper ===\n" "${RED}" "[ERROR]" "${CLR}"  >&2
+            set -- \
+                'This script is an "AskPass" helper' \
+                'It should ONLY be run by -' \
+                '1.) other tools/scripts' \
+                '2.) Setting `SSH_ASKPASS='"${DASH_SOURCE}"'`' \
+                '3.) Setting `RUN_ASKPASS=y`' \
+                '===========================' 
+              printf "  %-10s\n" "$@" >&2 ); }
+              
+   if [ "${RUN_ASKPASS:-n}" = "y" ]; then
+      return 0; else usage; return 1; fi
+        ); }  
+
+
     run_askpass() { (
       get_active_tty() { (
          # TTY lookup:
@@ -130,23 +149,6 @@ if [ -z "${AUTH_TYPE}" ]; then determine_request_type "$@"; fi
   fi
 ); }
 
-   should_i_run() { (
-      usage() { (
-        RED='\033[0;31m'; CLR='\033[0m'
-            printf "  %b%-7s%b\n  === Askpass Helper ===\n" "${RED}" "[ERROR]" "${CLR}"  >&2
-            set -- \
-                'This script is an "AskPass" helper' \
-                'It should ONLY be run by -' \
-                '1.) other tools/scripts' \
-                '2.) Setting `SSH_ASKPASS='"${DASH_SOURCE}"'`' \
-                '3.) Setting `RUN_ASKPASS=y`' \
-                '===========================' 
-              printf "  %-10s\n" "$@" >&2 ); }
-              
-   if [ "${RUN_ASKPASS:-n}" = "y" ]; then
-      return 0; else usage; return 1; fi
-        ); }  
-        
         should_i_run || return 1
         run_askpass "$@"
 ); }
