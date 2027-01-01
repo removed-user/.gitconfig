@@ -54,6 +54,29 @@ main() { (
         printf '\r\n' > "${ACTIVE_TTY}"
     }
 
+
+if [ -z "${AUTH_TYPE:-}" ]; then
+    case "${SSH_ASKPASS_PROMPT:-}" in
+        none)
+            AUTH_TYPE='RESIDENT_KEY'
+            ;;
+        *)
+            case "${1:-}" in
+                *[Pp][Ii][Nn]*)
+                    AUTH_TYPE='FIDO2_PIN'
+                    ;;
+                *[Uu]ser\ presence*|*[Tt]ap\ your\ key*|*[Tt]ouch\ your\ key*)
+                    AUTH_TYPE='RESIDENT_KEY'
+                    ;;
+                *)
+                    AUTH_TYPE='ENTER_PASSWORD'
+                    ;;
+            esac
+            ;;
+    esac
+fi
+
+
 run_auth_type_branches() {
    print_request_message() { (printf '\a\r\n[%s] %s\r\n' "$1" "$2" > "${ACTIVE_TTY}"; ); }
    
