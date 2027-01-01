@@ -5,8 +5,7 @@
 : "${GID:=$(getent passwd "$USER" | cut -d: -f4)}"
 : "${GROUP:=$(getent group "${GID}" | cut -d: -f1)}"
 : "${GIT_CONFIG_DIR:=${HOME}/.config/git}"
-SSH_ASKPASS="$(git config get data.paths.askpass 2>/dev/null || true)"
-
+SSH_ASKPASS="${SSH_ASKPATH:="$(git config get data.paths.askpass 2>/dev/null || true)"}"
 # 2. Set if not set
 export USER HOME UID GID GROUP GIT_CONFIG_DIR SSH_ASKPASS
 
@@ -68,7 +67,7 @@ check_ssh_sk_helper
          PIDFILE=/run/user/"${UID}"/git_agent/git_ssh_agent.pid
          GIT_SSH_AUTH_SOCK=/run/user/"${UID}"/git_agent/git_ssh_agent.sock
          GIT_SSH_AGENT_PID="${GIT_SSH_AGENT_PID:-}" 
-         SSH_ASKPASS="$(git config get data.paths.askpass 2>/dev/null || true)"
+         SSH_ASKPASS="${SSH_ASKPATH}"
          SSH_ASKPASS_REQUIRE=never
          DISPLAY=''
          SSH_PKCS11_PROVIDER=''
