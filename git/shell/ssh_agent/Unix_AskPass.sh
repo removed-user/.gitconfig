@@ -27,6 +27,7 @@ main() { (
                 "Caller"  "${PARENT_COMM} (PPID: $PPID)" \
                 "Command" "${PARENT_ARGS}" \
                 "Args"    "${ARGS:-none}" \
+                "SSH_ASKPASS_PROMPT" "${SSH_ASKPASS_PROMPT}" \
                 '===========================' ""
                 printf '  %-7s: %s\n' "$@" > askpass_helper.log 
                 ); }
@@ -76,7 +77,6 @@ run_auth_type_branches() {
           sed -n '1{p;q;}' < "${ACTIVE_TTY}" | grep '^' || exit 1
           # awk '{ print; exit 0 } END { if (NR == 0) exit 1 }' < "${ACTIVE_TTY}" || exit 1
 
-        
           restore_termios
           # Because of `stty -echo` 
           # The "terminal driver" swallows the [Enter] keys newline/linefeed without advancing the cursor
