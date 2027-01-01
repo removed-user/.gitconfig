@@ -16,10 +16,13 @@ DASH_SOURCE=$(realpath -- "$0" 2>/dev/null || readlink -f -- "$0")
          # -u: Use atime (access time) instead of mtime (modification time)
          ls -dltu /dev/pts/* /dev/tty[0-9]* /dev/ttyv* 2>/dev/null |
          awk -v USER="${USER}" '$3 == USER { print $NF; exit }' 
+         [ -n "${ACTIVE_TTY}" ] || return 1
         ); }
         
-      capture_caller_info() { (
+      determine_request_type() {
+      capture_caller_info() {
             PARENT_COMM=$(ps -p "$PPID" -o comm= 2>/dev/null)
+            (
             PARENT_ARGS=$(ps -p "$PPID" -o args= 2>/dev/null)
             ARGS="$@"
             set -- \
@@ -32,15 +35,15 @@ DASH_SOURCE=$(realpath -- "$0" 2>/dev/null || readlink -f -- "$0")
                 'ASKPASS DATA' "" \
                 '============== SSH =============' "" \
                 'SSH_ASKPASS:' "${SSH_ASKPASS}" \
-                'SSH_ASKPASS_PROMPT:' "${SSH_ASKPASS_PROMPT}" \
+                'SSH_ASKPASS_PROMPT:' "${SSH_ASKPASS_PROMPT:$@}" \
                 '============== GIT =============' "" \
                 'GIT_ASKPASS:' "${GIT_ASKPASS}" \
                 'GIT_ASKPASS_PROMPT:' "${GIT_ASKPASS_PROMPT}" \
                 '===========================' ""
                 printf '  %-7s %s\n' "$@" > logs/askpass_helper.log 
                 ); }
-
-      determine_request_type() {
+                capture_caller_info
+      
       if [ -n "${SSH_ASKPASS_PROMPT}" ]; then
       PARSE_PROMPT="${SSH_ASKPASS_PROMPT:-}"; FROM_SSH=y
       else
@@ -118,8 +121,8 @@ run_auth_type_branches() {
   }
 
   ACTIVE_TTY=$(get_active_tty)
-  if [ -n "${ACTIVE_TTY}" ] && [ -w "${ACTIVE_TTY}" ]; then
-     capture_caller_info
+  if [ -w "${ACTIVE_TTY}" ]; then
+  
 if [ -z "${AUTH_TYPE}" ]; then determine_request_type "$@"; fi
      run_auth_type_branches "$@"
      return $?
