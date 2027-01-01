@@ -12,8 +12,9 @@ main() (
 # Source common functions and set commone env
 # shellcheck disable=SC1091
 . "${AGENT_PREFIX_DIR}/common.sh"
-_git_ssh_env
-
+set -x
+_git_ssh_env > logs/ssh_command.env
+set +x
 
 
 
