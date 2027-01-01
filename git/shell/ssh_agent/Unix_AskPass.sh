@@ -46,7 +46,7 @@ main() { (
         }
         
         terminal_guard
-        stty -echo eof undef < "${ACTIVE_TTY}" 2>/dev/null
+        stty -echo icanon echonl eof undef < "${ACTIVE_TTY}" 2>/dev/null
         # Strictly line oriented, print input line; quit immediately
         sed -n '1{p;q;}' < "${ACTIVE_TTY}" | grep '^' || exit 1
         # awk '{ print; exit 0 } END { if (NR == 0) exit 1 }' < "${ACTIVE_TTY}" || exit 1
@@ -55,7 +55,7 @@ main() { (
         restore_termios
         # Because of `stty -echo` 
         # The "terminal driver" swallows the [Enter] keys newline/linefeed without advancing the cursor
-        printf '\r\n' > "${ACTIVE_TTY}"
+        #Added echonl stty opt; printf '\r\n' > "${ACTIVE_TTY}"
     }
 
 
