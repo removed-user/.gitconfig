@@ -80,7 +80,7 @@ check_ssh_sk_helper
          : "${GROUP:=$(getent group "${GID}" | cut -d: -f1)}"
          : "${GIT_CONFIG_DIR:=${HOME}/.config/git}"
          # Set "proxy" vars  
-         SSH_ASKPATH="$(git config get data.paths.askpass 2>/dev/null || true)"
+         SSH_ASKPATH="$(realpath $(git config get data.paths.askpass 2>/dev/null || true))"
          REQUIRE_SSH_ASKPASS=force
 
          RUN_ASKPASS=y
