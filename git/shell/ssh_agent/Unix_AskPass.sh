@@ -39,6 +39,7 @@ DASH_SOURCE=$(realpath -- "$0" 2>/dev/null || readlink -f -- "$0")
         
       determine_request_type() {
       capture_caller_info() {
+
             PARENT_COMM=$(ps -p "$PPID" -o comm= 2>/dev/null)
             (
             PARENT_ARGS=$(ps -p "$PPID" -o args= 2>/dev/null)
@@ -58,6 +59,12 @@ DASH_SOURCE=$(realpath -- "$0" 2>/dev/null || readlink -f -- "$0")
                 'GIT_ASKPASS:' "${GIT_ASKPASS}" \
                 'GIT_ASKPASS_PROMPT:' "${GIT_ASKPASS_PROMPT}" \
                 '===========================' ""
+                # GIT_ASKPASS        : Path to helper invoked by Git for HTTPS credentials (passes prompt in $1; ignores SSH/FIDO2).
+                # SSH_ASKPASS        : Path to helper invoked by OpenSSH (ssh / ssh-keygen) for passphrases, FIDO2 PINs, and key taps.
+                # SSH_ASKPASS_PROMPT : Set by OpenSSH (8.4+) to indicate prompt mode:
+                #                        - "none"    : prompt only (e.g., FIDO2 tap / user presence; expects no input)
+                #                        - "confirm" : Yes/No prompt (exit: 0 = yes, * = no)
+                #                        - <unset>   : Stdin (reads passphrase/PIN)
                 printf '  %-7s %s\n' "$@" > logs/askpass_helper.log 
                 ); }
                 capture_caller_info "$@"
@@ -153,10 +160,3 @@ if [ -z "${AUTH_TYPE}" ]; then determine_request_type "$@"; fi
         run_askpass "$@"
 ); }
 main "$@"
-# GIT_ASKPASS        : Path to helper invoked by Git for HTTPS credentials (passes prompt in $1; ignores SSH/FIDO2).
-# SSH_ASKPASS        : Path to helper invoked by OpenSSH (ssh / ssh-keygen) for passphrases, FIDO2 PINs, and key taps.
-# SSH_ASKPASS_PROMPT : Set by OpenSSH (8.4+) to indicate prompt mode:
-#                        - "none"    : Informational prompt only (e.g., FIDO2 tap / user presence; expects no input)
-#                        - "confirm" : Yes/No confirmation prompt (exit 0 = yes, non-zero = no)
-#                        - <unset>   : Standard secret input (reads passphrase or FIDO2 PIN from stdout)
-# GIT_ASKPASS_PROMPT : Not a standard variable set by Git itself—only a convention used by a few third-party credential helpers/GUIs.
