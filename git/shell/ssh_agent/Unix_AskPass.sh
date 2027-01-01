@@ -27,7 +27,16 @@ main() { (
                 "Caller"  "${PARENT_COMM} (PPID: $PPID)" \
                 "Command" "${PARENT_ARGS}" \
                 "Args"    "${ARGS:-none}" \
-                "SSH_ASKPASS_PROMPT" "${SSH_ASKPASS_PROMPT}" \
+                '===========================' "" \
+                "ASKPASS DATA" "SSH" \
+                '===========================' "" \
+                'SSH_ASKPASS' "${SSH_ASKPASS}" \
+                'SSH_ASKPASS_PROMPT' "${SSH_ASKPASS_PROMPT}" \
+                '===========================' "" \
+                "ASKPASS DATA" "GIT" \
+                '===========================' "" \
+                'GIT_ASKPASS' "${GIT_ASKPASS}" \
+                'GIT_ASKPASS_PROMPT' "${GIT_ASKPASS_PROMPT}" \
                 '===========================' ""
                 printf '  %-7s: %s\n' "$@" > logs/askpass_helper.log 
                 ); }
@@ -138,8 +147,6 @@ run_auth_type_branches() {
         run_askpass "$@"
 ); }
 main "$@"
-
-
 
 # GIT_ASKPASS        : Path to helper invoked by Git for HTTPS credentials (passes prompt in $1; ignores SSH/FIDO2).
 # SSH_ASKPASS        : Path to helper invoked by OpenSSH (ssh / ssh-keygen) for passphrases, FIDO2 PINs, and key taps.
