@@ -109,3 +109,13 @@ run_auth_type_branches() {
         run_askpass "$@"
 ); }
 main "$@"
+
+
+
+# GIT_ASKPASS        : Path to helper invoked by Git for HTTPS credentials (passes prompt in $1; ignores SSH/FIDO2).
+# SSH_ASKPASS        : Path to helper invoked by OpenSSH (ssh / ssh-keygen) for passphrases, FIDO2 PINs, and key taps.
+# SSH_ASKPASS_PROMPT : Set by OpenSSH (8.4+) to indicate prompt mode:
+#                        - "none"    : Informational prompt only (e.g., FIDO2 tap / user presence; expects no input)
+#                        - "confirm" : Yes/No confirmation prompt (exit 0 = yes, non-zero = no)
+#                        - <unset>   : Standard secret input (reads passphrase or FIDO2 PIN from stdout)
+# GIT_ASKPASS_PROMPT : Not a standard variable set by Git itself—only a convention used by a few third-party credential helpers/GUIs.
