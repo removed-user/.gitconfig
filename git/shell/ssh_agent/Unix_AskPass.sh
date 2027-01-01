@@ -29,7 +29,7 @@ DASH_SOURCE=$(realpath -- "$0" 2>/dev/null || readlink -f -- "$0")
                 "Command:" "${PARENT_ARGS}" \
                 "Args:"    "${ARGS:-none}" \
                 '===========================' "" \ 
-                          "ASKPASS DATA:" "" \
+                'ASKPASS DATA' "" \
                 '============== SSH =============' "" \
                 'SSH_ASKPASS:' "${SSH_ASKPASS}" \
                 'SSH_ASKPASS_PROMPT:' "${SSH_ASKPASS_PROMPT}" \
