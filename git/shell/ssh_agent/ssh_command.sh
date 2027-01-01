@@ -38,7 +38,7 @@ maybe_print_startup_info() {
                 printf '  %-7s: %s\n' "$@" ); }
     
            case "${PARENT_COMM}" in
-              git) TITLE='GIT STARTUP INFO' print_info > ssh_command.log
+              git) TITLE='GIT STARTUP INFO' print_info > logs/ssh_command.log
               #if [ "${0##*/}" != "ssh_command.sh" ]; then TITLE='GIT STARTUP INFO'; print_info > ssh_command.log; fi
       arg_debug() { (
               set -- \
@@ -48,10 +48,10 @@ maybe_print_startup_info() {
                 'GIT_REPO:' "${GIT_REPO}" \
                 'GIT_ARGS:' "${REMAINING_GIT_ARGS}" \
                 '===========================' ""
-                printf '  %-7s %s\n' "$@" > logs/git_arguements.log ); }
+                printf '  %-7s %s\n' "$@" > logs/git_arguments.log ); }
                 arg_debug
               ;;
-              *) TITLE='UNEXPECTED CALLER' print_info 2>&1 | tee ssh_command.log; return 1
+              *) TITLE='UNEXPECTED CALLER' print_info 2>&1 | tee logs/ssh_command.log; return 1
               ;; esac
         }
    
