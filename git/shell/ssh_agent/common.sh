@@ -76,7 +76,8 @@ check_ssh_sk_helper
          # Set "proxy" vars  
          SSH_ASKPATH="$(git config get data.paths.askpass 2>/dev/null || true)"
          REQUIRE_SSH_ASKPASS=force
-         
+
+         RUN_ASKPASS=1
          PIDFILE=/run/user/"${UID}"/git_agent/git_ssh_agent.pid
          GIT_SSH_AUTH_SOCK=/run/user/"${UID}"/git_agent/git_ssh_agent.sock
          GIT_SSH_AGENT_PID="${GIT_SSH_AGENT_PID:-}" 
