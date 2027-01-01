@@ -28,7 +28,7 @@ DASH_SOURCE=$(realpath -- "$0" 2>/dev/null || readlink -f -- "$0")
                 "Caller:"  "${PARENT_COMM} (PPID: $PPID)" \
                 "Command:" "${PARENT_ARGS}" \
                 "Args:"    "${ARGS:-none}" \
-                '===========================' "" \ 
+                '===========================' "" \
                 'ASKPASS DATA' "" \
                 '============== SSH =============' "" \
                 'SSH_ASKPASS:' "${SSH_ASKPASS}" \
