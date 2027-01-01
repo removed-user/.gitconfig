@@ -7,8 +7,11 @@
 : "${GIT_CONFIG_DIR:=${HOME}/.config/git}"
 
 # Set "proxy" vars  
-export SSH_ASKPASS="${SSH_ASKPATH:="$(git config get data.paths.askpass 2>/dev/null || true)"}"
-export SSH_ASKPASS_REQUIRE="${REQUIRE_SSH_ASKPASS:=force}"
+SSH_ASKPATH="$(git config get data.paths.askpass 2>/dev/null || true)"
+REQUIRE_SSH_ASKPASS=force
+
+SSH_ASKPASS="${SSH_ASKPATH}"
+SSH_ASKPASS_REQUIRE="${REQUIRE_SSH_ASKPASS}"
 # prefer: Uses SSH_ASKPASS if DISPLAY is set
 # force: Always uses SSH_ASKPASS
 # never: Never uses SSH_ASKPASS
@@ -70,7 +73,10 @@ check_ssh_sk_helper
          : "${GID:=$(getent passwd "$USER" | cut -d: -f4)}"
          : "${GROUP:=$(getent group "${GID}" | cut -d: -f1)}"
          : "${GIT_CONFIG_DIR:=${HOME}/.config/git}"
-
+         # Set "proxy" vars  
+         SSH_ASKPATH="$(git config get data.paths.askpass 2>/dev/null || true)"
+         REQUIRE_SSH_ASKPASS=force
+         
          PIDFILE=/run/user/"${UID}"/git_agent/git_ssh_agent.pid
          GIT_SSH_AUTH_SOCK=/run/user/"${UID}"/git_agent/git_ssh_agent.sock
          GIT_SSH_AGENT_PID="${GIT_SSH_AGENT_PID:-}" 
@@ -78,7 +84,7 @@ check_ssh_sk_helper
          SSH_ASKPASS_REQUIRE="${REQUIRE_SSH_ASKPASS:=force}"
          DISPLAY=''
          SSH_PKCS11_PROVIDER=''
-         export GIT_SSH_AUTH_SOCK SSH_ASKPASS_REQUIRE PIDFILE SSH_PKCS11_PROVIDER DISPLAY SSH_ASKPASS
+         export GIT_SSH_AUTH_SOCK PIDFILE SSH_PKCS11_PROVIDER DISPLAY SSH_ASKPASS SSH_ASKPASS_REQUIRE
         # SSH_SK_PROVIDER=''
   }
 
