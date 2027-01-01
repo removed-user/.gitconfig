@@ -5,9 +5,18 @@
 : "${GID:=$(getent passwd "$USER" | cut -d: -f4)}"
 : "${GROUP:=$(getent group "${GID}" | cut -d: -f1)}"
 : "${GIT_CONFIG_DIR:=${HOME}/.config/git}"
+
+
+# Set "proxy" vars  
 SSH_ASKPASS="${SSH_ASKPATH:="$(git config get data.paths.askpass 2>/dev/null || true)"}"
+SSH_ASKPASS_REQUIRE="${REQUIRE_SSH_ASKPASS:=force}"
+# prefer: Uses SSH_ASKPASS if DISPLAY is set
+# force: Always uses SSH_ASKPASS
+# never: Never uses SSH_ASKPASS
+
 # 2. Set if not set
-export USER HOME UID GID GROUP GIT_CONFIG_DIR SSH_ASKPASS
+export REQUIRE_SSH_ASKPASS SSH_ASKPATH
+export USER HOME UID GID GROUP GIT_CONFIG_DIR SSH_ASKPASS SSH_ASKPASS_REQUIRE 
 
 ## Error/Status Messages
 message() { (
@@ -68,7 +77,7 @@ check_ssh_sk_helper
          GIT_SSH_AUTH_SOCK=/run/user/"${UID}"/git_agent/git_ssh_agent.sock
          GIT_SSH_AGENT_PID="${GIT_SSH_AGENT_PID:-}" 
          SSH_ASKPASS="${SSH_ASKPATH}"
-         SSH_ASKPASS_REQUIRE=never
+         SSH_ASKPASS_REQUIRE="${REQUIRE_SSH_ASKPASS:=force}"
          DISPLAY=''
          SSH_PKCS11_PROVIDER=''
          export GIT_SSH_AUTH_SOCK SSH_ASKPASS_REQUIRE PIDFILE SSH_PKCS11_PROVIDER DISPLAY SSH_ASKPASS
