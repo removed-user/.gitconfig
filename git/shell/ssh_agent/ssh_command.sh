@@ -9,11 +9,14 @@ main() (
    get_agent_dir() ( DASH_SOURCE=$(realpath -- "$0" 2>/dev/null || readlink -f -- "$0"); git -C "$(dirname -- "$DASH_SOURCE")" rev-parse --show-prefix | sed 's|/$||; /^$/s|^|.|' )
    AGENT_PREFIX_DIR="${GIT_CONFIG_DIR}"/"$(get_agent_dir)"
 
-   # Source common functions and set commone env
+# Source common functions and set commone env
 # shellcheck disable=SC1091
-   . "${AGENT_PREFIX_DIR}/common.sh"
-   _git_ssh_env
-   
+. "${AGENT_PREFIX_DIR}/common.sh"
+_git_ssh_env
+
+
+
+
 ensure_active_agent() {
       if [ -z "$GIT_SSH_AGENT_PID" ]; then if [ -r "$PIDFILE" ]; then 
       read -r GIT_SSH_AGENT_PID < "$PIDFILE"
@@ -30,7 +33,7 @@ maybe_print_startup_info() {
                 "Script"  "${0##*/} (PID: $$)" \
                 "Caller"  "${PARENT_COMM} (PPID: $PPID)" \
                 "Command" "${PARENT_ARGS}" \
-                "Git Args"    "${ARGS:-none}" \
+                "SSH_Command Args"    "${ARGS:-none}" \
                 '===========================' ""
                 printf '  %-7s: %s\n' "$@" ); }
     
@@ -45,7 +48,7 @@ maybe_print_startup_info() {
                 'GIT_REPO:' "${GIT_REPO}" \
                 'GIT_ARGS:' "${REMAINING_GIT_ARGS}" \
                 '===========================' ""
-                printf '  %-7s %s\n' "$@" > git_args ); }
+                printf '  %-7s %s\n' "$@" > logs/git_arguements.log ); }
                 arg_debug
               ;;
               *) TITLE='UNEXPECTED CALLER' print_info 2>&1 | tee ssh_command.log; return 1
