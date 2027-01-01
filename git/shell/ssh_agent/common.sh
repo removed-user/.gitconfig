@@ -77,7 +77,7 @@ check_ssh_sk_helper
          SSH_ASKPATH="$(git config get data.paths.askpass 2>/dev/null || true)"
          REQUIRE_SSH_ASKPASS=force
 
-         RUN_ASKPASS=1
+         RUN_ASKPASS=y
          PIDFILE=/run/user/"${UID}"/git_agent/git_ssh_agent.pid
          GIT_SSH_AUTH_SOCK=/run/user/"${UID}"/git_agent/git_ssh_agent.sock
          GIT_SSH_AGENT_PID="${GIT_SSH_AGENT_PID:-}" 
@@ -85,7 +85,7 @@ check_ssh_sk_helper
          SSH_ASKPASS_REQUIRE="${REQUIRE_SSH_ASKPASS:=force}"
          DISPLAY=''
          SSH_PKCS11_PROVIDER=''
-         export GIT_SSH_AUTH_SOCK PIDFILE SSH_PKCS11_PROVIDER DISPLAY SSH_ASKPASS SSH_ASKPASS_REQUIRE
+         export GIT_SSH_AUTH_SOCK PIDFILE SSH_PKCS11_PROVIDER DISPLAY SSH_ASKPASS SSH_ASKPASS_REQUIRE RUN_ASKPASS
         # SSH_SK_PROVIDER=''
   }
 
