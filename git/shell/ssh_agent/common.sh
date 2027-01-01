@@ -6,16 +6,14 @@
 : "${GROUP:=$(getent group "${GID}" | cut -d: -f1)}"
 : "${GIT_CONFIG_DIR:=${HOME}/.config/git}"
 
-
 # Set "proxy" vars  
-SSH_ASKPASS="${SSH_ASKPATH:="$(git config get data.paths.askpass 2>/dev/null || true)"}"
-SSH_ASKPASS_REQUIRE="${REQUIRE_SSH_ASKPASS:=force}"
+export SSH_ASKPASS="${SSH_ASKPATH:="$(git config get data.paths.askpass 2>/dev/null || true)"}"
+export SSH_ASKPASS_REQUIRE="${REQUIRE_SSH_ASKPASS:=force}"
 # prefer: Uses SSH_ASKPASS if DISPLAY is set
 # force: Always uses SSH_ASKPASS
 # never: Never uses SSH_ASKPASS
 
 # 2. Set if not set
-export REQUIRE_SSH_ASKPASS SSH_ASKPATH
 export USER HOME UID GID GROUP GIT_CONFIG_DIR SSH_ASKPASS SSH_ASKPASS_REQUIRE 
 
 ## Error/Status Messages
