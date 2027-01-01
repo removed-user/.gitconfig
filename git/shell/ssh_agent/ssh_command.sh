@@ -12,11 +12,7 @@ main() (
 # Source common functions and set commone env
 # shellcheck disable=SC1091
 . "${AGENT_PREFIX_DIR}/common.sh"
-set -x
-_git_ssh_env > logs/ssh_command.env
-set +x
-
-
+_git_ssh_env
 
 ensure_active_agent() {
       if [ -z "$GIT_SSH_AGENT_PID" ]; then if [ -r "$PIDFILE" ]; then 
