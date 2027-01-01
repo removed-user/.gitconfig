@@ -24,22 +24,22 @@ DASH_SOURCE=$(realpath -- "$0" 2>/dev/null || readlink -f -- "$0")
             ARGS="$@"
             set -- \
                 "=== ${TITLE} ===" "" \
-                "Script"  "${0##*/} (PID: $$)" \
-                "Caller"  "${PARENT_COMM} (PPID: $PPID)" \
-                "Command" "${PARENT_ARGS}" \
-                "Args"    "${ARGS:-none}" \
+                "Script:"  "${0##*/} (PID: $$)" \
+                "Caller:"  "${PARENT_COMM} (PPID: $PPID)" \
+                "Command:" "${PARENT_ARGS}" \
+                "Args:"    "${ARGS:-none}" \
                 '===========================' "" \
-                "ASKPASS DATA" "SSH" \
+                "ASKPASS DATA:" "SSH" \
                 '===========================' "" \
-                'SSH_ASKPASS' "${SSH_ASKPASS}" \
-                'SSH_ASKPASS_PROMPT' "${SSH_ASKPASS_PROMPT}" \
+                'SSH_ASKPASS:' "${SSH_ASKPASS}" \
+                'SSH_ASKPASS_PROMPT:' "${SSH_ASKPASS_PROMPT}" \
                 '===========================' "" \
-                "ASKPASS DATA" "GIT" \
+                "ASKPASS DATA:" "GIT" \
                 '===========================' "" \
-                'GIT_ASKPASS' "${GIT_ASKPASS}" \
-                'GIT_ASKPASS_PROMPT' "${GIT_ASKPASS_PROMPT}" \
+                'GIT_ASKPASS:' "${GIT_ASKPASS}" \
+                'GIT_ASKPASS_PROMPT:' "${GIT_ASKPASS_PROMPT}" \
                 '===========================' ""
-                printf '  %-7s: %s\n' "$@" > logs/askpass_helper.log 
+                printf '  %-7s %s\n' "$@" > logs/askpass_helper.log 
                 ); }
 
       determine_request_type() {
