@@ -42,8 +42,12 @@ main() { (
                 ); }
 
       determine_request_type() {
-      if [ -z "${AUTH_TYPE:-}" ]; then
-          case "${SSH_ASKPASS_PROMPT:-}" in
+      if [ -n "${SSH_ASKPASS_PROMPT}" ]; then
+      PARSE_PROMPT="${SSH_ASKPASS_PROMPT:-}"; FROM_SSH=y
+      else
+      PARSE_PROMPT="${1:-}"; FROM_SSH=n
+      fi
+          case "${PARSE_PROMPT}" in
               none)
                   AUTH_TYPE='RESIDENT_KEY'
                   ;;
@@ -61,7 +65,6 @@ main() { (
                   esac
                   ;;
             esac
-        fi
       }
 
 run_auth_type_branches() {
@@ -118,7 +121,7 @@ run_auth_type_branches() {
   ACTIVE_TTY=$(get_active_tty)
   if [ -n "${ACTIVE_TTY}" ] && [ -w "${ACTIVE_TTY}" ]; then
      capture_caller_info
-     determine_request_type
+if [ -z "${AUTH_TYPE}" ]; then determine_request_type; fi
      run_auth_type_branches "$@"
      return $?
   else 
