@@ -26,13 +26,19 @@ GREEN='\033[0;32m'
 ORANGE='\033[0;33m' 
 CYAN='\033[0;36m' 
 CLR='\033[0m'
+
+case "${INTERACTIVE:-y}" in 
+y) OUTPUT='>&2' ;;
+n) OUTPUT='> logs/ssh_errors.log' ;;
+esac
+
 # shellcheck disable=SC2124
 COLOR="${1}";  [ $# -gt 0 ] && shift; MESSAGE="${@}"
    case ${COLOR} in
-    GREEN) printf '%b%s%b: %s\n' "${GREEN}" '[STATUS]' "${CLR}" "${MESSAGE}" >&2;;
-      RED) printf '%b%s%b: %s\n' "${RED}" '[ERROR]' "${CLR}" "${MESSAGE}" >&2;;
-   ORANGE) printf '%b%s%b: %s\n' "${ORANGE}" '[FIXING]' "${CLR}" "${MESSAGE}" >&2;;
-     CYAN) printf '%b%s%b: %s\n' "${CYAN}" '[INFO]' "${CLR}" "${MESSAGE}" >&2;;
+    GREEN) eval "printf '%b%s%b: %s\n' '"${GREEN}"'  '[STATUS]' '"${CLR}"' '"${MESSAGE}"' "${OUTPUT}"";;
+      RED) eval "printf '%b%s%b: %s\n' '"${RED}"'    '[ERROR]'  '"${CLR}"' '"${MESSAGE}"' "${OUTPUT}"";;
+   ORANGE) eval "printf '%b%s%b: %s\n' '"${ORANGE}"' '[FIXING]' '"${CLR}"' '"${MESSAGE}"' "${OUTPUT}"";;
+     CYAN) eval "printf '%b%s%b: %s\n' '"${CYAN}"'   '[INFO]'   '"${CLR}"' '"${MESSAGE}"' "${OUTPUT}"";;
 esac 
 ); }
 msg() ( message GREEN "$@"; )
