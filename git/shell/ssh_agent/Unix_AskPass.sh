@@ -40,9 +40,9 @@ main() { (
        echo_guard() {
           save_termios
           trap 'restore_termios' EXIT
-          trap 'exit 130' INT
-          trap 'exit 129' HUP
-          trap 'exit 143' TERM
+          trap 'restore_termios; exit 130' INT
+          trap 'restore_termios; exit 129' HUP
+          trap 'restore_termios; exit 143' TERM    
         }
         
         echo_guard
