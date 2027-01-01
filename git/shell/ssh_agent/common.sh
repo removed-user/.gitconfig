@@ -35,10 +35,10 @@ esac
 # shellcheck disable=SC2124
 COLOR="${1}";  [ $# -gt 0 ] && shift; MESSAGE="${@}"
    case ${COLOR} in
-    GREEN) eval "printf '%b%s%b: %s\n' '"${GREEN}"'  '[STATUS]' '"${CLR}"' '"${MESSAGE}"' "${OUTPUT}"";;
-      RED) eval "printf '%b%s%b: %s\n' '"${RED}"'    '[ERROR]'  '"${CLR}"' '"${MESSAGE}"' "${OUTPUT}"";;
-   ORANGE) eval "printf '%b%s%b: %s\n' '"${ORANGE}"' '[FIXING]' '"${CLR}"' '"${MESSAGE}"' "${OUTPUT}"";;
-     CYAN) eval "printf '%b%s%b: %s\n' '"${CYAN}"'   '[INFO]'   '"${CLR}"' '"${MESSAGE}"' "${OUTPUT}"";;
+    GREEN) eval "printf '%b%-8s%b: %s\n' '"${GREEN}"'  '[STATUS]' '"${CLR}"' '"${MESSAGE}"' "${OUTPUT}"";;
+      RED) eval "printf '%b%-8s%b: %s\n' '"${RED}"'    '[ERROR]'  '"${CLR}"' '"${MESSAGE}"' "${OUTPUT}"";;
+   ORANGE) eval "printf '%b%-8s%b: %s\n' '"${ORANGE}"' '[FIXING]' '"${CLR}"' '"${MESSAGE}"' "${OUTPUT}"";;
+     CYAN) eval "printf '%b%-8s%b: %s\n' '"${CYAN}"'   '[INFO]'   '"${CLR}"' '"${MESSAGE}"' "${OUTPUT}"";;
 esac 
 ); }
 msg() ( message GREEN "$@"; )
