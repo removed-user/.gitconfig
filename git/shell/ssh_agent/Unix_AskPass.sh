@@ -31,6 +31,31 @@ main() { (
                 printf '  %-7s: %s\n' "$@" > askpass_helper.log 
                 ); }
 
+determine_request_type() {
+if [ -z "${AUTH_TYPE:-}" ]; then
+    case "${SSH_ASKPASS_PROMPT:-}" in
+        none)
+            AUTH_TYPE='RESIDENT_KEY'
+            ;;
+        *)
+            case "${1:-}" in
+                *[Pp][Ii][Nn]*)
+                    AUTH_TYPE='FIDO2_PIN'
+                    ;;
+                *[Uu]ser\ presence*|*[Tt]ap\ your\ key*|*[Tt]ouch\ your\ key*)
+                    AUTH_TYPE='RESIDENT_KEY'
+                    ;;
+                *)
+                    AUTH_TYPE='ENTER_PASSWORD'
+                    ;;
+            esac
+            ;;
+    esac
+fi
+}
+
+run_auth_type_branches() {
+      print_request_message() { (printf '\a\r\n[%s] %s\r\n' "$1" "$2" > "${ACTIVE_TTY}"; ); }
       read_tty_secret() {
          #Helper: Saves terminal settings
          save_termios() { _OLD_STTY=$(stty -g < "${ACTIVE_TTY}" 2>/dev/null); }
@@ -58,31 +83,6 @@ main() { (
           #Added echonl stty opt; printf '\r\n' > "${ACTIVE_TTY}"
       }
 
-determine_request_type() {
-if [ -z "${AUTH_TYPE:-}" ]; then
-    case "${SSH_ASKPASS_PROMPT:-}" in
-        none)
-            AUTH_TYPE='RESIDENT_KEY'
-            ;;
-        *)
-            case "${1:-}" in
-                *[Pp][Ii][Nn]*)
-                    AUTH_TYPE='FIDO2_PIN'
-                    ;;
-                *[Uu]ser\ presence*|*[Tt]ap\ your\ key*|*[Tt]ouch\ your\ key*)
-                    AUTH_TYPE='RESIDENT_KEY'
-                    ;;
-                *)
-                    AUTH_TYPE='ENTER_PASSWORD'
-                    ;;
-            esac
-            ;;
-    esac
-fi
-}
-
-run_auth_type_branches() {
-   print_request_message() { (printf '\a\r\n[%s] %s\r\n' "$1" "$2" > "${ACTIVE_TTY}"; ); }
    
   case "${AUTH_TYPE}" in
     RESIDENT_KEY)
@@ -109,6 +109,7 @@ run_auth_type_branches() {
   ACTIVE_TTY=$(get_active_tty)
   if [ -n "${ACTIVE_TTY}" ] && [ -w "${ACTIVE_TTY}" ]; then
      capture_caller_info
+     determine_request_type
      run_auth_type_branches "$@"
      return $?
   else 
