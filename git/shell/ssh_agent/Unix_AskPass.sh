@@ -6,6 +6,7 @@
 : "${GROUP:=$(getent group "${GID}" | cut -d: -f1)}"
 : "${GIT_CONFIG_DIR:=${HOME}/.config/git}"
 main() { (
+DASH_SOURCE=$(realpath -- "$0" 2>/dev/null || readlink -f -- "$0")
     run_askpass() { (
       get_active_tty() { (
          # TTY lookup:
@@ -137,8 +138,8 @@ if [ -z "${AUTH_TYPE}" ]; then determine_request_type "$@"; fi
                 'This script is an "AskPass" helper' \
                 'It should ONLY be run by -' \
                 '1.) other tools/scripts' \
-                '2.) Setting `SSH_ASKPASS=path/to/this/script`' \
-                '3.) Setting `RUN_ASKPASS=1`' \
+                '2.) Setting `SSH_ASKPASS='"${DASH_SOURCE}"'`' \
+                '3.) Setting `RUN_ASKPASS=y`' \
                 '===========================' 
               printf "  %-10s\n" "$@" >&2 ); }
               
