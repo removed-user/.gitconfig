@@ -29,7 +29,7 @@ main() { (
                 "Args"    "${ARGS:-none}" \
                 "SSH_ASKPASS_PROMPT" "${SSH_ASKPASS_PROMPT}" \
                 '===========================' ""
-                printf '  %-7s: %s\n' "$@" > askpass_helper.log 
+                printf '  %-7s: %s\n' "$@" > logs/askpass_helper.log 
                 ); }
 
       determine_request_type() {
