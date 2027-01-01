@@ -47,7 +47,11 @@ main() { (
         
         echo_guard
         stty -echo < "${ACTIVE_TTY}" 2>/dev/null
-        awk '{ print; exit 0 } END { if (NR == 0) exit 1 }' < "${ACTIVE_TTY}" || exit 1
+        # Strictly line oriented, print input line; quit immediately
+        sed -n '1{p;q;}' < "${ACTIVE_TTY}" | grep '^' || exit 1
+        # awk '{ print; exit 0 } END { if (NR == 0) exit 1 }' < "${ACTIVE_TTY}" || exit 1
+
+        
         restore_termios
         # Because of `stty -echo` 
         # The "terminal driver" swallows the [Enter] keys newline/linefeed without advancing the cursor
