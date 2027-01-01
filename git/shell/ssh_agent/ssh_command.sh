@@ -166,7 +166,7 @@ exec_ssh() { (
   set_ssh_args
   eval "set -- ${SSH_ARGS}"
   
-  printf '[%s]\n' "$@" "${GIT_HOST}" "${GIT_CMD} ${GIT_REPO}" ${REMAINING_GIT_ARGS} > ssh_argv.log
+  printf '[%s]\n' "$@" "${GIT_HOST}" "${GIT_CMD} ${GIT_REPO}" ${REMAINING_GIT_ARGS} > logs/ssh_argv.log
     
   SSH_AGENT_PID="$GIT_SSH_AGENT_PID" SSH_AUTH_SOCK="$GIT_SSH_AUTH_SOCK" \
     exec /usr/bin/ssh -F /dev/null "$@" "${GIT_HOST}" "${GIT_CMD} ${GIT_REPO}" ${REMAINING_GIT_ARGS}
