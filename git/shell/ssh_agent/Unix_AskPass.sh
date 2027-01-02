@@ -39,7 +39,6 @@ DASH_SOURCE=$(realpath -- "$0" 2>/dev/null || readlink -f -- "$0")
         
       determine_request_type() {
       capture_caller_info() {
-
             PARENT_COMM=$(ps -p "$PPID" -o comm= 2>/dev/null)
             (
             PARENT_ARGS=$(ps -p "$PPID" -o args= 2>/dev/null)
@@ -68,6 +67,8 @@ DASH_SOURCE=$(realpath -- "$0" 2>/dev/null || readlink -f -- "$0")
                 printf '  %-7s %s\n' "$@" > logs/askpass_helper.log 
                 ); }
                 capture_caller_info "$@"
+
+       case "${PARENT_COMM}" in ssh-add|ssh-agent|ssh-argv0|ssh-copy-id|ssh-keygen|ssh-keyscan);; *) return 1 ;; esac
       
       if [ -n "${SSH_ASKPASS_PROMPT}" ]; then
       PARSE_PROMPT="${SSH_ASKPASS_PROMPT:-}"; FROM_SSH=y
@@ -155,7 +156,6 @@ if [ -z "${AUTH_TYPE}" ]; then determine_request_type "$@"; fi
      return 1
   fi
 ); }
-
         should_i_run || return 1
         run_askpass "$@"
 ); }
