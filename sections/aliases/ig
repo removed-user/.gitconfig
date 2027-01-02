@@ -1,12 +1,7 @@
 git config --file="${HOME}/.config/git/sections/aliases/main" alias.ig '!f() {
   root=$(git rev-parse --show-toplevel) || return 1
   file="$root/.gitignore"
-  [ -f "$file" ] || : > "$file"
   for arg in "$@"; do
-    awk -v ARG="$arg" '\''
-      $0 == ARG { found = 1; next }
-      { print }
-      END { if (!found) print ARG }
-    '\'' "$file" > "$file.tmp" && mv "$file.tmp" "$file"
+    grep -qxF -- "$arg" "$file" 2>/dev/null || printf "%s\n" "$arg" >> "$file"
   done
 }; f'
