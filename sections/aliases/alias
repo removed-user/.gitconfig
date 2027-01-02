@@ -1,2 +1,2 @@
 [alias]
-alias = '!f() { git config --file=\"${HOME}\"/.config/git/sections/aliases/main alias.\"$1\" \"$2\"; }; f'
+    alias = "!f() { if [ -z \"$1\" ]; then git config --get-regexp '^alias\\.'; elif [ -z \"$2\" ]; then git config --get \"alias.$1\"; else git config --file=\"${HOME}/.config/git/sections/aliases/main\" \"alias.$1\" \"$2\"; fi; }; f"
