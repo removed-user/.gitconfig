@@ -8,6 +8,7 @@ git reset --hard origin/main
 git clean -fd
 git pull 
 set_exec() ( find "${SCRIPT_DIR}" -name '.git' -prune -o \( -name '*.sh' -o -name '*.bash' -o -name '*.dash' -o -name '*.awk' \) -exec chmod +x {} \; )
-
+export PROMPT_DIRTRIM=3
+export PS1='\u@\h:\w\$ '
 set_exec
 cd -
