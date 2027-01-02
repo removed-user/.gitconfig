@@ -129,7 +129,7 @@ run_auth_type_branches() {
       exit 0
       ;;
     FIDO2_PIN)
-      print_request_message 'FIDO2 PIN' "$1"
+      print_request_message 'FIDO2' "$1"
       read_tty_secret
       exit 0
    ;;
@@ -139,7 +139,7 @@ run_auth_type_branches() {
       exit 0
       ;;
     *)
-       print_request_message 'ASKPASS' "Unknown AUTH_TYPE: ${AUTH_TYPE}"
+       print_request_message 'Askpass_Helper' "Unknown AUTH_TYPE: ${AUTH_TYPE}"
       exit 1
       ;;
   esac
