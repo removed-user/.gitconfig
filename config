@@ -65,7 +65,10 @@
     path = sections/branch/latest
     path = sections/branch/dev
 
+    path = sections/aliases/alias
     path = sections/aliases/core
+    path = sections/aliases/main
+
     path = sections/maintenance/default
     path = sections/submodule/default
     path = sections/status/default
