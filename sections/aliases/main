@@ -7,11 +7,10 @@
 	where = "!f() {\n  origin=$(git config --show-origin --get \"$1\" | cut -f1)\n  file=${origin#file:}\n  [ -f \"$file\" ] || { echo \"Not from a file: $origin\" >&2; return 1; }\n  awk -v target=\"$1\" '\n    /^[[:space:]]*\\[/ {\n      sec = $0\n      sub(/^[[:space:]]*\\[/, \"\", sec)\n      sub(/\\][[:space:]]*(#.*)?$/, \"\", sec)\n      if (match(sec, /\"/)) {\n        header = substr(sec, 1, RSTART - 1)\n        sub(/[[:space:]]+$/, \"\", header)\n        subsec = substr(sec, RSTART + 1)\n        sub(/\".*$/, \"\", subsec)\n        prefix = tolower(header) \".\" subsec\n      } else {\n        prefix = tolower(sec)\n      }\n      next\n    }\n    /^[[:space:]]*[^#;[:space:]]/ {\n      line = $0\n      sub(/^[[:space:]]+/, \"\", line)\n      sub(/[[:space:]]*=.*/, \"\", line)\n      if (prefix \".\" tolower(line) == tolower(target)) {\n        found = NR\n      }\n    }\n    END {\n      if (found) print FILENAME \":\" found\n      else exit 1\n    }\n  ' \"$file\"\n}; f"
 
 
-	ig = "!f() {\n  root=$(git rev-parse --show-toplevel) || return 1\n  file=\"$root/.gitignore\"\nif [ -z \"${1}\" ]; then cat \"${file}\"; else \n  for arg in \"$@\"; do\n    grep -qxF -- \"$arg\" \"$file\" 2>/dev/null || printf \"%s\\n\" \"$arg\" >> \"$file\"\n  done\nfi\n}; f"
+	ig = "!f() {\n  root=$(git rev-parse --show-toplevel) || return 1\n  file=\"$root/.gitignore\"\nif [ -z \"${1}\" ]; then cat \"${file}\"; else \n  for arg in \"$@\"; do\n  case  $(grep -qxF -- \"$arg\" \"$file\" 2>/dev/null; echo $?) in\n  0) cat \"$file\" | sed -e s#\"^${arg}\\$\"##g -e  \"/^[[:space:]]*\\$/d\"| tee \"$file\" ;;\n  1) printf \"%s\\n\" \"$arg\" | tee -a \"$file\" >/dev/null; cat \"${file}\" ;;\n  *) ;; esac\n  done\nsed \"/^[[:space:]]*\\$/d\" -i \"${file}\"\nfi\n}; f"
 	
 	branches = branch --sort=-committerdate --format='%(HEAD) %(color:yellow)%(refname:short)%(color:reset) - %(contents:subject) %(color:green)(%(committerdate:relative))%(color:reset)'
 	c = "!f() printf \"\\033c\"; f"
-	ig2 = "!f() {\n  root=$(git rev-parse --show-toplevel) || return 1\n  file=\"$root/.gitignore\"\nif [ -z \"${1}\" ]; then cat \"${file}\"; else \n  for arg in \"$@\"; do\n  case  $(grep -qxF -- \"$arg\" \"$file\" 2>/dev/null; echo $?) in\n  0) cat \"$file\" | sed s#\"^${arg}\\$\"##g 2>&1 | sort -uo \"$file\" ;;\n  1)  printf \"%s\\n\" \"$arg\" >> \"$file\" ;;\n  *) ;; esac\n  done\nfi\n}; f"
 
 #[alias "repo"]
 #    lg = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
