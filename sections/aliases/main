@@ -10,6 +10,7 @@
 	ig = "!f() {\n  root=$(git rev-parse --show-toplevel) || return 1\n  file=\"$root/.gitignore\"\nif [ -z \"${1}\" ]; then cat \"${file}\"; else \n  for arg in \"$@\"; do\n    grep -qxF -- \"$arg\" \"$file\" 2>/dev/null || printf \"%s\\n\" \"$arg\" >> \"$file\"\n  done\nfi\n}; f"
 	
 	branches = branch --sort=-committerdate --format='%(HEAD) %(color:yellow)%(refname:short)%(color:reset) - %(contents:subject) %(color:green)(%(committerdate:relative))%(color:reset)'
+	c = "!f() printf \"\\033c\"; f"
 
 #[alias "repo"]
 #    lg = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
