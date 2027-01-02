@@ -1,0 +1,1 @@
+git config --global alias.alias '!f() { git config --file="${HOME}"/.config/git/sections/aliases/main alias."$1" "$2"; }; f'
