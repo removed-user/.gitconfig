@@ -12,24 +12,11 @@
    lockfilePid = true
    checkRoundtripEncoding = UTF-8 ascii
 
-      attributesfile = sections/GIT_WORK_TREE/templates/.gitattributes
-      excludesFile =  sections/GIT_WORK_TREE/templates/.gitignore
-		 # "${HOME}"/.config/git/attributes
-		 # "${HOME}"/.config/git/ignore
+   attributesfile = sections/GIT_WORK_TREE/templates/.gitattributes
+   excludesFile =  sections/GIT_WORK_TREE/templates/.gitignore
 
+   sshCommand = git/shell/ssh_agent/ssh_command.sh
 
-    sshCommand = git/shell/ssh_agent/ssh_command.sh
-#   sshCommand = "f() { sh git/shell/ssh_agent/ssh_command.sh \"$@\" >&2; }; f"
-
-
-
-
-	
-#   sshCommand = "f() { sh -c git/shell/ssh_agent/ssh_command.sh _ \"$@\" >&2; }; f"
-
-#### OG  sshCommand = "f() { sh -c git/shell/ssh_agent/ssh_command.sh \"$@\" >&2; }; f"
-
-   
    hooksPath = /dev/null
 
 [init]
@@ -42,38 +29,39 @@
     all = true
     pruneTags = true
     output = full
-	followRemoteHEAD = always
-	showForcedUpdates = true
-	recurseSubmodules = true
+    followRemoteHEAD = always
+    showForcedUpdates = true
+    recurseSubmodules = true
 
 [pull]
     rebase = true
     ff = only
 
 [push]
-	default = upstream
-	autoSetupRemote = true
+    default = upstream
+    autoSetupRemote = true
 
 #[rebase]
 #   autostash = 1
 
 [include]
+
 #path = host/perhost_switch 
 #path = git/host/perhost_switch
-    
+
     path = sections/hosts/host-switch
     path = sections/hosts/insteadOf/insteadOf
     path = sections/hosts/insteadOf/pushInsteadOf
 
     path = sections/protocol/default
 
-	path = sections/remote/clean
+    path = sections/remote/clean
     path = sections/remote/default
-	path = sections/remote/origin
+    path = sections/remote/origin
     path = sections/remote/local
 
     path = sections/branch/default
-	path = sections/branch/main
+    path = sections/branch/main
     path = sections/branch/latest
     path = sections/branch/dev
 
@@ -97,6 +85,6 @@
 [includeIf "worktree:~/.config/git"]
     path = git_config_gitdir/gitconfig
 
-	### pull down all pull requests on my repos
+    ### pull down all pull requests on my repos
 [includeIf "hasconfig:remote.*.url:**removed-user/**"]
     path = sections/remote/pull_requests
