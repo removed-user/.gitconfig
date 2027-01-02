@@ -5,9 +5,14 @@ if [ -z "${1}" ]; then cat "${file}"; else
   for arg in "$@"; do
   case  $(grep -qxF -- "$arg" "$file" 2>/dev/null; echo $?) in
   0) cat "$file" | sed 's#'"^${arg}\$"'##g' 2>&1 | sort -uo "$file" ;;
-  1) { [ -f "$file" ] && cat "$file"; printf "%s\n" "$arg"; } | tee "$file" ;;
+  1) 
+if [ -f "$file" ]; then 
+cat 2>&1 << EOF | tee "$file"
+$(cat "$file")
+$(printf "%s\n" "$arg")
+EOF
+fi
   *) ;; esac
   done
 fi
 }; f'
- # printf "%s\n" "$arg" >> "$file" ;;
