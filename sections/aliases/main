@@ -1,2 +1,3 @@
 [alias]
-    cfg = "!git -C \"$(git data-git-config-root)\" status"
+#    cfg = "!git -C \"$(git data-git-config-root)\" status"
+    cfg = "!f() { root=$(git data-git-config-root); case \"$1\" in push|pull) cmd=\"$1\"; shift; git -C \"$root\" \"$cmd\" \"$@\" ;; \"\") git -C \"$root\" status ;; *) git -C \"$root\" status \"$@\" ;; esac; }; f"
