@@ -11,6 +11,7 @@
 	
 	branches = branch --sort=-committerdate --format='%(HEAD) %(color:yellow)%(refname:short)%(color:reset) - %(contents:subject) %(color:green)(%(committerdate:relative))%(color:reset)'
 	c = "!f() printf \"\\033c\"; f"
+	ig2 = "!f() {\n  root=$(git rev-parse --show-toplevel) || return 1\n  file=\"$root/.gitignore\"\nif [ -z \"${1}\" ]; then cat \"${file}\"; else \n  for arg in \"$@\"; do\n  case  $(grep -qxF -- \"$arg\" \"$file\" 2>/dev/null; echo $?) in\n  0) cat \"$file\" | sed s#\"^${arg}\\$\"##g 2>&1 | sort -uo \"$file\" ;;\n  1)  printf \"%s\\n\" \"$arg\" >> \"$file\" ;;\n  *) ;; esac\n  done\nfi\n}; f"
 
 #[alias "repo"]
 #    lg = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
