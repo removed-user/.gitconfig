@@ -1,0 +1,2 @@
+[alias]
+    cfg = "!git -C \"$(git data-git-config-root)\" status"
