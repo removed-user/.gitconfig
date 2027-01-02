@@ -16,7 +16,7 @@ AGENT_PREFIX_DIR="${GIT_CONFIG_DIR}"/"$(get_agent_dir)"
 set_once_at_start
 
 main() (
-
+_git_ssh_env
 status() {
 HAS_PIDFILE=n; HAS_SOCKET=n; PID_SET=n; VALID_PID=n; STALE_PID=n; ORPHAN=n;  RUNNING=n; KEYS_LOADED=n; STALE_SOCKET=n
       pidfile_exists() { HAS_PIDFILE=n; [ -r "$PIDFILE" ] && HAS_PIDFILE=y || HAS_PIDFILE=n; [ "$HAS_PIDFILE" = y ]; }
